@@ -54,8 +54,12 @@ Hare.stream()
    
 ### Convert to JSON
 ```java
+// Export a hare to JSON format
+Hare.builder()
+    .setName("Harry")
+    .toJson();
+
 // List all hares in JSON format
-Hare.stream()
-    .map(Hare::toJson)
-    .forEach(System.out::println);
+String json = Hare.stream()
+    .collect(CollectorUtil.toJson(Hare.class));
 ```
