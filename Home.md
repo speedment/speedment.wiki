@@ -1,1 +1,1 @@
-Welcome to the speedment-orm wiki!
+Welcome to the Speedment Wiki! In the menu at the right you will find useful guides about how to use the ORM and GUI.
