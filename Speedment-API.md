@@ -55,11 +55,11 @@ Hare.stream()
 ### Convert to JSON
 ```java
 // Export a hare to JSON format
-Hare.builder()
+String one = Hare.builder()
     .setName("Harry")
     .toJson();
 
 // List all hares in JSON format
-String json = Hare.stream()
+String many = Hare.stream()
     .collect(CollectorUtil.toJson(Hare.class));
 ```
