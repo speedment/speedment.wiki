@@ -12,7 +12,8 @@ To use the lab you will need the following:
 The Social Photo Network is a stand-alone app that users can download to share low-resolution images with each other. In the app, the user can set a profile photo, browse a flow of pictures, find other people, follow interesting authors and upload their own creations. Each operation is sent to a server running Speedment using a standard http-request. The server decodes the request, authenticates the user, makes any changes to the database and then returns a result. If the result is anything other than a boolean, JSON is used to encode the result.
 
 ![An overview of the complete solution.](http://frslnd.se/github/illustrations/socialnetwork_overview.png)
-The blue rectangle illustrate what this tutorial cover.
+
+The blue rectangle illustrate what is covered in this tutorial.
 
 A description of the API used by the server and client is available at the following adress. This goal in this lab is to implement each operation as specified by this documentation.
 
