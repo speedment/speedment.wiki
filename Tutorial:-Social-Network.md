@@ -56,7 +56,20 @@ Not when the project is setup it is time to connect to our database and generate
 A complete guide for using the GUI [is available here](https://github.com/speedment/speedment/wiki/Speedment-GUI) if you encounter any problems.
 
 ## Implementing the API
-Now when all the files have been generated, we can get started with the real fun! It is time to gritty ourselves with some actual coding. First of, we need to initalise Speedment. To do this, open up the Server.java-file and define a new default constructor.
+Now when all the files have been generated, we can get started with the real fun! It is time to gritty ourselves with some actual coding. Below is a roadmap to the different API-commands we are going to implement.
+
+* [Initalisation](https://github.com/speedment/speedment/wiki/Tutorial:-Social-Network#initalisation)
+* [Register](https://github.com/speedment/speedment/wiki/Tutorial:-Social-Network#register)
+* [Login](https://github.com/speedment/speedment/wiki/Tutorial:-Social-Network#login)
+* [Self](https://github.com/speedment/speedment/wiki/Tutorial:-Social-Network#self)
+* [Upload](https://github.com/speedment/speedment/wiki/Tutorial:-Social-Network#upload)
+* [Find](https://github.com/speedment/speedment/wiki/Tutorial:-Social-Network#find)
+* [Follow](https://github.com/speedment/speedment/wiki/Tutorial:-Social-Network#follow)
+* [Browse](https://github.com/speedment/speedment/wiki/Tutorial:-Social-Network#browse)
+* [Update](https://github.com/speedment/speedment/wiki/Tutorial:-Social-Network#update)
+
+### Initalisation
+First of, we need to initalise Speedment. To do this, open up the `Server.java`-file and define a new default constructor.
 ```java
 ⋮
 /**
