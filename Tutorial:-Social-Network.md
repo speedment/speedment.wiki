@@ -1,5 +1,5 @@
 # Tutorial: Social Network
-This is a short laboration to get to know the Speedment database accelerator. The goal is to build a server for an image-sharing network in Java without the hazzle of writing SQL queries. The server will respond to request over a standard http protocol and make sure that the users of the site can browse a flow of pictures and find interesting people to follow.
+This is a short laboration to get to know Speedment. The goal is to build a server for an image-sharing network in Java without the hazzle of writing SQL queries. The server will respond to request over a standard http protocol and make sure that the users of the site can browse a flow of pictures and find interesting people to follow.
 
 ## Prerequisites
 To use the lab you will need the following:
