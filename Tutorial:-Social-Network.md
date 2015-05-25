@@ -402,7 +402,21 @@ This command is called every 10th second for every client to poll the server for
                     || img.getUploaded().before(to.get()))
                 
                 // Convert them to json.
-                .map(Image::toJson)
+                .map(img -> img.toJson(new Json<Image>()
+                    .put(ImageField.ID)
+                    .put(ImageField.TITLE)
+                    .put(ImageField.DESCRIPTION)
+                    .put(ImageField.IMGDATA)
+                    .put(ImageField.UPLOADED)
+                    .put(ImageField.UPLOADER, new Json<User>()
+                        .put(UserField.ID)
+                        .put(UserField.MAIL)
+                        .put(UserField.FIRSTNAME)
+                        .put(UserField.LASTNAME)
+                        .put(UserField.AVATAR)
+                    )
+                ))
+
                 .collect(joining(", ")) + 
             "]}"
         ).orElse("false");
