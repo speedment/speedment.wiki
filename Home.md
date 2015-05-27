@@ -4,6 +4,6 @@ Welcome to the Speedment Wiki! In the menu at the right you will find useful gui
 You can read about [the API here](https://github.com/speedment/speedment-orm/wiki/Speedment-API)
 
 ## Tutorials
-* [Tutorial 1 - Get started with the GUI](https://github.com/speedment/speedment-orm/wiki/Speedment-GUI)
+* [Tutorial 1 - Get started with the GUI](https://github.com/speedment/speedment/wiki/Tutorial:-Get-started-with-the-GUI)
 * [Tutorial 2 - Build a Social Network](https://github.com/speedment/speedment/wiki/Tutorial:-Build-a-Social-Network)
 
