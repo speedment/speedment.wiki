@@ -1,8 +1,8 @@
 Welcome to the Speedment Wiki! In the menu at the right you will find useful guides about how to use the ORM and GUI.
 
 ## Documentation
-You can read about [the API here](https://github.com/speedment/speedment-orm/wiki/Speedment-API)!
+You can read about [the API here](https://github.com/speedment/speedment-orm/wiki/Speedment-API)
 
 ## Tutorials
-* Tutorial 1 - [Get started with the GUI](https://github.com/speedment/speedment-orm/wiki/Speedment-GUI)!
-* Tutorial 2 - [Build a Social Network](https://github.com/speedment/speedment/wiki/Tutorial:-Build-a-Social-Network)!
+* [Tutorial 1 - Get started with the GUI](https://github.com/speedment/speedment-orm/wiki/Speedment-GUI)
+* [Tutorial 2 - Build a Social Network](https://github.com/speedment/speedment/wiki/Tutorial:-Build-a-Social-Network)
