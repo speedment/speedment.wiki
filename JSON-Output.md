@@ -22,11 +22,9 @@ If you want to parse the complete result to one single json array, simply call c
 ```java
 // Json array of all users.
 String json = 
-    "{\"users\"=[" + 
         User.stream()
         .map(User::toJson)
-        .collect(joining(",")) + 
-    "]}";
+        .collect(CollectorUtil.toJson(User.class));
 ```
 
 ## Choose which data to include
