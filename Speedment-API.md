@@ -63,4 +63,4 @@ String one = Hare.builder()
 String many = Hare.stream()
     .collect(CollectorUtil.toJson(Hare.class));
 ```
-A complete guide of the output formatting capabilities is [available here](https://github.com/speedment/speedment/wiki/JSON-Output).
+A complete guide of the output formatting capabilities is [available here](https://github.com/speedment/speedment/wiki/Formatting-your-output-as-JSON).
