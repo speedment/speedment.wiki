@@ -23,7 +23,6 @@ If you want to parse the complete result to one single json array, simply call c
 // Json array of all users.
 String json = 
         User.stream()
-        .map(User::toJson)
         .collect(CollectorUtil.toJson(User.class));
 ```
 
