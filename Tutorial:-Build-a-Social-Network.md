@@ -191,9 +191,6 @@ The login command is very basic. We filter a stream based on the `User`-table by
 ```
 As you can see, we use the same trick as in the last command with a map followed by an `orElse`.
 
-**Custom predicates**
-> About now you might be wondering, why use UserField.MAIL and not just an ordinary Java 8 Predicate? The short answer is that you could do it either way. The somewhat longer answer is that the predefined predicate builders in the generated Field-classes are more optimized as Speedment can reverse engineerer and analyze them to create a better Stream. In the example above, MAIL and PASSWORD are indexed fields where atleast MAIL is unique. This means that Speedment already has a view of these values in memory. The consequence of all this is that the above operation can be done in O(1) time instead of O(N) or even O(logN).
-
 ### Self
 This command is also very easy to implement. When the user logs into the network or opens the profile page, this command will be called to retrieve a `json`-encoded string with all the information about the currently logged in user. Since we already have a method for finding the current user (remember `getLoggedIn()` we wrote earlier?), this will go fast. The somethat tricky part is to encode the retreived entity object into json. Luckily for us, Speedment has a utility method for this called `toJson()`.
 ```java
@@ -207,6 +204,23 @@ This command is also very easy to implement. When the user logs into the network
     }
     ⋮
 ```
+
+If you run the client and study the packages sent as a result of the `Self`-command you will notice that even the password of a user is transmittet! As this is not very safe, we will create a custom formatter to remove the `password` field from the stream.
+```java
+    ⋮
+    @Override
+    public String onSelf(String sessionKey) {
+        // TODO: Write self function.
+        return getLoggedIn(sessionKey)
+            .map(u -> Json.allFrom(UserManager.get())
+                .remove(UserField.PASSWORD)
+                .build(u)
+            )).orElse("false");
+    }
+    ⋮
+```
+
+If you are really anxious about what you send over the network you can even implement your own mapping functions in the toJson-interface. You can read more about [that here](https://github.com/speedment/speedment/wiki/Formatting-your-output-as-JSON).
 
 ### Upload
 In this lab, we use `base64`-encoded strings to store images in the database. Since the encoding and decoding is done by the client, all we have to think about is making sure the user is authorised, and if so, add a row to the correct table.
@@ -223,9 +237,8 @@ In this lab, we use `base64`-encoded strings to store images in the database. Si
                     .setTitle(title)
                     .setDescription(description)
                     .setImgData(imgData)
-                    .setUploaded(
-                        new Timestamp(System.currentTimeMillis()))
                     .setUploader(me.getId())
+                    .setUploaded(LocalDateTime.now())
                     .persist()
             ).map(img -> "true")
              .orElse("false");
@@ -357,6 +370,18 @@ And finally, to spice things up a bit, we will order the results based on how ma
 ```
 We also limit the amount of results to 10 so that we do not need to sort the entire table.
 
+We should also remove all passwords from the result before sending them to the client.
+```java
+        ⋮
+        .map(u -> Json.allFrom(UserManager.get())
+            .remove(UserField.PASSWORD)
+            .build(u)
+        )
+        .collect(joining(", ")) +
+    "]}"
+    ⋮
+```
+
 ### Follow
 To follow another user, we simply create and persist a `Link` entity in the database. This is very similair to the `onUpload` command.
 ```java
@@ -448,7 +473,11 @@ The last operation in the tutorial is the update command. It allows the user to 
                 avatar.ifPresent(a -> ub.setAvatar(a));
                     
                 return ub.update();
-            }).map(User::toJson).orElse("false");
+            }).map(u -> Json.allFrom(UserManager.get())
+                .remove(UserField.PASSWORD)
+                .build(u)
+            )
+            .orElse("false");
     }
     ⋮
 ```
