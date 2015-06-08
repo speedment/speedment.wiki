@@ -46,3 +46,5 @@ Inside the GUI, you can either change the configuration using the controls or ju
 ![Back to your IDE](http://frslnd.se/github/illustrations/step4.png)
 
 Done! Speedment has generated models for every table in the database! You can now switch back to your IDE and start coding or you can go back to the GUI to further configure the generation.
+
+Now when you have a project up and running, you can start with some of [the basic API examples](https://github.com/speedment/speedment/wiki/Speedment-API)!
