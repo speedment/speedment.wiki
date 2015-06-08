@@ -1,21 +1,48 @@
 Speedment use Groovy configuration files to generate java code from your database. The groovy files can either be created manually or by using the Speedment GUI.
 
-## Step 1 - Join the community
+## Step 1 - Add Speedment to your pom.xml
+Too use Speedment in a Maven project, simply copy and paste the following lines into your pom.xml-file.
+```xml
+<build>
+    <plugins>
+        ...
+        <groupId>com.speedment</groupId>
+	<artifactId>speedment-maven-plugin</artifactId>
+	<version>${speedment.version}</version>
+        ...
+    </plugins>
+</build>
+<dependencies>
+    ...
+    <dependency>
+        <groupId>com.speedment</groupId>
+        <artifactId>speedment</artifactId>
+        <version>${speedment.version}</version>
+    </dependency>
+    ...
+</dependencies>
+```
+
+If you compile the project, you will now have two new Maven goals to play with! To launch the GUI, simply call `mvn speedment:gui` or run it from your IDE as illustrated in the picture below.
+
+![Enter your database credentials](http://frslnd.se/github/illustrations/goal.png)
+
+## Step 2 - Join the community
 ![Enter your email adress](http://frslnd.se/github/illustrations/step1.png)
 
 The first time the GUI launches, you will be able to fill out your email adress to join our java-community.
 
-## Step 2 - Connect to your database
+## Step 3 - Connect to your database
 ![Enter your database credentials](http://frslnd.se/github/illustrations/step2.png)
 
 Connect to your database. The Open Source version supports open source database managers. Remember to fill out the name of the database at the bottom!
 
-## Step 3 - Generate java-code
-![Press the generate button](http://frslnd.se/github/illustrations/step3.png)
+## Step 4 - Generate java-code
+![Press the generate button](http://frslnd.se/github/illustrations/gui2.png)
 
-Inside the GUI, you can either change the configuration using the controls or just go ahead and press **Generate**!
+Inside the GUI, you can either change the configuration using the controls or just go ahead and press **Generate code**!
 
-## Step 4 - Done!
+## Step 5 - Done!
 ![Back to your IDE](http://frslnd.se/github/illustrations/step4.png)
 
 Done! Speedment has generated models for every table in the database! You can now switch back to your IDE and start coding or you can go back to the GUI to further configure the generation.
