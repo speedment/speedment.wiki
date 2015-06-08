@@ -40,6 +40,15 @@ Optional<Carrot> carrot = Hare.stream()
     .findAny();
 ```
 
+### Use Optional instead of ```null```
+```java
+// Different tables form a traversable graph in memory.
+Optional<Carrot> carrot = Hare.stream()
+    .filter(NAME.equal("Harry"))
+    .flatMap(Hare::carrots) // Carrot is a foreign key table.
+    .findAny();
+```
+
 ### Easy multi-threading
 ```java
 // Find all hares that share name with a human using multiple 
