@@ -40,13 +40,15 @@ Optional<Carrot> carrot = Hare.stream()
     .findAny();
 ```
 
-### Use Optional instead of ```null```
+### Get Optional instead of ```null```
 ```java
-// Different tables form a traversable graph in memory.
-Optional<Carrot> carrot = Hare.stream()
-    .filter(NAME.equal("Harry"))
-    .flatMap(Hare::carrots) // Carrot is a foreign key table.
-    .findAny();
+        // Just find any carrot that we can use in 
+        // this example!
+        Carrot carrot = Carrot.stream().findAny().get();
+        
+        // column "rival" can be null so we will
+        // get an Optional for free!
+        Optional<Hare> oHare = carrot.findRival();
 ```
 
 ### Easy multi-threading
