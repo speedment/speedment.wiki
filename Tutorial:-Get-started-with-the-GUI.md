@@ -6,9 +6,11 @@ Too use Speedment in a Maven project, simply copy and paste the following lines 
 <build>
     <plugins>
         ...
-        <groupId>com.speedment</groupId>
-        <artifactId>speedment-maven-plugin</artifactId>
-        <version>${speedment.version}</version>
+         <plugin>
+            <groupId>com.speedment</groupId>
+            <artifactId>speedment-maven-plugin</artifactId>
+            <version>${speedment.version}</version>
+        </plugin>
         ...
     </plugins>
 </build>
