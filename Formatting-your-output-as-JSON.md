@@ -21,9 +21,7 @@ List<String> users = User.stream()
 If you want to parse the complete result to one single json array, simply call collect.
 ```java
 // Json array of all users.
-String json = 
-        User.stream()
-        .collect(CollectorUtil.toJson(User.class));
+String json = User.stream().collect(CollectorUtil.toJson());
 ```
 
 ## Choose which data to include
@@ -35,11 +33,7 @@ Json<User> formatter = new Json<User>()
     .put(UserField.FIRSTNAME)
     .put(UserField.LASTNAME);
         
-String json = "{\"users\":[" +
-    User.stream()
-        .map(u -> u.toJson(formatter))
-        .collect(joining(",")) +
-    "]}";
+String json = User.stream().collect(CollectorUtil.toJson(formatter));
 ```
 
 ## Follow foreign-keys
@@ -54,16 +48,12 @@ Json<User> formatter = new Json<User>()
         .put(ImageField.TITLE)
     );
 
-String json = "{\"users\":[" +
-    User.stream()
-        .map(u -> u.toJson(formatter))
-        .collect(joining(",")) +
-    "]}";
+String json = User.stream().collect(CollectorUtil.toJson(formatter));
 ```
 
 ### Result
 ```json
-{"users":[
+[
     {
         "firstname" : "Spire",
         "lastname" : "Harrysson",
@@ -75,5 +65,5 @@ String json = "{\"users\":[" +
         ]
     },
     ...
-]}
+]
 ```
