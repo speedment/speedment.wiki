@@ -44,13 +44,13 @@ Optional<Carrot> carrot = Hare.stream()
 
 ### Get Optional instead of ```null```
 ```java
-        // Just find any carrot that we can use in 
-        // this example!
-        Carrot carrot = Carrot.stream().findAny().get();
-        
-        // column "rival" can be null so we will
-        // get an Optional for free!
-        Optional<Hare> oHare = carrot.findRival();
+// Just find any carrot that we can use in 
+// this example!
+Carrot carrot = Carrot.stream().findAny().get();
+
+// column "rival" can be null so we will
+// get an Optional for free!
+Optional<Hare> oHare = carrot.findRival();
 ```
 
 ### Easy multi-threading
