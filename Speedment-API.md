@@ -27,7 +27,7 @@ List<Hare> oldHares = Hare.stream()
 ```java
 // Key-value searches are optimised in the background!
 Optional<Hare> harry = Hare.stream()
-    .filter(h -> "Harry".equals(h.getName()))
+    .filter(NAME.equal("Harry"))
     .findAny();
 ```
     
@@ -39,6 +39,39 @@ Optional<Carrot> carrot = Hare.stream()
     .flatMap(Hare::carrots) // Carrot is a foreign key table.
     .findAny();
 ```
+
+### Easy multi-threading
+```java
+// Find all hares that share name with a human using multiple 
+// threads.
+Hare.stream()
+    .parallel()
+    .filter(h -> Human.stream()
+        .filter(n -> h.getName().equals(n.getName()))
+        .findAny().isPresent()
+    ).forEach(System.out::println);
+```
+ 
+### Full access to transaction metadata
+```java
+// If an SQL storage engine is used, you may
+// want to obtain the actual transaction metadata.
+Optional<Hare> harry = Hare.builder()
+    .setName("Harry")
+    .setColor("Gray")
+    .setAge(3)
+    .persist(meta -> {
+        meta.getSqlMetaResult().ifPresent(sql -> {
+            System.out.println("sql = " + sql.getQuery());
+            System.out.println("params = " + sql.getParameters());
+            System.out.println("thowable = " + sql.getThrowable()
+                .map(t -> t.getMessage())
+                .orElse("nothing thrown :-) ")
+            );
+        });
+    });
+```
+
       
 ### Convert to JSON
 ```java
