@@ -25,7 +25,7 @@ Too use Speedment in a Maven project, simply copy and paste the following lines 
 
 If you compile the project, you will now have two new Maven goals to play with! To launch the GUI, simply call `mvn speedment:gui` or run it from your IDE as illustrated in the picture below.
 
-![Enter your database credentials](http://frslnd.se/github/illustrations/target.png)
+![Enter your database credentials](https://raw.githubusercontent.com/speedment/speedment-resources/master/src/main/resources/wiki/gui/netbeans_maven_targets.png)
 
 ## Step 2 - Join the community
 ![Enter your email adress](http://frslnd.se/github/illustrations/step1.png)
