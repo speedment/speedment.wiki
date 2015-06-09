@@ -103,7 +103,7 @@ final int age = scn.nextInt();
 ```
 
 Now we want to persist this information to the database. This is done by creating a builder os a particular entity and calling `persist()` on it.
-```
+```java
 User.builder()
     .setName(name)
     .setAge(age)
@@ -111,7 +111,7 @@ User.builder()
 ```
 
 We can also react on the query, printing a message if anything failed. This could for an example happen if the name is already persisted.
-```
+```java
 final Optional<User> oUser = User.builder()
             .setName(name)
             .setAge(age)
