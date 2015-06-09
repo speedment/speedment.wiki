@@ -1,5 +1,5 @@
 # Tutorial: Hello Speedment
-In this tutorial we will write a small application that asks for the users name and age and persist it in a mysql database. First of, we will initalise the database.
+In this tutorial we will write a small application that asks for the users name and age and persist it in a mysql database. First of, we will initialize the database.
 
 ## Step 1: Setup the database
 ```sql
@@ -65,7 +65,7 @@ Done! Speedment has generated models for every table in the database! You can no
 ![Back to your IDE](https://raw.githubusercontent.com/speedment/speedment-resources/master/src/main/resources/wiki/hellospeedment/hello_after_generation.png)
 
 ## Step 3: Write the application
-Initalising Speedment is really easy. Create a java Main file and write the following line:
+Initializing Speedment is really easy. Create a java Main file and write the following line:
 ```java 
 package com.company.speedment.test.hellospeedment;
 
@@ -80,7 +80,7 @@ public class Main {
 }
 ```
 
-The `HellospeedmentApplication`-class is generated automatically by Speedment and will connect to the database and handle all the initalisation for you! If you have a password on your MySQL database, you will need to set that manually.
+The `HellospeedmentApplication`-class is generated automatically by Speedment and will connect to the database and handle all the initialization for you! If you have a password on your MySQL database, you will need to set that manually.
 
 ```java 
 new HellospeedmentApplication()
