@@ -67,24 +67,31 @@ Hare.stream()
  
 ### Full access to transaction metadata
 ```java
-// If an SQL storage engine is used, you may
-// want to obtain the actual transaction metadata.
+// If an SQL storage engine is used, you may set up your own
+// listener to obtain the actual transaction metadata.
+Consumer<MetaResult<Hare>> metaListener = meta -> {
+    meta.getSqlMetaResult().ifPresent(sql -> {
+        System.out.println("sql = " + sql.getQuery());
+        System.out.println("params = " + sql.getParameters());
+        System.out.println("thowable = " + sql.getThrowable()
+          .map(t -> t.getMessage())
+          .orElse("nothing thrown :-) ")
+        );
+    });
+};
+
 Optional<Hare> harry = Hare.builder()
     .setName("Harry")
     .setColor("Gray")
     .setAge(3)
-    .persist(meta -> {
-        meta.getSqlMetaResult().ifPresent(sql -> {
-            System.out.println("sql = " + sql.getQuery());
-            System.out.println("params = " + sql.getParameters());
-            System.out.println("thowable = " + sql.getThrowable()
-                .map(t -> t.getMessage())
-                .orElse("nothing thrown :-) ")
-            );
-        });
-    });
+    .persist(metaListener);
 ```
 
+```
+sql = insert into hares.hare(id, name, color, age) values (?, ?, ?, ?)
+params = [null, Harry, Gray, 3]
+thowable = nothing thrown :-) 
+```
       
 ### Convert to JSON
 ```java
