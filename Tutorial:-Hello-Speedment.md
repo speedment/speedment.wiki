@@ -113,16 +113,16 @@ User.builder()
 We can also react on the query, printing a message if anything failed. This could for an example happen if the name is already persisted.
 ```java
 final Optional<User> oUser = User.builder()
-            .setName(name)
-            .setAge(age)
-            .persist();
-        
-        if (oUser.isPresent()) {
-            final User user = oUser.get();
-            System.out.print("Hello, " + user.getName() + "!");
-        } else {
-            System.out.print("Why are you so persistant?");
-        }
+    .setName(name)
+    .setAge(age)
+    .persist();
+
+if (oUser.isPresent()) {
+    final User user = oUser.get();
+    System.out.print("Hello, " + user.getName() + "!");
+} else {
+    System.out.print("Why are you so persistant?");
+}
 ```
 
 This was all for this tutorial! If you feel confident about this and want to try out something a little bit more advanced, check out [the social photo network tutorial](https://github.com/speedment/speedment/wiki/Tutorial:-Build-a-Social-Network)!
