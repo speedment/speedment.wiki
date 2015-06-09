@@ -1,4 +1,5 @@
-Here are a few examples of how you could use Speedment from your code:
+Here are a few examples of how you could use Speedment from your code. The examples below illustrates the "Speedment Light API" suitable for the majority of Java applications. There is also a more advanced "Speedment Advanced API" that can be used for complex Java applications (e.g. with different class loaders etc.)
+
 ### Easy initialization
 ```java
 // A configuration-class is generated from the database.
@@ -86,7 +87,7 @@ Optional<Hare> harry = Hare.builder()
     .setAge(3)
     .persist(metaListener);
 ```
-
+This will produce the following output:
 ```text
 sql = insert into hares.hare(id, name, color, age) values (?, ?, ?, ?)
 params = [null, Harry, Gray, 3]
