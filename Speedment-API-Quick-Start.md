@@ -19,7 +19,7 @@ Optional<Hare> harry = Hare.builder()
 ```
 
 ```text
-Optional[HareImpl { id = 1, name = Harry, color = Gray, age = 3 }]
+hare = Optional[HareImpl { id = 1, name = Harry, color = Gray, age = 3 }]
 ```
 
 ### Easy querying
