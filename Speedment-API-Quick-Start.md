@@ -105,4 +105,9 @@ String one = Hare.builder()
 String many = Hare.stream()
     .collect(CollectorUtil.toJson());
 ```
+```text
+one  = {"id":"null","name":"Harry","color":"null","age":"null"}
+many = [{"id":"1","name":"Harry","color":"Gray","age":"3"}, {"id":"2","name":"Henrietta","color":"White","age":"2"}]
+```
+
 A complete guide of the JSON output formatting capabilities is [available here](https://github.com/speedment/speedment/wiki/Formatting-your-output-as-JSON).
