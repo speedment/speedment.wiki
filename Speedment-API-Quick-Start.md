@@ -18,6 +18,10 @@ Optional<Hare> harry = Hare.builder()
     .persist();
 ```
 
+```text
+TBW
+```
+
 ### Easy querying
 ```java
 // Large quantities of data can be reduced in-memory using predicates.
