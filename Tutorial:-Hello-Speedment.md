@@ -12,11 +12,14 @@ CREATE TABLE IF NOT EXISTS `user` (
     `id` bigint(20) NOT NULL AUTO_INCREMENT,
     `name` varchar(32) NOT NULL,
     `age` int(5) NOT NULL,
-    PRIMARY KEY (`id`)
+    PRIMARY KEY (`id`),
+    UNIQUE KEY `name` (`name`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 AUTO_INCREMENT=1;
 ```
 
 ## Step 2: Create a new Maven project
+![The GUI before any generation](https://raw.githubusercontent.com/speedment/speedment-resources/master/src/main/resources/wiki/hellospeedment/hello_before_generation.png)
+
 In your favorite IDE, create a new Maven project and add the following to your `pom.xml`-file:
 ```xml
 <build>
@@ -51,15 +54,75 @@ The first time the GUI launches, you will be able to fill out your email adress 
 
 Connect to your database. The Open Source version supports open source database managers. Remember to fill out the name of the database schema at the bottom!
 
-![Enter your database credentials](https://raw.githubusercontent.com/speedment/speedment-resources/master/src/main/resources/wiki/gui/connect_to_database.png)
+![Enter your database credentials](https://raw.githubusercontent.com/speedment/speedment-resources/master/src/main/resources/wiki/hellospeedment/new_project.png)
 
 Inside the GUI, you can either change the configuration using the controls or just go ahead and press **Generate code**!
 
-![Press the generate button](https://raw.githubusercontent.com/speedment/speedment-resources/master/src/main/resources/wiki/gui/generate_code.png)
+![Press the generate button](https://raw.githubusercontent.com/speedment/speedment-resources/master/src/main/resources/wiki/hellospeedment/gui.png)
 
 Done! Speedment has generated models for every table in the database! You can now switch back to your IDE and start coding or you can go back to the GUI to further configure the generation.
 
-![Back to your IDE](https://raw.githubusercontent.com/speedment/speedment-resources/master/src/main/resources/wiki/gui/done.png)
+![Back to your IDE](https://raw.githubusercontent.com/speedment/speedment-resources/master/src/main/resources/wiki/hellospeedment/hello_after_generation.png)
 
 ## Step 3: Write the application
-// TODO
+Initalising Speedment is really easy. Create a java Main file and write the following line:
+```java 
+package com.company.speedment.test.hellospeedment;
+
+/**
+ *
+ * @author Your name
+ */
+public class Main {
+    public static void main(String... params) {
+        new HellospeedmentApplication().start();
+    }
+}
+```
+
+The `HellospeedmentApplication`-class is generated automatically by Speedment and will connect to the database and handle all the initalisation for you! If you have a password on your MySQL database, you will need to set that manually.
+
+```java 
+new HellospeedmentApplication()
+    .configureDbmsPassword("YourSuperSeriousPassword")
+    .start();
+```
+
+Now we will listen to user input. To do this, we use a `Scanner` on the standard input channel.
+```java
+final Scanner scn = new Scanner(System.in);
+```
+
+Using the scanner we can ask the user for a name and an age. We will not check the validity of the input in this tutorial so we just assume the user inputs everything correctly.
+```java
+System.out.print("What is your name? ");
+final String name = scn.nextLine();
+
+System.out.print("What is your age? ");
+final int age = scn.nextInt();
+```
+
+Now we want to persist this information to the database. This is done by creating a builder os a particular entity and calling `persist()` on it.
+```
+User.builder()
+    .setName(name)
+    .setAge(age)
+    .persist();
+```
+
+We can also react on the query, printing a message if anything failed. This could for an example happen if the name is already persisted.
+```
+final Optional<User> oUser = User.builder()
+            .setName(name)
+            .setAge(age)
+            .persist();
+        
+        if (oUser.isPresent()) {
+            final User user = oUser.get();
+            System.out.print("Hello, " + user.getName() + "!");
+        } else {
+            System.out.print("Why are you so persistant?");
+        }
+```
+
+This was all for this tutorial! If you feel confident about this and want to try out something a little bit more advanced, check out [the social photo network tutorial](https://github.com/speedment/speedment/wiki/Tutorial:-Build-a-Social-Network)!
