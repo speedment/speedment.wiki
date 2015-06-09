@@ -18,8 +18,8 @@ Optional<Hare> harry = Hare.builder()
     .persist();
 ```
 
-```text
 The value of "harry" is:
+```text
 Optional[HareImpl { id = 1, name = Harry, color = Gray, age = 3 }]
 ```
 
@@ -30,6 +30,10 @@ List<Hare> oldHares = Hare.stream()
     .filter(h -> h.getAge() > 8)
     .collect(toList());
 ```
+The value of "oldHares" is:
+```text
+[HareImpl { id = 3, name = Henry, color = Black, age = 9 }, HareImpl { id = 7, name = perra, color = Gray, age = 48 }]
+```
 
 ### Optimised key-value cache
 ```java
@@ -37,6 +41,10 @@ List<Hare> oldHares = Hare.stream()
 Optional<Hare> harry = Hare.stream()
     .filter(NAME.equal("Harry"))
     .findAny();
+```
+The value of "harry" is:
+```text
+Optional[HareImpl { id = 1, name = Harry, color = Gray, age = 3 }]
 ```
     
 ### Entities are linked
@@ -46,6 +54,10 @@ Optional<Carrot> carrot = Hare.stream()
     .filter(NAME.equal("Harry"))
     .flatMap(Hare::carrots) // Carrot is a foreign key table.
     .findAny();
+```
+The value of "carrot" is:
+```text
+Optional[CarrotImpl { id = 1, name = The big one, owner = 1, rival = 3 }]
 ```
 
 ### Get Optional instead of ```null```
@@ -57,6 +69,10 @@ Carrot carrot = Carrot.stream().findAny().get();
 // column "rival" can be null so we will
 // get an Optional for free!
 Optional<Hare> oHare = carrot.findRival();
+```
+The value of "oHare" is:
+```text
+Optional[HareImpl { id = 3, name = Henry, color = Black, age = 9 }]
 ```
 
 ### Easy multi-threading
@@ -110,9 +126,13 @@ String one = Hare.builder()
 String many = Hare.stream()
     .collect(CollectorUtil.toJson());
 ```
+The value of "one" is
 ```text
-one  = {"id":"null","name":"Harry","color":"null","age":"null"}
-many = [{"id":"1","name":"Harry","color":"Gray","age":"3"}, {"id":"2","name":"Henrietta","color":"White","age":"2"}]
+{"id":"null","name":"Harry","color":"null","age":"null"}
+```
+The value of "many" is
+```text
+[{"id":"1","name":"Harry","color":"Gray","age":"3"}, {"id":"2","name":"Henrietta","color":"White","age":"2"}]
 ```
 
 A complete guide of the JSON output formatting capabilities is [available here](https://github.com/speedment/speedment/wiki/Formatting-your-output-as-JSON).
