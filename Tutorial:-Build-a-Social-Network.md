@@ -11,7 +11,7 @@ To use the lab you will need the following:
 ## Description
 The Social Photo Network is a stand-alone app that users can download to share low-resolution images with each other. In the app, the user can set a profile photo, browse a flow of pictures, find other people, follow interesting authors and upload their own creations. Each operation is sent to a server running Speedment using a standard http-request. The server decodes the request, authenticates the user, makes any changes to the database and then returns a result. If the result is anything other than a boolean, JSON is used to encode the result.
 
-![An overview of the complete solution.](http://frslnd.se/github/illustrations/socialnetwork_overview.png)
+![An overview of the complete solution.](https://raw.githubusercontent.com/speedment/speedment-resources/master/src/main/resources/wiki/socialnetwork/socialnetwork_overview.png)
 
 The blue rectangle illustrate what is covered in this tutorial.
 
@@ -32,7 +32,7 @@ The name of the schema is `"socialnetwork"`. For the sake of this example, we wi
 ### The graphical client
 To try out our solution, we have prepared a graphical client that can be used to log onto the network, browse around for interesting pictures and also publish new photos.
 
-![A screenshot of the Social Photo Network client.](http://frslnd.se/github/illustrations/socialnetwork.png)
+![A screenshot of the Social Photo Network client.](https://raw.githubusercontent.com/speedment/speedment-resources/master/src/main/resources/wiki/socialnetwork/socialnetwork.png)
 
 The client is also available open source and we recommend you to use it to make sure your server is working correctly.
 
@@ -50,27 +50,27 @@ The last step before we can start coding is to create the Speedment project. To 
 The first thing you will notice if you open the pom.xml-file is that there are two dependencies. Speedment is of course required to generate files from the database and to model the database in the memory. The other dependency is the "NanoHttpd"-file that acts as a basic http-server for out project.
 
 We have prepared some files to the lab in advance so your project view will probably look something like this:
-![A screenshot of the IDE before code generation](http://frslnd.se/github/illustrations/before_generation.png)
+![A screenshot of the IDE before code generation](https://raw.githubusercontent.com/speedment/speedment-resources/master/src/main/resources/wiki/gui/before_generation.png)
 
 Four files have been provided to help you get started. The first file, `Generate.java`, is a shortcut for running the Speedment GUI on the current project. We will come back to this file in a moment. The second file, `Server.java`, is the entry-point of our program and the file where we will write our business logic. As you can see, the file already contains empty shells for the methods defined in the social photo network API. The third file, `ServerAPI.java`, is an interface for the same API methods that `Server` implements. Finally, `ServerBase.java` is a helper class for receiving http requests can delegating them to the correct API method.
 
 ## Generating code
 Not when the project is setup it is time to connect to our database and generate some code. Clean and build the entire server project so that all the dependencies are downloaded from the Maven central and then execute the `Generate.java`-file. It should start the GUI.
 
-A complete guide for using the GUI [is available here](https://github.com/speedment/speedment/wiki/Speedment-GUI) if you encounter any problems.
+A complete guide for using the GUI [is available here](https://github.com/speedment/speedment/wiki/Tutorial:-Get-started-with-the-GUI) if you encounter any problems.
 
 ## Implementing the API
 Now when all the files have been generated, we can get started with the real fun! It is time to gritty ourselves with some actual coding. Below is a roadmap to the different API-commands we are going to implement.
 
-* [Initalisation](https://github.com/speedment/speedment/wiki/Tutorial:-Social-Network#initalisation)
-* [Register](https://github.com/speedment/speedment/wiki/Tutorial:-Social-Network#register)
-* [Login](https://github.com/speedment/speedment/wiki/Tutorial:-Social-Network#login)
-* [Self](https://github.com/speedment/speedment/wiki/Tutorial:-Social-Network#self)
-* [Upload](https://github.com/speedment/speedment/wiki/Tutorial:-Social-Network#upload)
-* [Find](https://github.com/speedment/speedment/wiki/Tutorial:-Social-Network#find)
-* [Follow](https://github.com/speedment/speedment/wiki/Tutorial:-Social-Network#follow)
-* [Browse](https://github.com/speedment/speedment/wiki/Tutorial:-Social-Network#browse)
-* [Update](https://github.com/speedment/speedment/wiki/Tutorial:-Social-Network#update)
+* [Initalisation](https://github.com/speedment/speedment/wiki/Tutorial:-Build-a-Social-Network#initalisation)
+* [Register](https://github.com/speedment/speedment/wiki/Tutorial:-Build-a-Social-Network#register)
+* [Login](https://github.com/speedment/speedment/wiki/Tutorial:-Build-a-Social-Network#login)
+* [Self](https://github.com/speedment/speedment/wiki/Tutorial:-Build-a-Social-Network#self)
+* [Upload](https://github.com/speedment/speedment/wiki/Tutorial:-Build-a-Social-Network#upload)
+* [Find](https://github.com/speedment/speedment/wiki/Tutorial:-Build-a-Social-Network#find)
+* [Follow](https://github.com/speedment/speedment/wiki/Tutorial:-Build-a-Social-Network#follow)
+* [Browse](https://github.com/speedment/speedment/wiki/Tutorial:-Build-a-Social-Network#browse)
+* [Update](https://github.com/speedment/speedment/wiki/Tutorial:-Build-a-Social-Network#update)
 
 ### Initalisation
 First of, we need to initalise Speedment. To do this, open up the `Server.java`-file and define a new default constructor.
@@ -85,7 +85,7 @@ public class Server extends ServerBase {
     protected final Random random = new SecureRandom();
 
     public Server() {
-        new Project1Application().start();
+        new SocialnetworkApplication().start();
     }
 
     @Override
@@ -97,7 +97,7 @@ public class Server extends ServerBase {
     ⋮
 ```
 
-The `Project1Application-class` is generated by Speedment and will do all the ugly initalising and database connecting for us. Great! The next step is to write some business logic.
+The `SocialnetworkApplication-class` is generated by Speedment and will do all the ugly initalising and database connecting for us. Great! The next step is to write some business logic.
 
 In our social network, users should be able to login and maintain a session during their stay. To avoid sending the user credentials multiple times, we will generate a session key when the user log in and keep a reference to it on the server. To do this, we define a simple `HashMap`.
 ```java
@@ -106,7 +106,7 @@ In our social network, users should be able to login and maintain a session duri
     private final Map<String, Long> sessions;
 
     public Server() {
-        new Project1Application().start();
+        new SocialnetworkApplication().start();
         sessions = new HashMap<>();
     }
 
@@ -448,7 +448,7 @@ This command is called every 10th second for every client to poll the server for
     }
     ⋮
 ```
-The images shown should be custom to the user currently logged in. We solve this similar to how we did in the onFind command.
+The images shown should be custom to the user currently logged in. We solve this similar to how we did in the `onFind`-command.
 
 **Traversing the graph**
 > The `User::images` is a really useful method that is generated for each entity class that either has foreign keys to other tables or is referenced by another table. The method returns a concatenated stream of all the references between two tables, indepandent of the direction. In this case, this will be the same as calling `User::imagesByUploader`, but if you look at the `Link` references you can see that `User` has three methods; `User::links`, `User::linksByFollower`, `User::linksByFollows`. One method for each direction in the graph and one to get all connections, independant of the direction.
