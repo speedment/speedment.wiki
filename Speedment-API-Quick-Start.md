@@ -87,7 +87,7 @@ Optional<Hare> harry = Hare.builder()
     .persist(metaListener);
 ```
 
-```
+```text
 sql = insert into hares.hare(id, name, color, age) values (?, ?, ?, ?)
 params = [null, Harry, Gray, 3]
 thowable = nothing thrown :-) 
