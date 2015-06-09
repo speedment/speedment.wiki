@@ -1,7 +1,7 @@
 Welcome to the Speedment Wiki! In the menu at the right you will find useful guides about how to use the ORM and GUI. Remember that you **must** always run Java 8 to use speedment.
 
 ## Documentation
-You can read about [the API here](https://github.com/speedment/speedment-orm/wiki/Speedment-API)
+You can read about [the API here](https://github.com/speedment/speedment/wiki/Speedment-API)
 
 ## Guides
 * [Formatting your output as JSON](https://github.com/speedment/speedment/wiki/Formatting-your-output-as-JSON)
