@@ -138,11 +138,11 @@ final Optional<User> oUser = User.builder()
     .persist(MetadataUtil.toText(System.out::println));
 ```
 
-This might give the following output
+This might give the following output:
 ```text
 What is your name? John Smith
 What is your age? 32
-sql = insert into hellospeedment2.user(id, name, age) values (?, ?, ?)
+sql = insert into hellospeedment.user(id, name, age) values (?, ?, ?)
 params = [null, John Smith, 32]
 thowable = 
 ```
@@ -150,7 +150,7 @@ If you enter the same name again you might get this output:
 ```text
 What is your name? John Smith
 What is your age? 10
-sql = insert into hellospeedment2.user(id, name, age) values (?, ?, ?)
+sql = insert into hellospeedment.user(id, name, age) values (?, ?, ?)
 params = [null, John Smith, 10]
 thowable = Duplicate entry 'John Smith' for key 'name'
 ```
