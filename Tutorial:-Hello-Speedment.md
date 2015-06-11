@@ -138,4 +138,21 @@ final Optional<User> oUser = User.builder()
     .persist(MetadataUtil.toText(System.out::println));
 ```
 
+This might give the following output
+```text
+What is your name? John Smith
+What is your age? 32
+sql = insert into hellospeedment2.user(id, name, age) values (?, ?, ?)
+params = [null, John Smith, 32]
+thowable = 
+```
+If you enter the same name again you might get this output:
+```text
+What is your name? John Smith
+What is your age? 10
+sql = insert into hellospeedment2.user(id, name, age) values (?, ?, ?)
+params = [null, John Smith, 10]
+thowable = Duplicate entry 'John Smith' for key 'name'
+```
+
 This was all for this tutorial! If you feel confident about this and want to try out something a little bit more advanced, check out [the social photo network tutorial](https://github.com/speedment/speedment/wiki/Tutorial:-Build-a-Social-Network)!
