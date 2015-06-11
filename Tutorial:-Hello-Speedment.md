@@ -83,13 +83,14 @@ public class Main {
 }
 ```
 
-The `HellospeedmentApplication`-class is generated automatically by Speedment and will connect to the database and handle all the initialization for you! If you have a password on your MySQL database, you will need to set that manually. Speedment takes your security seriously and will not store your passwords in any configuration files.
+The `HellospeedmentApplication`-class is generated automatically by Speedment and will connect to the database and handle all the initialization for you! If you have a password on your MySQL database, you will need to set that manually like this:
 
 ```java 
 new HellospeedmentApplication()
     .withPassword("YourSuperSecretPassword")
     .start();
 ```
+Speedment takes your security seriously and will not store your passwords in any configuration files.
 
 Now we will listen to user input. To do this, we use a `Scanner` on the standard input channel.
 ```java
