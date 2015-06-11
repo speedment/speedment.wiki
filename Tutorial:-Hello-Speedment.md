@@ -3,7 +3,7 @@ In this tutorial we will write a small application that asks for the users name 
 
 ## Step 1: Setup the database
 ```sql
-CREATE DATABASE HelloSpeedment DEFAULT CHARACTER SET utf8;
+CREATE DATABASE HelloSpeedment;
 USE HelloSpeedment;
 ```
 
