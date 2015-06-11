@@ -4,12 +4,11 @@ In this tutorial we will write a small application that asks for the users name 
 ## Step 1: Setup the database
 ```sql
 CREATE DATABASE HelloSpeedment DEFAULT CHARACTER SET utf8;
+USE HelloSpeedment;
 ```
 
 We will also add a table for storing the information.
 ```sql
-use HelloSpeedment;
-
 CREATE TABLE IF NOT EXISTS `user` (
     `id` bigint(20) NOT NULL AUTO_INCREMENT,
     `name` varchar(32) NOT NULL,
