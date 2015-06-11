@@ -21,7 +21,9 @@ CREATE TABLE IF NOT EXISTS `user` (
 ## Step 2: Create a new Maven project
 ![The GUI before any generation](https://raw.githubusercontent.com/speedment/speedment-resources/master/src/main/resources/wiki/hellospeedment/hello_before_generation.png)
 
-In your favorite IDE, create a new Maven project and add the following to your `pom.xml`-file:
+In your favorite IDE, create a new Maven project and *make sure the project is using Java 8*, if you do not use Java 8 or above, the code will not work at all.
+
+Then add the following to your project's `pom.xml`-file:
 ```xml
 <build>
     <plugins>
