@@ -80,11 +80,11 @@ public class Main {
 }
 ```
 
-The `HellospeedmentApplication`-class is generated automatically by Speedment and will connect to the database and handle all the initialization for you! If you have a password on your MySQL database, you will need to set that manually.
+The `HellospeedmentApplication`-class is generated automatically by Speedment and will connect to the database and handle all the initialization for you! If you have a password on your MySQL database, you will need to set that manually. Speedment takes your security seriously and will not store your passwords in any configuration files.
 
 ```java 
 new HellospeedmentApplication()
-    .configureDbmsPassword("YourSuperSeriousPassword")
+    .withPassword("YourSuperSecretPassword")
     .start();
 ```
 
@@ -123,6 +123,15 @@ if (oUser.isPresent()) {
 } else {
     System.out.print("Why are you so persistant?");
 }
+```
+
+If you want to know exactly what is happening with your `persist()` command, you can provide a listener. There is one predefined listener that will convert metadata to text, so you can use that for testing. Of course, you can provide your own custom listener too.
+
+```java
+final Optional<User> oUser = User.builder()
+    .setName(name)
+    .setAge(age)
+    .persist(MetadataUtil.toText(System.out::println));
 ```
 
 This was all for this tutorial! If you feel confident about this and want to try out something a little bit more advanced, check out [the social photo network tutorial](https://github.com/speedment/speedment/wiki/Tutorial:-Build-a-Social-Network)!
