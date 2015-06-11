@@ -3,8 +3,8 @@ In this tutorial we will write a small application that asks for the users name 
 
 ## Step 1: Setup the database
 ```sql
-CREATE DATABASE HelloSpeedment;
-USE HelloSpeedment;
+CREATE DATABASE hellospeedment;
+USE hellospeedment;
 ```
 
 We will also add a table for storing the information.
