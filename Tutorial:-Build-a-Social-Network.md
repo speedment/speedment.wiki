@@ -203,21 +203,30 @@ First off, we need to define the formatter. In the most simple use case, we coul
 
 At the top of the file we will create a new static formatter that will parse users into json without exposing sensitive information.
 ```java
+    ⋮
+    private final Map<String, Long> sessions = new HashMap<>();
+    
+    private final JsonFormatter<User> jsonUserFormatter;
 
+    public Server() {
+        new SocialnetworkApplication().start();
+
+        jsonUserFormatter = JsonFormatter
+            .allFrom(User.class)
+            .remove(UserField.PASSWORD);
+    }
+    ⋮
 ```
 
 And then we can use that method to parse the user retreived from the `getLoggedIn()` function, returning `"false"` if the user was not logged in.
 ```java
     ⋮
-    private final Map<String, Long> sessions = new HashMap<>();
-    
-    private final static JsonFormatter<User> JSON_USER_FORMATTER = 
-        JsonFormatter
-            .allFrom(UserManager.get())
-            .remove(UserField.PASSWORD);
-
-    public Server() {
-        new SocialnetworkApplication().start();
+    @Override
+    public String onSelf(String sessionKey) {
+        // TODO: Write self function.
+        final Optional<User> user = getLoggedIn(sessionKey);
+        return user.map(jsonUserFormatter::apply)
+                   .orElse("false");
     }
     ⋮
 ```
@@ -272,7 +281,7 @@ We will do this in three steps. First off, we write a solution that returns all 
             final Stream<User> found = User.stream();
             
             final String result = found
-                .map(JSON_USER_FORMATTER::apply)
+                .map(jsonUserFormatter::apply)
                 .collect(joining(", "));
 
             return "{\"users\":[" + result + "]}";
@@ -325,11 +334,11 @@ One irritating thing you will notice is that we show up in the list. Following y
     ⋮
 ```
 
-We should also remove all passwords from the result before sending them to the client. To do this we can reuse the same `JSON_USER_FORMATTER` as we created earlier.
+We should also remove all passwords from the result before sending them to the client. To do this we can reuse the same `jsonUserFormatter` as we created earlier.
 ```java
     ⋮
             final String result = found
-                .map(JSON_USER_FORMATTER::apply)
+                .map(jsonUserFormatter::apply)
                 .collect(joining(", "));
     ⋮
 ```
@@ -363,7 +372,7 @@ The final code should look like this:
                 .limit(10);
             
             final String result = found
-                .map(JSON_USER_FORMATTER::apply)
+                .map(jsonUserFormatter::apply)
                 .collect(joining(", "));
             
             return "{\"users\":[" + result + "]}";
@@ -402,7 +411,7 @@ To follow another user, we simply create and persist a `Link` entity in the data
 ### Browse
 This command is called every 10th second for every client to poll the server for new images. The command has two optional parameters for limiting the amount of pictures to load to a certain timespan.
 
-Since this command requires us to parse images to json and our current formatter only supports users we will have to define an additional one called `JSON_IMAGE_FORMATTER`. An image is a bit more complex than a regular user, mainly because it consists of two levels. In addition to the image data, we also need some information about the uploader. The resulting syntax should look like this:
+Since this command requires us to parse images to json and our current formatter only supports users we will have to define an additional one called `jsonImageFormatter`. An image is a bit more complex than a regular user, mainly because it consists of two levels. In addition to the image data, we also need some information about the uploader. The resulting syntax should look like this:
 ```javascript
 {
     "images" : [
@@ -423,19 +432,32 @@ Since this command requires us to parse images to json and our current formatter
 }
 ```
 
-To achieve this we use one of the `.put()`-methods from the JsonFormatter class. THis will allow us to override a certain parameter and define a hierarchial format for the result.
+To achieve this we use one of the `.put()`-methods from the JsonFormatter class. This will allow us to override a certain parameter and define a hierarchial format for the result.
 ```java
     ⋮
-    private final static JsonFormatter<Image> JSON_IMAGE_FORMATTER =
-        JsonFormatter
-            .allFrom(ImageManager.get())
+    private final JsonFormatter<User> jsonUserFormatter;
+    private final JsonFormatter<Image> jsonImageFormatter;
+    
+    public Server() {
+        new SocialnetworkApplication().start();
+        
+        jsonUserFormatter = JsonFormatter
+            .allFrom(User.class)
+            .remove(UserField.PASSWORD);
+        
+        jsonImageFormatter = JsonFormatter
+            .allFrom(Image.class)
             .put(ImageField.UPLOADER, 
-                JsonFormatter.allFrom(UserManager.get())
+                JsonFormatter.allFrom(User.class)
                     .remove(UserField.AVATAR)
                     .remove(UserField.PASSWORD)
             );
+    }
     ⋮
 ```
+
+The `onBrowse` method is a bit longer than the rest, but not more complex. After making sure the user is logged in we define a stream of all the people that should appear in our feed. This includes ourselves as well as people we follow. We then flatMap this stream to get the images uploaded by everyone in the stream. The images is filtered to only show the ones uploaded in the selected timespan. Finally we use our newly created `jsonImageFormatter` to display the images as json.
+
 ```java
     ⋮
     @Override
