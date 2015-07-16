@@ -52,7 +52,7 @@ String json = User.stream().collect(CollectorUtil.toJson(formatter));
 ```
 
 ### Result
-```json
+```javascript
 [
     {
         "firstname" : "Spire",
