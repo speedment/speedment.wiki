@@ -68,7 +68,7 @@ String json = User.stream().collect(CollectorUtil.toJson(formatter));
 ]
 ```
 
-## Grab all columns in result
+## Grab all columns
 If you don't want to add every single column in a table to a formatter, you can simply include all in the creation of the formatter object.
 
 ```java
