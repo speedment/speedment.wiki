@@ -76,7 +76,6 @@ If you don't want to add every single column in a table to a formatter, you can 
 JsonFormatter<User> formatter = JsonFormatter.allFrom(UserManager.get());
 ```
 
-## Exclude particular columns
 Sometimes you want to use all the columns except for some that might contain sensitive data. In those cases, the `.remove()` method is handy.
 
 ```java
