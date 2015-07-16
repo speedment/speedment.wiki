@@ -29,7 +29,7 @@ Often you don't want every column to be included in the json output. In the User
 
 ```java
 // Only include first- and lastname of users.
-Json<User> formatter = new Json<User>()
+JsonFormatter<User> formatter = new JsonFormatter<User>()
     .put(UserField.FIRSTNAME)
     .put(UserField.LASTNAME);
         
@@ -41,10 +41,10 @@ The formatter can be configured to follow foreign keys. In this example, we also
 
 ```json
 // Include a list of image titles for each user.
-Json<User> formatter = new Json<User>()
+JsonFormatter<User> formatter = new JsonFormatter<User>()
     .put(UserField.FIRSTNAME)
     .put(UserField.LASTNAME)
-    .putAll("images", User::images, new Json<Image>()
+    .putAll("images", User::images, new JsonFormatter<Image>()
         .put(ImageField.TITLE)
     );
 
@@ -66,4 +66,23 @@ String json = User.stream().collect(CollectorUtil.toJson(formatter));
     },
     ...
 ]
+```
+
+## Grab all columns in result
+If you don't want to add every single column in a table to a formatter, you can simply include all in the creation of the formatter object.
+
+```java
+// Include all columns in the table 'User'
+JsonFormatter<User> formatter = JsonFormatter.allFrom(UserManager.get());
+```
+
+## Exclude particular columns
+Sometimes you want to use all the columns except for some that might contain sensitive data. In those cases, the `.remove()` method is handy.
+
+```java
+// Include all columns in the table 'User' except for 'password'
+JsonFormatter<User> formatter = JsonFormatter
+    .allFrom(UserManager.get())
+    .remove(UserField.PASSWORD)
+;
 ```
