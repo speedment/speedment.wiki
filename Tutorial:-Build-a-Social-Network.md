@@ -482,7 +482,7 @@ The `onBrowse` method is a bit longer than the rest, but not more complex. After
             ;
             
             final String result = images
-                .map(JSON_IMAGE_FORMATTER::apply)
+                .map(jsonImageFormatter::apply)
                 .collect(joining(","));
             
             return "{\"images\":[" + result + "]}";
@@ -522,7 +522,7 @@ The last operation in the tutorial is the update command. It allows the user to 
             }
             
             final Optional<User> updated = ub.update();
-            return updated.map(JSON_USER_FORMATTER::apply)
+            return updated.map(jsonUserFormatter::apply)
                           .orElse("false");
         }
         
