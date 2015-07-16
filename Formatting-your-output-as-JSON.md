@@ -73,7 +73,7 @@ If you don't want to add every single column in a table to a formatter, you can 
 
 ```java
 // Include all columns in the table 'User'
-JsonFormatter<User> formatter = JsonFormatter.allFrom(UserManager.get());
+JsonFormatter<User> formatter = JsonFormatter.allFrom(User.class);
 ```
 
 Sometimes you want to use all the columns except for some that might contain sensitive data. In those cases, the `.remove()` method is handy.
@@ -81,7 +81,7 @@ Sometimes you want to use all the columns except for some that might contain sen
 ```java
 // Include all columns in the table 'User' except for 'password'
 JsonFormatter<User> formatter = JsonFormatter
-    .allFrom(UserManager.get())
+    .allFrom(User.class)
     .remove(UserField.PASSWORD)
 ;
 ```
