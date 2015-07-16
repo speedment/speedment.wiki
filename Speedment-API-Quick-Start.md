@@ -3,7 +3,7 @@ Here are a few examples of how you could use Speedment from your code. The examp
 ### Easy initialization
 ```java
 // A configuration-class is generated from the database.
-new HelloSpeedment().withPassword("myPwd729").start();
+new HelloSpeedmentApplication().withPassword("myPwd729").start();
 
 ```
 Because Speedment cares about your passwords, secret stuff are never stored elsewhere and thus needs to be set manually.
