@@ -52,10 +52,12 @@ The first thing you will notice if you open the pom.xml-file is that there are t
 We have prepared some files to the lab in advance so your project view will probably look something like this:
 ![A screenshot of the IDE before code generation](https://raw.githubusercontent.com/speedment/speedment-resources/master/src/main/resources/wiki/gui/before_generation.png)
 
-Four files have been provided to help you get started. The first file, `Generate.java`, is a shortcut for running the Speedment GUI on the current project. We will come back to this file in a moment. The second file, `Server.java`, is the entry-point of our program and the file where we will write our business logic. As you can see, the file already contains empty shells for the methods defined in the social photo network API. The third file, `ServerAPI.java`, is an interface for the same API methods that `Server` implements. Finally, `ServerBase.java` is a helper class for receiving http requests can delegating them to the correct API method.
+Three files have been provided to help you get started. The first file, `Server.java`, is the entry-point of our program and the file where we will write our business logic. As you can see, the file already contains empty shells for the methods defined in the social photo network API. The second file, `ServerAPI.java`, is an interface for the same API methods that `Server` implements. Finally, `ServerBase.java` is a helper class for receiving http requests can delegating them to the correct API method.
 
 ## Generating code
-Not when the project is setup it is time to connect to our database and generate some code. Clean and build the entire server project so that all the dependencies are downloaded from the Maven central and then execute the `Generate.java`-file. It should start the GUI.
+Now when the project is setup it is time to connect to our database and generate some code. Clean and build the entire server project so that all the dependencies are downloaded from the Maven central and then execute the `speedment gui`-goal. It should start the GUI.
+
+![Maven targets](https://raw.githubusercontent.com/speedment/speedment-resources/master/src/main/resources/wiki/gui/netbeans_maven_targets.png)
 
 A complete guide for using the GUI [is available here](https://github.com/speedment/speedment/wiki/Tutorial:-Get-started-with-the-GUI) if you encounter any problems.
 
@@ -135,11 +137,13 @@ The next step is to create method for veryfing that a user is logged in. The eas
     }
 
     private Optional<User> getLoggedIn(String key) {
-        return Optional.ofNullable(sessions.get(key))
-            .flatMap(id -> User.stream()
+        final Optional<Long> userId = Optional.ofNullable(sessions.get(key));
+        
+        return userId.flatMap(id ->
+            User.stream()
                 .filter(UserField.ID.equal(id))
                 .findAny()
-            );
+        );
     }
 
     @Override
@@ -159,12 +163,12 @@ To create a new entity in the database, we begin with creating abuilder for that
     ⋮
     @Override
     public String onRegister(String mail, String password) {
-        // TODO: Write register function.
-        return User.builder()
+        final Optional<User> user = User.builder()
             .setMail(mail)
             .setPassword(password)
-            .persist()
-            .map(this::createSession)
+            .persist();
+        
+        return user.map(this::createSession)
             .orElse("false");
     }
     ⋮
@@ -180,47 +184,45 @@ The login command is very basic. We filter a stream based on the `User`-table by
     @Override
     public String onLogin(String mail, String password) {
         // TODO: Write login function.
-        return User.stream()
+        final Optional<User> user = User.stream()
             .filter(UserField.MAIL.equalIgnoreCase(mail))
             .filter(UserField.PASSWORD.equal(password))
-            .findAny()
-            .map(this::createSession)
-            .orElse("false");
+            .findAny();
+        
+        return user.map(this::createSession)
+                   .orElse("false");
     }
     ⋮
 ```
 As you can see, we use the same trick as in the last command with a map followed by an `orElse`.
 
 ### Self
-This command is also very easy to implement. When the user logs into the network or opens the profile page, this command will be called to retrieve a `json`-encoded string with all the information about the currently logged in user. Since we already have a method for finding the current user (remember `getLoggedIn()` we wrote earlier?), this will go fast. The somethat tricky part is to encode the retreived entity object into json. Luckily for us, Speedment has a utility method for this called `toJson()`.
+This command is also very easy to implement. When the user logs into the network or opens the profile page, this command will be called to retrieve a `json`-encoded string with all the information about the currently logged in user. Since we already have a method for finding the current user (remember `getLoggedIn()` we wrote earlier?), this will go fast. The somethat tricky part is to encode the retreived entity object into json. Luckily for us, Speedment has a utility class for this called `JsonFormatter`.
+
+First off, we need to define the formatter. In the most simple use case, we could just call the method `toJson()` on an `User` to convert into a json-string, but that would also mean that passwords will be exposed. I have already said that security is not a priority in this workshop, but avoiding this particular security issue is not difficult.
+
+At the top of the file we will create a new static formatter that will parse users into json without exposing sensitive information.
+```java
+
+```
+
+And then we can use that method to parse the user retreived from the `getLoggedIn()` function, returning `"false"` if the user was not logged in.
 ```java
     ⋮
-    @Override
-    public String onSelf(String sessionKey) {
-        // TODO: Write self function.
-        return getLoggedIn(sessionKey)
-            .map(User::toJson)
-            .orElse("false");
+    private final Map<String, Long> sessions = new HashMap<>();
+    
+    private final static JsonFormatter<User> JSON_USER_FORMATTER = 
+        JsonFormatter
+            .allFrom(UserManager.get())
+            .remove(UserField.PASSWORD);
+
+    public Server() {
+        new SocialnetworkApplication().start();
     }
     ⋮
 ```
 
-If you run the client and study the packages sent as a result of the `Self`-command you will notice that even the password of a user is transmittet! As this is not very safe, we will create a custom formatter to remove the `password` field from the stream.
-```java
-    ⋮
-    @Override
-    public String onSelf(String sessionKey) {
-        // TODO: Write self function.
-        return getLoggedIn(sessionKey)
-            .map(u -> Json.allFrom(UserManager.get())
-                .remove(UserField.PASSWORD)
-                .build(u)
-            )).orElse("false");
-    }
-    ⋮
-```
-
-If you are really anxious about what you send over the network you can even implement your own mapping functions in the toJson-interface. You can read more about [that here](https://github.com/speedment/speedment/wiki/Formatting-your-output-as-JSON).
+If you are interested in how the json-parsing works in detail or want even more control over the process then you can read more about [that here](https://github.com/speedment/speedment/wiki/Formatting-your-output-as-JSON).
 
 ### Upload
 In this lab, we use `base64`-encoded strings to store images in the database. Since the encoding and decoding is done by the client, all we have to think about is making sure the user is authorised, and if so, add a row to the correct table.
@@ -230,27 +232,29 @@ In this lab, we use `base64`-encoded strings to store images in the database. Si
     public String onUpload(String title, String description, 
         String imgData, String sessionKey) {
         // TODO: Write upload function.
-
-        return getLoggedIn(sessionKey)
-            .flatMap(me ->
-                Image.builder()
-                    .setTitle(title)
-                    .setDescription(description)
-                    .setImgData(imgData)
-                    .setUploader(me.getId())
-                    .setUploaded(LocalDateTime.now())
-                    .persist()
-            ).map(img -> "true")
-             .orElse("false");
+        final Optional<User> user = getLoggedIn(sessionKey);
+        
+        if (user.isPresent()) {
+            final Optional<Image> img = Image.builder()
+                .setTitle(title)
+                .setDescription(description)
+                .setImgData(imgData)
+                .setUploader(user.get().getId())
+                .setUploaded(Timestamp.from(Instant.now()))
+                .persist();
+            
+            if (img.isPresent()) {
+                return "true";
+            }
+        }
+        
+        return "false";
     }
     ⋮
 ```
-The `getLoggedIn()`-method returns an `Optional<User>` that is present if the user is logged in and not otherwise. If a user is logged in, we create an `ImageBuilder`, fill in all the details and persist it to the database. Notice that we get the user id from the user object currently stored in the session map. If the user is not present or if the upload fail for some reason, the `Optional` will be unpresent at the end and `false` will be returned.
+The `getLoggedIn()`-method returns an `Optional<User>` that is present if the user is logged in and not otherwise. If a user is logged in, we create an `ImageBuilder`, fill in all the details and persist it in the database. Notice that we get the user id from the user object currently stored in the session map. If the user is not present or if the upload fail for some reason, the `Optional` will be unpresent at the end and `false` will be returned.
 
-Transactions can fail if the database refuse the operation. A common example of this is that a constraint like an unique index or a foreign key prevent us from adding a row with that information. In the onUpload example above, the operation should never fail as long as the logged in user has not been removed manually from the schema.
-
-**Normalizing the data**
-> This could be a good time to talk a bit about normalization. You might have noticed that we only store the id of each user in the HashMap and not the entity object itself. Why is that you might ask? Well, when you work directly with SQL queries, a good practise is to keep the amount of queries to the database low since latency is one of the primary perfarmance bandits in most database applications. A common pattern is therefore to cache entities retreived somewhere in the application. But, since Speedment is already caching all entities in memory, an additional cache is meaningless. It is also difficult to keep the cache updated as persisted entities might change adress if they are changed, which will eventuelly happend when we implement the `update` command. We are therefore better off with a normalized structure where we only store the primary key of the entity and then look up the actual object whenever we have need for it. Speedment will change this to an `O(1)` complexity operation in the background.
+Transactions can fail if the database refuse the operation. A common example of this is that a constraint like an unique index or a foreign key prevent us from adding a row with that information. In the `onUpload` example above, the operation should never fail as long as the logged in user has not been removed manually from the schema.
 
 ### Find
 The `find`-command is one of the most interesting tasks to implement. The purpose is to locate interesting users on the network based on a free text search. The users found should also be encoded to a JSON string. The method takes a `sessionKey` as the search result might be customized depending who is asking the question.
@@ -261,125 +265,112 @@ We will do this in three steps. First off, we write a solution that returns all 
     @Override
     public String onFind(String freeText, String sessionKey) {
         // TODO: Write find function.
+        final Optional<User> user = getLoggedIn(sessionKey);
+        
+        if (user.isPresent()) {
+            final User me = user.get();
+            final Stream<User> found = User.stream();
+            
+            final String result = found
+                .map(JSON_USER_FORMATTER::apply)
+                .collect(joining(", "));
 
-        return getLoggedIn(sessionKey)
-            .map(me ->
-                "{\"users\":[" +
-                User.stream()
-                    .map(User::toJson)
-                    .collect(joining(", ")) +
-                "]}"
-            ).orElse("{\"users:\":[]}");
+            return "{\"users\":[" + result + "]}";
+        }
+
+        return "{\"users\":[]}";
     }
     ⋮
 ```
-We do a basic stream of all users, separate them with commas (",") to create a string an surround the result in the json structure. If the user is not logged in, the Optional will be empty from the beginning and an empty json array will be returned. Now we can start with the actual logic. First of, we only want to see users that match the inputted text in some way. To do this, we create a custom predicate that check if any field starts with the inputted text.
+We do a basic stream of all users, separate them with commas (",") to create a string an surround the result in the json structure. If the user is not logged in, the Optional will be empty from the beginning and `"false"` will be returned. Now we can start with the actual logic. First of, we only want to see users that match the inputted text in some way. To do this, we create a custom predicate that check if any field starts with the inputted text.
 ```java
     ⋮
-    User.stream()
-        // If the freetext matches any field.
-        .filter(
-            UserField.FIRSTNAME.startsWith(freeText).or(
-            UserField.LASTNAME.startsWith(freeText)).or(
-            UserField.MAIL.startsWith(freeText))
-        )
+            final Stream<User> found = User.stream()
+                // If the freetext matches any field.
+                .filter(
+                    UserField.FIRSTNAME.startsWith(freeText).or(
+                    UserField.LASTNAME.startsWith(freeText)).or(
+                    UserField.MAIL.startsWith(freeText))
+                )
 
-        .map(User::toJson)
-        .collect(joining(", ")) +
-    "]}"
+                // Limit result to 10 persons.
+                .limit(10);
+            
+            final String result = found
+                .map(User::toJson)
+                .collect(joining(", "));
     ⋮
 ```
-Here we can see one of the great feaatures of the Java 8 predicate interface. Using the "or" concatenator, we can create nested predicates with many complex criteria to express our query. The solution above should work now if you want to try it out. There are still plenty of room for improvement though.
+Here we can see one of the great features of the Java 8 predicate interface. Using the "or" concatenator, we can create nested predicates with many complex criteria to express our query. The solution above should work now if you want to try it out. There are still plenty of room for improvement though.
 
-One irritating thing you will notice is that we show up in the list. Following yourself is unnesscessary as you will always see you own pictures so this needs to be filtered out.
+One irritating thing you will notice is that we show up in the list. Following yourself is unnesscessary as you will always see you own pictures so this needs to be filtered out. We also need to remove all users that we are already following to make room for new, more interesting uploaders.
 ```java
     ⋮
-    User.stream()
-        // If the freetext matches any field.
-        .filter(
-            UserField.FIRSTNAME.startsWith(freeText).or(
-            UserField.LASTNAME.startsWith(freeText)).or(
-            UserField.MAIL.startsWith(freeText))
-        )
+                .filter(
+                    UserField.FIRSTNAME.startsWith(freeText).or(
+                    UserField.LASTNAME.startsWith(freeText)).or(
+                    UserField.MAIL.startsWith(freeText))
+                )
 
-        // And this is not us.
-        .filter(UserField.ID.notEqual(me.getId()))
+                // And this is not us.
+                .filter(UserField.ID.notEqual(me.getId()))
 
-        .map(User::toJson)
-        .collect(joining(", ")) +
-    "]}"
+                // Remove people we already follow
+                .filter(them -> !me.linksByFollower()
+                    .anyMatch(LinkField.FOLLOWS.equal(them.getId()))
+                )
+
+                // Limit result to 10 persons.
+                .limit(10);
     ⋮
 ```
-Another irritating result is that people we are already following will show up in the list. This might not happend yet as we have not implemented the follow-command yet. We will go ahead anyway and filter out any existing followees.
+
+We should also remove all passwords from the result before sending them to the client. To do this we can reuse the same `JSON_USER_FORMATTER` as we created earlier.
 ```java
     ⋮
-    User.stream()
-        // If the freetext matches any field.
-        .filter(
-            UserField.FIRSTNAME.startsWith(freeText).or(
-            UserField.LASTNAME.startsWith(freeText)).or(
-            UserField.MAIL.startsWith(freeText))
-        )
-
-        // And this is not us.
-        .filter(UserField.ID.notEqual(me.getId()))
-
-        // Remove people we already follow
-        .filter(them -> !me.linksByFollower()
-            .anyMatch(LinkField.FOLLOWS.equal(them.getId()))
-        )
-
-        .map(User::toJson)
-        .collect(joining(", ")) +
-    "]}"
+            final String result = found
+                .map(JSON_USER_FORMATTER::apply)
+                .collect(joining(", "));
     ⋮
 ```
-And finally, to spice things up a bit, we will order the results based on how many mutual followships we have.
+
+The final code should look like this:
 ```java
-        ⋮
-        // Remove people we already follow
-        .filter(them -> !me.linksByFollower()
-            .anyMatch(LinkField.FOLLOWS.equal(them.getId()))
-        )
+    @Override
+    public String onFind(String freeText, String sessionKey) {
+        final Optional<User> user = getLoggedIn(sessionKey);
+        
+        if (user.isPresent()) {
+            final User me = user.get();
+            
+            final Stream<User> found = User.stream()
+                // If the freetext matches any field.
+                .filter(
+                    UserField.FIRSTNAME.startsWith(freeText).or(
+                    UserField.LASTNAME.startsWith(freeText)).or(
+                    UserField.MAIL.startsWith(freeText))
+                )
 
-        // Sort the list after number of mutual contacts
-        .limit(10).sorted((a, b) -> {
-                final Set<Long> 
-                        total = a.linksByFollower()
-                                .map(Link::findFollows)
-                                .map(User::getId)
-                                .collect(Collectors.toSet()),
+                // And this is not us.
+                .filter(UserField.ID.notEqual(me.getId()))
 
-                        onlyB = b.linksByFollower()
-                                .map(Link::findFollows)
-                                .map(User::getId)
-                                .collect(Collectors.toSet()),
+                // Remove people we already follow
+                .filter(them -> !me.linksByFollower()
+                    .anyMatch(LinkField.FOLLOWS.equal(them.getId()))
+                )
 
-                        intersection = new HashSet<>(total);
-
-                intersection.retainAll(onlyB);
-                total.addAll(onlyB);
-
-                return total.size() - intersection.size();
-        })
-
-        .map(User::toJson)
-        .collect(joining(", ")) +
-    "]}"
-    ⋮
-```
-We also limit the amount of results to 10 so that we do not need to sort the entire table.
-
-We should also remove all passwords from the result before sending them to the client.
-```java
-        ⋮
-        .map(u -> Json.allFrom(UserManager.get())
-            .remove(UserField.PASSWORD)
-            .build(u)
-        )
-        .collect(joining(", ")) +
-    "]}"
-    ⋮
+                // Limit result to 10 persons.
+                .limit(10);
+            
+            final String result = found
+                .map(JSON_USER_FORMATTER::apply)
+                .collect(joining(", "));
+            
+            return "{\"users\":[" + result + "]}";
+        }
+        
+        return "false";
+    }
 ```
 
 ### Follow
@@ -389,19 +380,62 @@ To follow another user, we simply create and persist a `Link` entity in the data
     @Override
     public String onFollow(long userId, String sessionKey) {
         // TODO: Write follow function.
-
-        return getLoggedIn(sessionKey)
-            .flatMap(me -> Link.builder()
+        final Optional<User> user = getLoggedIn(sessionKey);
+        
+        if (user.isPresent()) {
+            final User me = user.get();
+            
+            final Optional<Link> link = Link.builder()
                 .setFollower(me.getId())
                 .setFollows(userId)
-                .persist()
-                .map(l -> "true")
-            ).orElse("false");
+                .persist();
+            
+            if (link.isPresent()) {
+                return "true";
+            }
+        }
+        
+        return "false";
     }
     ⋮
 ```
 ### Browse
-This command is called every 10th second for every client to poll the server for new images. The command has two optional parameters for limiting the amount of pictures to load to a certain timespan. 
+This command is called every 10th second for every client to poll the server for new images. The command has two optional parameters for limiting the amount of pictures to load to a certain timespan.
+
+Since this command requires us to parse images to json and our current formatter only supports users we will have to define an additional one called `JSON_IMAGE_FORMATTER`. An image is a bit more complex than a regular user, mainly because it consists of two levels. In addition to the image data, we also need some information about the uploader. The resulting syntax should look like this:
+```json
+{
+    "images" : [
+        {
+            "id" : <long>,
+            "title" : "<string>",
+            "description" : "<string>",
+            "imgdata" : "<base64>"
+            "uploaded" : "<localdatetime>",
+            "uploader" : {
+                "id" : <long>,
+                "mail" : "<string>",
+                "firstName" : "<string>",
+                "lastName" : "<string>"
+            }
+        }, (...)
+    ]
+}
+```
+
+To achieve this we use one of the `.put()`-methods from the JsonFormatter class. THis will allow us to override a certain parameter and define a hierarchial format for the result.
+```java
+    ⋮
+    private final static JsonFormatter<Image> JSON_IMAGE_FORMATTER =
+        JsonFormatter
+            .allFrom(ImageManager.get())
+            .put(ImageField.UPLOADER, 
+                JsonFormatter.allFrom(UserManager.get())
+                    .remove(UserField.AVATAR)
+                    .remove(UserField.PASSWORD)
+            );
+    ⋮
+```
 ```java
     ⋮
     @Override
@@ -409,46 +443,34 @@ This command is called every 10th second for every client to poll the server for
         Optional<Timestamp> from, Optional<Timestamp> to) {
         // TODO: Write browse function.
 
-        return getLoggedIn(sessionKey).map(me -> 
-            "{\"images\":[" + 
+        final Optional<User> user = getLoggedIn(sessionKey);
+        
+        if (user.isPresent()) {
+            final User me = user.get();
             
-            // Stream us and all the people we follow
-            Stream.concat(
+            final Stream<User> visibleUsers = Stream.concat(
                 Stream.of(me),
-                me.linksByFollower().map(Link::findFollows))
-                
-                // Get all the images uploaded by these users.
+                me.linksByFollower().map(Link::findFollows)
+            );
+            
+            final Stream<Image> images = visibleUsers
                 .flatMap(User::images)
-                
-                // Filter the pictures uploaded since the last poll
-                .filter(img -> !from.isPresent() 
-                    || img.getUploaded().after(from.get()))
-                .filter(img -> !to.isPresent()
-                    || img.getUploaded().before(to.get()))
-                
-                // Convert them to json.
-                .map(img -> img.toJson(new Json<Image>()
-                    .put(ImageField.ID)
-                    .put(ImageField.TITLE)
-                    .put(ImageField.DESCRIPTION)
-                    .put(ImageField.IMGDATA)
-                    .put(ImageField.UPLOADED)
-                    .put(ImageField.UPLOADER, new Json<User>()
-                        .put(UserField.ID)
-                        .put(UserField.MAIL)
-                        .put(UserField.FIRSTNAME)
-                        .put(UserField.LASTNAME)
-                        .put(UserField.AVATAR)
-                    )
-                ))
-
-                .collect(joining(", ")) + 
-            "]}"
-        ).orElse("false");
+                .filter(img -> !from.isPresent() || img.getUploaded().after(from.get()))
+                .filter(img -> !to.isPresent()   || img.getUploaded().before(to.get()))
+            ;
+            
+            final String result = images
+                .map(JSON_IMAGE_FORMATTER::apply)
+                .collect(joining(","));
+            
+            return "{\"images\":[" + result + "]}";
+        }
+        
+        return "false";
     }
     ⋮
 ```
-The images shown should be custom to the user currently logged in. We solve this similar to how we did in the `onFind`-command.
+The images shown should be custom to the user currently logged in.
 
 **Traversing the graph**
 > The `User::images` is a really useful method that is generated for each entity class that either has foreign keys to other tables or is referenced by another table. The method returns a concatenated stream of all the references between two tables, indepandent of the direction. In this case, this will be the same as calling `User::imagesByUploader`, but if you look at the `Link` references you can see that `User` has three methods; `User::links`, `User::linksByFollower`, `User::linksByFollows`. One method for each direction in the graph and one to get all connections, independant of the direction.
@@ -461,23 +483,28 @@ The last operation in the tutorial is the update command. It allows the user to 
     public String onUpdate(String mail, String firstname, 
         String lastName, Optional<String> avatar, 
         String sessionKey) {
-        // TODO: Write browse function.
+        // TODO: Write update function.
 
-	   return getLoggedIn(sessionKey)
-            .flatMap(me -> {
-                final UserBuilder ub = me.toBuilder()
-                    .setMail(mail)
-                    .setFirstName(firstname)
-                    .setLastName(lastName);
-                
-                avatar.ifPresent(a -> ub.setAvatar(a));
-                    
-                return ub.update();
-            }).map(u -> Json.allFrom(UserManager.get())
-                .remove(UserField.PASSWORD)
-                .build(u)
-            )
-            .orElse("false");
+        final Optional<User> user = getLoggedIn(sessionKey);
+        
+        if (user.isPresent()) {
+            final User me = user.get();
+            
+            final UserBuilder ub = me.toBuilder()
+                .setMail(mail)
+                .setFirstName(firstname)
+                .setLastName(lastName);
+            
+            if (avatar.isPresent()) {
+                ub.setAvatar(avatar.get());
+            }
+            
+            final Optional<User> updated = ub.update();
+            return updated.map(JSON_USER_FORMATTER::apply)
+                          .orElse("false");
+        }
+        
+        return "false";
     }
     ⋮
 ```
