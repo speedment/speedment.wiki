@@ -403,7 +403,7 @@ To follow another user, we simply create and persist a `Link` entity in the data
 This command is called every 10th second for every client to poll the server for new images. The command has two optional parameters for limiting the amount of pictures to load to a certain timespan.
 
 Since this command requires us to parse images to json and our current formatter only supports users we will have to define an additional one called `JSON_IMAGE_FORMATTER`. An image is a bit more complex than a regular user, mainly because it consists of two levels. In addition to the image data, we also need some information about the uploader. The resulting syntax should look like this:
-```json
+```javascript
 {
     "images" : [
         {
