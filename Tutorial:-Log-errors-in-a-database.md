@@ -38,7 +38,7 @@ GRANT INSERT ON `errors`.`error`
 ;
 ```
 
-And now we can start with the java part. Open up your favorite IDE and add the `Speedment` dependency and `Speedment Maven Plugin` to your `pom.xml`-file. A complete guide for how to do this is available here.
+And now we can start with the java part. Open up your favorite IDE and add the `Speedment` dependency and `Speedment Maven Plugin` to your `pom.xml`-file. A complete guide for how to do this [is available here](https://github.com/speedment/speedment/wiki/Tutorial:-Get-started-with-the-GUI).
 
 Go into your `src/main/groovy/` folder, creating it if it doesn't exist, and create a new file called `speedment.groovy`. Enter the following details into the file:
 
