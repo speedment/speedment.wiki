@@ -15,7 +15,7 @@ The ```hares``` variable is a reference to the hare ```Manager```. A Manager is 
 
 ### Easy persistence
 ```java
-// A Builder-pattern can be used to create an entity in a database.
+// A builder like pattern can be used to create an entity in a database.
 Hare harry = hares.newInstance()
     .setName("Harry")
     .setColor("Gray")
