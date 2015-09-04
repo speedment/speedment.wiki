@@ -72,7 +72,7 @@ Optional[CarrotImpl { id = 1, name = The big one, owner = 1, rival = 3 }]
 
 ### Get Optional instead of ```null```
 ```java
-// Find carrot with id=1 and use is in the example below
+// Find carrot with id=1 and use it in the example below
 Carrot carrot = carrots.stream()
     .filter(Carrot.ID.equals(1))
     .findFirst().get();
