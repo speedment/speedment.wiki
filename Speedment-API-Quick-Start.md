@@ -150,7 +150,7 @@ The value of "many" is
 A complete guide of the JSON output formatting capabilities is [available here](https://github.com/speedment/speedment/wiki/Formatting-your-output-as-JSON).
 
 
-### Underlying Database
+###Underlying Database
 ```sql
 mysql> explain hare;
 +-------+-------------+------+-----+---------+----------------+
