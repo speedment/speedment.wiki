@@ -3,15 +3,15 @@ Here are a few examples of how you could use Speedment from your code. The API w
 ### Easy initialization
 ```java
 // A configuration-class is generated from the database.
-Speedment speedment = new HareApplication().withPassword("myPwd729").build();
+Speedment speedment = new HareApplication().withPassword("myPwd").build();
 Manager<Hare> hares = speedment.managerOf(Hare.class);
 
 ```
 Because Speedment cares about your passwords, secret stuff are never stored elsewhere and thus needs to be set manually.
 
-The ```java Speedment``` variable holds the entire execution environment for the Speedment framework that your application needs to run. It contains database meta-data and is made up of a pluggable component platform. You can plug in your own custom components if you want to change how Speedment works.
+The ```Speedment``` variable holds the entire execution environment for the Speedment framework that your application needs to run. It contains database meta-data and is made up of a pluggable component platform. You can plug in your own custom components if you want to change how Speedment works.
 
-The ```java hares``` variable is a reference to the ```java Manager``` for all hares in the underlying database. You will use this variable when you are working with the database.
+The ```hares``` variable is a reference to the ```Manager``` for all hares in the underlying database. You will use this variable when you are working with the database.
 
 ### Easy persistence
 ```java
