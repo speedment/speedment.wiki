@@ -9,9 +9,9 @@ Manager<Hare> hares = speedment.managerOf(Hare.class);
 ```
 Because Speedment cares about your passwords, secret stuff are never stored elsewhere and thus needs to be set manually.
 
-The ```Speedment``` variable holds the entire execution environment for the Speedment framework that your application needs to run. It contains database meta-data and is made up of a pluggable component platform. You can plug in your own custom components if you want to change how Speedment works.
+The ```Speedment``` variable holds the entire execution environment for the Speedment framework and you need this variable to run your application. The ```Speedment``` class makes up a pluggable component platform. You can plug in your own custom component implementations if you want to change how Speedment behaves. 
 
-The ```hares``` variable is a reference to the ```Manager``` for all hares in the underlying database. You will use this variable when you are working with the database.
+The ```hares``` variable is a reference to the hare ```Manager```. A Manager is an abstraction for a specific table in the underlying database. You will use this variable when you are working with the database.
 
 ### Easy persistence
 ```java
