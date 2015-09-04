@@ -72,7 +72,10 @@ Optional[CarrotImpl { id = 1, name = The big one, owner = 1, rival = 3 }]
 
 ### Get Optional instead of ```null```
 ```java
-Carrot carrot = ..... // Take any carrot
+// Find carrot with id=1 and use is in the example below
+Carrot carrot = carrots.stream()
+    .filter(Carrot.ID.equals(1))
+    .findFirst().get();
 
 // column "rival" can be null so we will
 // get an Optional for free!
