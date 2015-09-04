@@ -1,6 +1,6 @@
 Here are a few examples of how you could use Speedment from your code. The API works well both for small Java applications and complex Java applications (e.g. with different class loaders, J2EE web servers etc.)
 
-At the [end of this page](#Underlying Database), you can see the structure of the underlying database and content of the different tables. Use this as a reference for the different examples.
+At the [end of this page](#Database), you can see the structure of the underlying database and content of the different tables. Use this as a reference for the different examples.
 
 ### Easy initialization
 ```java
@@ -150,7 +150,7 @@ The value of "many" is
 A complete guide of the JSON output formatting capabilities is [available here](https://github.com/speedment/speedment/wiki/Formatting-your-output-as-JSON).
 
 
-#Underlying Database
+#Database
 ```sql
 mysql> explain hare;
 +-------+-------------+------+-----+---------+----------------+
