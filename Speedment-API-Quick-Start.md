@@ -198,6 +198,8 @@ mysql> select * from carrot;
 |  3 | The small          |     2 |  NULL |
 |  4 | The old and rotten |     3 |  NULL |
 +----+--------------------+-------+-------+
+ADD CONSTRAINT `carrot_owner_to_hare_id` FOREIGN KEY (`owner`) REFERENCES `hare` (`id`);
+ADD CONSTRAINT `carrot_rival_to_hare_id` FOREIGN KEY (`rival`) REFERENCES `hare` (`id`);
 
 mysql> select * from human;
 +----+-------+
@@ -207,4 +209,3 @@ mysql> select * from human;
 |  2 | Alice |
 +----+-------+
 ```
-
