@@ -1,17 +1,22 @@
-Here are a few examples of how you could use Speedment from your code. The examples below illustrates the "Speedment Light API" suitable for the majority of Java applications. There is also a more advanced "Speedment Advanced API" that can be used for complex Java applications (e.g. with different class loaders etc.)
+Here are a few examples of how you could use Speedment from your code. The API works well both for small Java applications and complex Java applications (e.g. with different class loaders, J2EE web servers etc.)
 
 ### Easy initialization
 ```java
 // A configuration-class is generated from the database.
-new HareApplication().withPassword("myPwd729").start();
+Speedment speedment = new HareApplication().withPassword("myPwd729").build();
+Manager<Hare> hares = speedment.managerOf(Hare.class);
 
 ```
 Because Speedment cares about your passwords, secret stuff are never stored elsewhere and thus needs to be set manually.
 
+The ```java Speedment``` variable holds the entire execution environment for the Speedment framework that your application needs to run. It contains database meta-data and is made up of a pluggable component platform. You can plug in your own custom components if you want to change how Speedment works.
+
+The ```java hares``` variable is a reference to the ```java Manager``` for all hares in the underlying database. You will use this variable when you are working with the database.
+
 ### Easy persistence
 ```java
 // A Builder-pattern can be used to create an entity in a database.
-Optional<Hare> harry = Hare.builder()
+Hare harry = hares.newInstance()
     .setName("Harry")
     .setColor("Gray")
     .setAge(3)
@@ -20,13 +25,14 @@ Optional<Hare> harry = Hare.builder()
 
 The value of "harry" is:
 ```text
-Optional[HareImpl { id = 1, name = Harry, color = Gray, age = 3 }]
+HareImpl { id = 1, name = Harry, color = Gray, age = 3 }
 ```
+If there is an error when data is persisted (e.g. if you use an id that is already used), an unchecked ```java SpeedmentException``` is thrown. Catch the exception if you want to find out what went wrong.
 
 ### Easy querying
 ```java
 // Large quantities of data can be reduced in-memory using predicates.
-List<Hare> oldHares = Hare.stream()
+List<Hare> oldHares = hares.stream()
     .filter(h -> h.getAge() > 8)
     .collect(toList());
 ```
@@ -35,10 +41,10 @@ The value of "oldHares" is:
 [HareImpl { id = 3, name = Henry, color = Black, age = 9 }, HareImpl { id = 7, name = perra, color = Gray, age = 48 }]
 ```
 
-### Optimised key-value cache
+### Optimized key-value cache
 ```java
-// Key-value searches are optimised in the background!
-Optional<Hare> harry = Hare.stream()
+// Key-value searches are optimized in the background!
+Optional<Hare> harry = hares.stream()
     .filter(NAME.equal("Harry"))
     .findAny();
 ```
@@ -50,9 +56,9 @@ Optional[HareImpl { id = 1, name = Harry, color = Gray, age = 3 }]
 ### Entities are linked
 ```java
 // Different tables form a traversable graph in memory.
-Optional<Carrot> carrot = Hare.stream()
+Optional<Carrot> carrot = hares.stream()
     .filter(NAME.equal("Harry"))
-    .flatMap(Hare::carrots) // Carrot is a foreign key table.
+    .flatMap(Hare::findCarrots) // Carrot is a foreign key table.
     .findAny();
 ```
 The value of "carrot" is:
@@ -64,7 +70,7 @@ Optional[CarrotImpl { id = 1, name = The big one, owner = 1, rival = 3 }]
 ```java
 // Just find any carrot that we can use in 
 // this example!
-Carrot carrot = Carrot.stream().findAny().get();
+Carrot carrot = carrots.stream().findAny().get();
 
 // column "rival" can be null so we will
 // get an Optional for free!
@@ -79,12 +85,12 @@ Optional[HareImpl { id = 3, name = Henry, color = Black, age = 9 }]
 ```java
 // Find all hares that share name with a human using multiple 
 // threads.
-Hare.stream()
-    .parallel()
-    .filter(h -> Human.stream()
-        .filter(n -> h.getName().equals(n.getName()))
-        .findAny().isPresent()
-    ).forEach(System.out::println);
+hares.stream()
+        .parallel()
+        .filter(hare -> humans.stream()
+                .filter(Human.NAME.equal(hare.getName()))
+                .findAny().isPresent()
+        ).forEach(System.out::println);
 ```
  
 ### Full access to transaction metadata
@@ -102,7 +108,7 @@ Consumer<MetaResult<Hare>> metaListener = meta -> {
     });
 };
 
-Optional<Hare> harry = Hare.builder()
+Optional<Hare> harry = hares.newInstance()
     .setName("Harry")
     .setColor("Gray")
     .setAge(3)
@@ -117,13 +123,13 @@ thowable = nothing thrown :-)
       
 ### Convert to JSON
 ```java
-// Export a hare to JSON format
-String one = Hare.builder()
+// Encode a hare to JSON format
+String one = hares.newInstance()
     .setName("Harry")
     .toJson();
 
 // List all hares in JSON format
-String many = Hare.stream()
+String many = hares.stream()
     .collect(CollectorUtil.toJson());
 ```
 The value of "one" is
