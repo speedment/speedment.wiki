@@ -1,5 +1,7 @@
 Here are a few examples of how you could use Speedment from your code. The API works well both for small Java applications and complex Java applications (e.g. with different class loaders, J2EE web servers etc.)
 
+At the end of this page, you can see the structure of the underlying database and content of the different tables. Use this as a reference for the different examples.
+
 ### Easy initialization
 ```java
 // A configuration-class is generated from the database.
@@ -142,3 +144,67 @@ The value of "many" is
 ```
 
 A complete guide of the JSON output formatting capabilities is [available here](https://github.com/speedment/speedment/wiki/Formatting-your-output-as-JSON).
+
+
+### Underlying Database
+```sql
+mysql> explain hare;
++-------+-------------+------+-----+---------+----------------+
+| Field | Type        | Null | Key | Default | Extra          |
++-------+-------------+------+-----+---------+----------------+
+| id    | int(11)     | NO   | PRI | NULL    | auto_increment |
+| name  | varchar(45) | NO   |     | NULL    |                |
+| color | varchar(45) | NO   |     | NULL    |                |
+| age   | int(11)     | NO   |     | NULL    |                |
++-------+-------------+------+-----+---------+----------------+
+
+mysql> explain carrot;
++-------+-------------+------+-----+---------+----------------+
+| Field | Type        | Null | Key | Default | Extra          |
++-------+-------------+------+-----+---------+----------------+
+| id    | int(11)     | NO   | PRI | NULL    | auto_increment |
+| name  | varchar(45) | NO   |     | NULL    |                |
+| owner | int(11)     | NO   |     | NULL    |                |
+| rival | int(11)     | YES  |     | NULL    |                |
++-------+-------------+------+-----+---------+----------------+
+
+mysql> explain human;
++-------+-------------+------+-----+---------+----------------+
+| Field | Type        | Null | Key | Default | Extra          |
++-------+-------------+------+-----+---------+----------------+
+| id    | int(11)     | NO   | PRI | NULL    | auto_increment |
+| name  | varchar(45) | NO   |     | NULL    |                |
++-------+-------------+------+-----+---------+----------------+
+
+mysql> select * from hare;
++----+-----------+--------+-----+
+| id | name      | color  | age |
++----+-----------+--------+-----+
+|  1 | Harry     | Gray   |   3 |
+|  2 | Henrietta | White  |   2 |
+|  3 | Henry     | Black  |   9 |
+|  4 | Olle      | Yellow |   8 |
+|  5 | Olle2     | Yellow |   8 |
+|  6 | Olle3     | Yellow |   8 |
+|  7 | perra     | Gray   |  48 |
++----+-----------+--------+-----+
+
+mysql> select * from carrot;
++----+--------------------+-------+-------+
+| id | name               | owner | rival |
++----+--------------------+-------+-------+
+|  1 | The big one        |     1 |     3 |
+|  2 | Orange             |     1 |     2 |
+|  3 | The small          |     2 |  NULL |
+|  4 | The old and rotten |     3 |  NULL |
++----+--------------------+-------+-------+
+
+mysql> select * from human;
++----+-------+
+| id | name  |
++----+-------+
+|  1 | Harry |
+|  2 | Alice |
++----+-------+
+```
+
