@@ -27,7 +27,9 @@ The value of "harry" is:
 ```text
 HareImpl { id = 1, name = Harry, color = Gray, age = 3 }
 ```
-If there is an error when data is persisted (e.g. if you use an id that is already used), an unchecked ```java SpeedmentException``` is thrown. Catch the exception if you want to find out what went wrong.
+Note that the database created an id automatically and you got back the id automatically in the ```harry``` variable.
+
+If there is an error when data is persisted (e.g. if you chose to set the id explicitly and that id was already used), an unchecked ```SpeedmentException``` is thrown. Catch the exception if you want to find out what went wrong.
 
 ### Easy querying
 ```java
