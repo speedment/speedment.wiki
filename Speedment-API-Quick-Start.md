@@ -56,6 +56,7 @@ The value of "harry" is:
 ```text
 Optional[HareImpl { id = 1, name = Harry, color = Gray, age = 3 }]
 ```
+Use the predicates that are built in (e.g using Hare.ID, Hare.NAME and Hare.AGE) for each Field and your performance will always stay on top. The query above, for example, will be translated to a SQL-query ```select id, name, age from hare where name = 'Harry'``` so that the stream only iterates over a minimum amount of rows.
     
 ### Entities are linked
 ```java
