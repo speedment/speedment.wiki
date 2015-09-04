@@ -13,7 +13,7 @@ Because Speedment cares about your passwords, secret stuff are never stored else
 
 The ```Speedment``` variable holds the entire execution environment for the Speedment framework and you need this variable to run your application. The ```Speedment``` class makes up a pluggable component platform. You can plug in your own custom component implementations if you want to change how Speedment behaves. 
 
-The ```hares``` variable is a reference to the hare ```Manager```. A Manager is an abstraction for a specific table in the underlying database. You will use this variable when you are working with the specific table.
+The ```hares``` variable is a reference to a hare ```Manager```. A Manager is an abstraction for a specific table in the underlying database. As you will see in the examples below, managers are of great importance.
 
 ### Easy persistence
 ```java
