@@ -1,6 +1,6 @@
 Here are a few examples of how you could use Speedment from your code. The API works well both for small Java applications and complex Java applications (e.g. with different class loaders, J2EE web servers etc.)
 
-At the [end of this page](./Speedment-API-Quick-Start#Database), you can see the structure of the underlying database and content of the different tables. Use this as a reference for the different examples.
+At the [end of this page](./Speedment-API-Quick-Start#database), you can see the structure of the underlying database and content of the different tables. Use this as a reference for the different examples.
 
 ### Easy initialization
 ```java
