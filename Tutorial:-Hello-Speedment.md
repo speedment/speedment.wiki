@@ -79,6 +79,7 @@ package com.company.speedment.test.hellospeedment;
 public class Main {
     public static void main(String... params) {
         Speedment speedment = new HellospeedmentApplication().build();
+        Manager<User> users = speedment.managerOf(User.class);
     }
 }
 ```
@@ -108,7 +109,7 @@ final int age = scn.nextInt();
 
 Now we want to persist this information to the database. This is done by creating a builder os a particular entity and calling `persist()` on it.
 ```java
-User.builder()
+users.builder()
     .setName(name)
     .setAge(age)
     .persist();
@@ -116,23 +117,22 @@ User.builder()
 
 We can also react on the query, printing a message if anything failed. This could for an example happen if the name is already persisted.
 ```java
-final Optional<User> oUser = User.builder()
-    .setName(name)
-    .setAge(age)
-    .persist();
-
-if (oUser.isPresent()) {
-    final User user = oUser.get();
-    System.out.print("Hello, " + user.getName() + "!");
-} else {
-    System.out.print("Why are you so persistant?");
+try {
+    User = users.newInstance()
+        .setName(name)
+        .setAge(age)
+        .persist();
+        System.out.print("Hello, " + user.getName() + "!");
+} catch (SpeedmentException se) {
+   System.out.print("Why are you so persistant?");
+   se.printStackTrace();
 }
 ```
 
 If you want to know exactly what is happening with your `persist()` command, you can provide a listener. There is one predefined listener that will convert metadata to text, so you can use that for testing. Of course, you can provide your own custom listener too.
 
 ```java
-final Optional<User> oUser = User.builder()
+User user = users.newInstance()
     .setName(name)
     .setAge(age)
     .persist(MetadataUtil.toText(System.out::println));
