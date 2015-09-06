@@ -78,7 +78,7 @@ package com.company.speedment.test.hellospeedment;
  */
 public class Main {
     public static void main(String... params) {
-        new HellospeedmentApplication().start();
+        Speedment speedment = new HellospeedmentApplication().build();
     }
 }
 ```
@@ -86,9 +86,9 @@ public class Main {
 The `HellospeedmentApplication`-class is generated automatically by Speedment and will connect to the database and handle all the initialization for you! If you have a password on your MySQL database, you will need to set that manually like this:
 
 ```java 
-new HellospeedmentApplication()
+Speedment speedment = new HellospeedmentApplication()
     .withPassword("YourSuperSecretPassword")
-    .start();
+    .build();
 ```
 Speedment takes your security seriously and will not store your passwords in any configuration files.
 
