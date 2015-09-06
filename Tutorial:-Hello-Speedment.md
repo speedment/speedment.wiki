@@ -107,9 +107,9 @@ System.out.print("What is your age? ");
 final int age = scn.nextInt();
 ```
 
-Now we want to persist this information to the database. This is done by creating a builder os a particular entity and calling `persist()` on it.
+Now we want to persist this information to the database. This is done by creating a new entity, setting its values, and calling `persist()` on it.
 ```java
-users.builder()
+users.newInstance()
     .setName(name)
     .setAge(age)
     .persist();
