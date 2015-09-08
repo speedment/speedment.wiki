@@ -43,7 +43,8 @@ And now we can start with the java part. Open up your favorite IDE and add the `
 Go into your `src/main/groovy/` folder, creating it if it doesn't exist, and create a new file called `speedment.groovy`. Enter the following details into the file:
 
 ```groovy
-import com.speedment.core.config.model.parameters.*
+import com.speedment.config.parameters.OrderType;
+import com.speedment.internal.core.db.MySqlDbmsHandler;
 
 name = "errors";
 enabled = true;
@@ -54,8 +55,8 @@ dbms {
     name = "db0";
     enabled = true;
     username = "root";
-    password = "!ROOT PASSWORD HERE!";
-    type = StandardDbmsType.MYSQL;
+    password = "!!!ROOT PASSWORD HERE!!!";
+    typeName = "MySQL";
     ipAddress = "127.0.0.1";
     port = 3306;
 
@@ -121,15 +122,22 @@ Now when all the database code has been generated it is easy to add logging to t
 ```java
 public final class ErrorLogger {
     
+    private final Speedment speed;
+    private final ErrorManager errors;
+
     private ErrorLogger() {
-        new ErrorsApplication()
+        speed = new ErrorsApplication()
             .withUsername("error_logger")
             .withPassword("pass1234")
-            .start();
+            .build();
+
+        errors = speed.managerOf(Error.class);
     }
     
     public void log(Throwable thrw) {
-        Error.builder().setMessage(thrw.getMessage()).persist();
+        errors.newInstance()
+            .setMessage(thrw.getMessage())
+            .persist();
     }
     
     public static ErrorLogger inst() {
