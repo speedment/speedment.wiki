@@ -32,7 +32,7 @@ Make sure that you use the latest ${speedment.version} available. If you compile
 ## Step 2 - Join the community
 ![Enter your email adress](https://raw.githubusercontent.com/speedment/speedment-resources/master/src/main/resources/wiki/gui/join_the_community.png)
 
-The first time the GUI launches, you will be able to fill out your email adress to join our java-community.
+The first time the GUI launches, you will be able to fill out your email address to join our java-community.
 
 ## Step 3 - Connect to your database
 ![Enter your database credentials](https://raw.githubusercontent.com/speedment/speedment-resources/master/src/main/resources/wiki/gui/connect_to_database.png)
