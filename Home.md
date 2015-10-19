@@ -1,4 +1,4 @@
-Welcome to the Speedment Wiki! In the menu at the right you will find useful guides about how to use the ORM and GUI. Remember that you **must** always run Java 8 to use speedment.
+Welcome to the Speedment Wiki! In the menu at the right you will find useful guides about how to use the framework.
 
 ## Documentation
 You can read [the API Quick Start here](https://github.com/speedment/speedment/wiki/Speedment-API-Quick-Start)
