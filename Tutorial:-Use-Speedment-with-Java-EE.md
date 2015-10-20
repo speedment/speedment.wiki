@@ -3,7 +3,9 @@ When developing distributed applications that communicates over the web it is us
 ### Prerequisites
 In this tutorial we use Netbeans IDE bundled with JDK 8 and Java EE. You can use any major IDE, but you might need to change some of the steps in the tutorial to better fit that environment.
 
-You will also need a Glassfish-server installed on your machine as well as a properly setup JDBC connection to database you wish to work with. A guide on how to setup a JDBC connection in GlassFish [is available here](https://netbeans.org/kb/docs/web/mysql-webapp.html).
+In this example we use a Glassfish server preinstalled on the development machine. Speedment requires a JDBC connection to work. A guide on how to setup a JDBC connection in GlassFish [is available here](https://netbeans.org/kb/docs/web/mysql-webapp.html).
+
+If you want to use some other server software than Glassfish this should work just fine, but you might have to do some minor adjustments to the instructions in this tutorial.
 
 Step 1: Create a new Java EE Project
 ------------------------------------
