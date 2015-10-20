@@ -9,7 +9,7 @@
 2. [Hello Speedment](https://github.com/speedment/speedment/wiki/Tutorial:-Hello-Speedment)
 3. [Build a Social Network](https://github.com/speedment/speedment/wiki/Tutorial:-Build-a-Social-Network)
 4. [Log errors in a database](https://github.com/speedment/speedment/wiki/Tutorial:-Log-errors-in-a-database)
-5. [Using Speedment with Java EE](https://github.com/speedment/speedment/wiki/Tutorial:-Use-Speedment-with-Java-EE)
+5. [Use Speedment with Java EE](https://github.com/speedment/speedment/wiki/Tutorial:-Use-Speedment-with-Java-EE)
 
 ## Other Resources
 [www.speedment.org](http://speedment.org)
