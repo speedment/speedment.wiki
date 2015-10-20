@@ -11,7 +11,7 @@
 4. [Log errors in a database](https://github.com/speedment/speedment/wiki/Tutorial:-Log-errors-in-a-database)
 5. [Use Speedment with Java EE](https://github.com/speedment/speedment/wiki/Tutorial:-Use-Speedment-with-Java-EE)
 
-## Contribute
+## Socialize
 1. [Chat on Gitter](https://gitter.im/speedment/speedment)
 2. [Follow on Twitter](https://twitter.com/Speedment)
 
