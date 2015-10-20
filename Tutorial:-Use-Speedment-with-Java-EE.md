@@ -114,6 +114,10 @@ public class MyAwesomeService {
 }
 ```
 
+Now you will see a yellow warning-flag appearing next to the class declaration. This is because Netbeans will need to configure the project for Java EE the first time you create a service. To do this, simply press the `Configure REST using Java EE 6 specification` option.
+
+![Configure the server to use Java EE 6 specification](https://raw.githubusercontent.com/speedment/speedment-resources/master/src/main/resources/wiki/javaee/step7_configure-server.png)
+
 Implementing the business logic with Speedment is easy! We simple call the `trades()` method in the `App` singleton we created earlier and filter out the rows added during the last hour. Speedment entities also has a convenient `toJson()`-method that we can use.
 
 ```java
