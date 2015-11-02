@@ -55,7 +55,7 @@ We have prepared some files to the lab in advance so your project view will prob
 Three files have been provided to help you get started. The first file, `Server.java`, is the entry-point of our program and the file where we will write our business logic. As you can see, the file already contains empty shells for the methods defined in the social photo network API. The second file, `ServerAPI.java`, is an interface for the same API methods that `Server` implements. Finally, `ServerBase.java` is a helper class for receiving http requests can delegating them to the correct API method.
 
 ## Generating code
-Now when the project is setup it is time to connect to our database and generate some code. Clean and build the entire server project so that all the dependencies are downloaded from the Maven central and then execute the `speedment gui`-goal. It should start the GUI.
+Now when the project is setup it is time to connect to our database and generate some code. Clean and build the entire server project so that all the dependencies are downloaded from the Maven central and then execute the `speedment:gui`-goal. It should start the GUI.
 
 ![Maven targets](https://raw.githubusercontent.com/speedment/speedment-resources/master/src/main/resources/wiki/gui/netbeans_maven_targets.png)
 
