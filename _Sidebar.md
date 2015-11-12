@@ -10,6 +10,7 @@
 3. [Build a Social Network](https://github.com/speedment/speedment/wiki/Tutorial:-Build-a-Social-Network)
 4. [Log errors in a database](https://github.com/speedment/speedment/wiki/Tutorial:-Log-errors-in-a-database)
 5. [Use Speedment with Java EE](https://github.com/speedment/speedment/wiki/Tutorial:-Use-Speedment-with-Java-EE)
+6. [Writing Custom Extensions](https://github.com/speedment/speedment/wiki/Tutorial:-Writing-your-own-extensions)
 
 ## Socialize
 1. [Chat on Gitter](https://gitter.im/speedment/speedment)
