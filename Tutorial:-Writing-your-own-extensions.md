@@ -57,7 +57,7 @@ public final class Awesome extends Apache2AbstractComponent {
     }
 
     @Override
-    public AbstractComponent init() {
+    public AbstractComponent initialize() {
         // Write some code here...
         return this;
     }
