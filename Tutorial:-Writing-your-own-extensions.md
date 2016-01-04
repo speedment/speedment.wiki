@@ -47,7 +47,7 @@ The real magic of the plugins is done inside the component class. Here we can ho
 ```java
 public final class Awesome extends Apache2AbstractComponent {
 
-    public PivotgridPluginComponent(Speedment speedment) {
+    public Awesome(Speedment speedment) {
         super(speedment);
     }
 
