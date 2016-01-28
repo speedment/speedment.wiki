@@ -1,4 +1,4 @@
-Speedment use Groovy configuration files to generate java code from your database. The groovy files can either be created manually or by using the Speedment GUI.
+Speedment use Groovy configuration files to generate java code from your database. The groovy files can either be created manually or by using the Speedment UI.
 
 ## Step 1 - Add Speedment to your pom.xml
 To use Speedment in a Maven project, simply copy and paste the following lines (between the ... marker  lines) into your pom.xml-file.
@@ -26,7 +26,7 @@ To use Speedment in a Maven project, simply copy and paste the following lines (
 </dependencies>
 ```
 
-Make sure that you use the latest ${speedment.version} available. If you compile the project, you will  have two new Maven goals to play with! To launch the GUI, simply call `mvn speedment:gui` or run it from your IDE as illustrated in the picture below.
+Make sure that you use the latest ${speedment.version} available. If you compile the project, you will  have two new Maven goals to play with! To launch the UI, simply call `mvn speedment:gui` or run it from your IDE as illustrated in the picture below.
 
 ![Maven targets](https://raw.githubusercontent.com/speedment/speedment-resources/master/src/main/resources/wiki/gui/netbeans_maven_targets.png)
 
@@ -35,7 +35,7 @@ Make sure that you use the latest ${speedment.version} available. If you compile
 
 ![Enter your email adress](https://raw.githubusercontent.com/speedment/speedment-resources/master/src/main/resources/wiki/gui/join_the_community.png)
 
-The first time the GUI launches, you will be able to fill out your email address to join our java-community.
+The first time the UI launches, you will be able to fill out your email address to join our java-community.
 
 
 ## Step 3 - Connect to your database
@@ -49,7 +49,7 @@ Connect to your database. The Open Source version supports open source database 
 
 ![Press the generate button](https://raw.githubusercontent.com/speedment/speedment-resources/master/src/main/resources/wiki/gui/generate_code.png)
 
-Inside the GUI, you can either change the configuration using the controls or just go ahead and press **Generate code**!
+Inside the UI, you can either change the configuration using the controls or just go ahead and press **Generate code**!
 
 
 ## Step 5 - Done!
