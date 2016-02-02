@@ -5,7 +5,7 @@
 2. [Read JavaDoc Online](http://www.javadoc.io/doc/com.speedment/speedment/)
 
 ## Tutorials
-1. [Get started with the GUI](https://github.com/speedment/speedment/wiki/Tutorial:-Get-started-with-the-GUI)
+1. [Get started with the GUI](https://github.com/speedment/speedment/wiki/Tutorial:-Get-started-with-the-UI)
 2. [Hello Speedment](https://github.com/speedment/speedment/wiki/Tutorial:-Hello-Speedment)
 3. [Build a Social Network](https://github.com/speedment/speedment/wiki/Tutorial:-Build-a-Social-Network)
 4. [Log errors in a database](https://github.com/speedment/speedment/wiki/Tutorial:-Log-errors-in-a-database)
