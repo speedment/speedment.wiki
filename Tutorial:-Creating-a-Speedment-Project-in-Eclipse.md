@@ -1,6 +1,6 @@
 In this tutorial we will use an Archetype to get a new Speedment Maven Project up and running on the Eclipse IDE. We will be using Eclipse Mars (with Maven support) for this guide, but the steps should be similar in earlier versions of the development tool as well.
 
-# Step 1: Creating the Project
+## Step 1: Creating the Project
 ![Eclipse Blank Startscreen](https://raw.githubusercontent.com/speedment/speedment-resources/master/src/main/resources/wiki/eclipse/startscreen.png)
 
 Open up a new Eclipse Workspace where you want to put your Speedment project.
@@ -50,7 +50,7 @@ Enter a Group Id and an Artifact id for you own app. In this example we named it
 
 The new speedment project has now been created!
 
-# Step 2: Running the Speedment GUI Maven Goal
+## Step 2: Running the Speedment GUI
 To start generating code from your database you will need to launch the Speedment UI. The process of doing this is a bit different in Eclipse than in NetBeans or IntelliJ. Since there are no list in the IDE over available maven goals, we will need to run the gui goal manually.
 
 ![Running the Maven Goal for the first time](https://raw.githubusercontent.com/speedment/speedment-resources/master/src/main/resources/wiki/eclipse/running_the_maven_goal_for_the_first_time.png)
@@ -67,7 +67,7 @@ When you have done this, press "Apply" to save your settings and then you can pr
 
 When you want to run the speedment:gui-goal again, you can simply press the arrow-down icon beside the "Run" button in the toolbar and select the goal you just created. This will relaunch the UI.
 
-# Step 3: Proceed in the User Interface
+## Step 3: Proceed in the User Interface
 ![Connect to the database using the user interface](https://raw.githubusercontent.com/speedment/speedment-resources/master/src/main/resources/wiki/eclipse/ui_connect_to_db.png)
 
 When the User Interface launches, simply follow the steps explained [in this separate tutorial](https://github.com/speedment/speedment/wiki/Tutorial:-Get-started-with-the-UI) to begin generating your custom database code!
