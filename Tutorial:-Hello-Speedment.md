@@ -118,7 +118,7 @@ users.newInstance()
 We can also react on the query, printing a message if anything failed. This could for an example happen if the name is already persisted.
 ```java
 try {
-    User = users.newInstance()
+    User user = users.newInstance()
         .setName(name)
         .setAge(age)
         .persist();
