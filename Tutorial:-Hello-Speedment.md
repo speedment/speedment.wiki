@@ -24,6 +24,8 @@ CREATE TABLE IF NOT EXISTS `user` (
 In your favorite IDE, create a new Maven project and *make sure the project is using Java 8*, if you do not use Java 8 or above, the code will not work at all.
 
 Then add the following to your project's `pom.xml`-file:
+ ### MySQL
+
 ```xml
 <build>
     <plugins>
@@ -31,7 +33,14 @@ Then add the following to your project's `pom.xml`-file:
         <plugin>
             <groupId>com.speedment</groupId>
             <artifactId>speedment-maven-plugin</artifactId>
-            <version>${speedment.version}</version>
+            <version>2.3.1</version>
+            <dependencies>
+                <dependency>
+                    <groupId>mysql</groupId>
+                    <artifactId>mysql-connector-java</artifactId>
+                    <version>5.1.38</version>
+                </dependency>
+            </dependencies> 
         </plugin>
         ...
     </plugins>
@@ -41,13 +50,94 @@ Then add the following to your project's `pom.xml`-file:
     <dependency>
         <groupId>com.speedment</groupId>
         <artifactId>speedment</artifactId>
-        <version>${speedment.version}</version>
+        <version>2.3.1</version>
+    </dependency>
+    <dependency>
+        <groupId>mysql</groupId>
+        <artifactId>mysql-connector-java</artifactId>
+        <version>5.1.38</version>
     </dependency>
     ...
 </dependencies>
 ```
 
-Two new Maven targets will be available, `speedment:generate` and `speedment:gui`. `generate` is used to generate code from an existing `.groovy` project file and `gui` is used to connect to a database and create a groovy-file from that. We will use the `gui` command.
+### PostgreSQL
+
+```xml
+<build>
+    <plugins>
+        ...
+        <plugin>
+            <groupId>com.speedment</groupId>
+            <artifactId>speedment-maven-plugin</artifactId>
+            <version>2.3.1</version>
+            <dependencies>
+                <dependency>
+                    <groupId>org.postgresql</groupId>
+                    <artifactId>postgresql</artifactId>
+                    <version>9.4-1206-jdbc4</version>
+                </dependency>
+            </dependencies> 
+        </plugin>
+        ...
+    </plugins>
+</build>
+<dependencies>
+    ...
+    <dependency>
+        <groupId>com.speedment</groupId>
+        <artifactId>speedment</artifactId>
+        <version>2.3.1</version>
+    </dependency>
+    <dependency>
+        <groupId>org.postgresql</groupId>
+        <artifactId>postgresql</artifactId>
+        <version>9.4-1206-jdbc4</version>
+    </dependency>
+    ...
+</dependencies>
+```
+
+### MariaDB
+
+```xml
+<build>
+    <plugins>
+        ...
+        <plugin>
+            <groupId>com.speedment</groupId>
+            <artifactId>speedment-maven-plugin</artifactId>
+            <version>2.3.1</version>
+            <dependencies>
+                <dependency>
+                    <groupId>org.mariadb.jdbc</groupId>
+                    <artifactId>mariadb-java-client</artifactId>
+                    <version>1.4.0</version>
+                </dependency>
+            </dependencies> 
+        </plugin>
+        ...
+    </plugins>
+</build>
+<dependencies>
+    ...
+    <dependency>
+        <groupId>com.speedment</groupId>
+        <artifactId>speedment</artifactId>
+        <version>2.3.1</version>
+    </dependency>
+    <dependency>
+        <groupId>org.mariadb.jdbc</groupId>
+        <artifactId>mariadb-java-client</artifactId>
+        <version>1.4.0</version>
+    </dependency>
+    ...
+</dependencies>
+```
+
+Make sure that you use the latest `${speedment.version}` available.
+
+Two new Maven targets will be available, `speedment:generate` and `speedment:gui`. `generate` is used to generate code from an existing `.json` project file and `gui` is used to connect to a database and create a json-file from that. We will use the `gui` command.
 
 ![Maven targets](https://raw.githubusercontent.com/speedment/speedment-resources/master/src/main/resources/wiki/gui/netbeans_maven_targets.png)
 
