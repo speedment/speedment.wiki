@@ -11,6 +11,7 @@
 4. [Log errors in a database](https://github.com/speedment/speedment/wiki/Tutorial:-Log-errors-in-a-database)
 5. [Use Speedment with Java EE](https://github.com/speedment/speedment/wiki/Tutorial:-Use-Speedment-with-Java-EE)
 6. [Writing Custom Extensions](https://github.com/speedment/speedment/wiki/Tutorial:-Writing-your-own-extensions)
+7. [Import Custom TypeMappers](https://github.com/speedment/speedment/wiki/Tutorial:-Plug-in-a-Custom-TypeMapper)
 
 ## Socialize
 1. [Chat on Gitter](https://gitter.im/speedment/speedment)
