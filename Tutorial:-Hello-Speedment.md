@@ -24,7 +24,8 @@ CREATE TABLE IF NOT EXISTS `user` (
 In your favorite IDE, create a new Maven project and *make sure the project is using Java 8*, if you do not use Java 8 or above, the code will not work at all.
 
 Then add the following to your project's `pom.xml`-file:
- ### MySQL
+
+### MySQL
 
 ```xml
 <build>
