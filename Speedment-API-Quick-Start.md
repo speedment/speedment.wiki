@@ -18,7 +18,7 @@ The ```hares``` variable is a reference to a hare ```Manager```. A Manager is an
 ### Easy persistence
 ```java
 // A builder like pattern can be used to create an entity in a database.
-Hare harry = hares.newInstance()
+Hare harry = hares.newEmptyEntity()
     .setName("Harry")
     .setColor("Gray")
     .setAge(3)
@@ -114,7 +114,7 @@ Consumer<MetaResult<Hare>> metaListener = meta -> {
     });
 };
 
-Optional<Hare> harry = hares.newInstance()
+Optional<Hare> harry = hares.newEmptyEntity()
     .setName("Harry")
     .setColor("Gray")
     .setAge(3)
@@ -130,7 +130,7 @@ thowable = nothing thrown :-)
 ### Convert to JSON
 ```java
 // Encode a hare to JSON format
-String one = hares.newInstance()
+String one = hares.newEmptyEntity()
     .setName("Harry")
     .toJson();
 
