@@ -135,7 +135,7 @@ public final class ErrorLogger {
     }
     
     public void log(Throwable thrw) {
-        errors.newInstance()
+        errors.newEmptyEntity()
             .setMessage(thrw.getMessage())
             .persist();
     }
