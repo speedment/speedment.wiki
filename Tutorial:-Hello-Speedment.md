@@ -200,7 +200,7 @@ final int age = scn.nextInt();
 
 Now we want to persist this information to the database. This is done by creating a new entity, setting its values, and calling `persist()` on it.
 ```java
-users.newInstance()
+users.newEmptyEntity()
     .setName(name)
     .setAge(age)
     .persist();
@@ -209,7 +209,7 @@ users.newInstance()
 We can also react on the query, printing a message if anything failed. This could for an example happen if the name is already persisted.
 ```java
 try {
-    User user = users.newInstance()
+    User user = users.newEmptyEntity()
         .setName(name)
         .setAge(age)
         .persist();
@@ -223,7 +223,7 @@ try {
 If you want to know exactly what is happening with your `persist()` command, you can provide a listener. There is one predefined listener that will convert metadata to text, so you can use that for testing. Of course, you can provide your own custom listener too.
 
 ```java
-User user = users.newInstance()
+User user = users.newEmptyEntity()
     .setName(name)
     .setAge(age)
     .persist(MetadataUtil.toText(System.out::println));
