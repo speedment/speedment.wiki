@@ -34,7 +34,7 @@ Then add the following to your project's `pom.xml`-file:
         <plugin>
             <groupId>com.speedment</groupId>
             <artifactId>speedment-maven-plugin</artifactId>
-            <version>2.3.2</version>
+            <version>2.3.3</version>
             <dependencies>
                 <dependency>
                     <groupId>mysql</groupId>
@@ -51,7 +51,7 @@ Then add the following to your project's `pom.xml`-file:
     <dependency>
         <groupId>com.speedment</groupId>
         <artifactId>speedment</artifactId>
-        <version>2.3.2</version>
+        <version>2.3.3</version>
     </dependency>
     <dependency>
         <groupId>mysql</groupId>
@@ -71,7 +71,7 @@ Then add the following to your project's `pom.xml`-file:
         <plugin>
             <groupId>com.speedment</groupId>
             <artifactId>speedment-maven-plugin</artifactId>
-            <version>2.3.2</version>
+            <version>2.3.3</version>
             <dependencies>
                 <dependency>
                     <groupId>org.postgresql</groupId>
@@ -88,7 +88,7 @@ Then add the following to your project's `pom.xml`-file:
     <dependency>
         <groupId>com.speedment</groupId>
         <artifactId>speedment</artifactId>
-        <version>2.3.2</version>
+        <version>2.3.3</version>
     </dependency>
     <dependency>
         <groupId>org.postgresql</groupId>
@@ -108,7 +108,7 @@ Then add the following to your project's `pom.xml`-file:
         <plugin>
             <groupId>com.speedment</groupId>
             <artifactId>speedment-maven-plugin</artifactId>
-            <version>2.3.2</version>
+            <version>2.3.3</version>
             <dependencies>
                 <dependency>
                     <groupId>org.mariadb.jdbc</groupId>
@@ -125,7 +125,7 @@ Then add the following to your project's `pom.xml`-file:
     <dependency>
         <groupId>com.speedment</groupId>
         <artifactId>speedment</artifactId>
-        <version>2.3.2</version>
+        <version>2.3.3</version>
     </dependency>
     <dependency>
         <groupId>org.mariadb.jdbc</groupId>
