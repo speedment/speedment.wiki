@@ -152,6 +152,20 @@ The value of "many" is
 A complete guide of the JSON output formatting capabilities is [available here](https://github.com/speedment/speedment/wiki/Formatting-your-output-as-JSON).
 
 
+### Logging
+Logging is supported by the application builder. 
+
+```java
+HaresApplication loggingApp = new HaresApplicationBuilder()
+                .withPassword("myPwd")
+                .withLoggingOf(STREAM)
+                .withLoggingOf(PERSIST)
+                .withLoggingOf(UPDATE)
+                .withLoggingOf(REMOVE)
+                .build();
+```
+
+
 #Database
 ```sql
 mysql> explain hare;
