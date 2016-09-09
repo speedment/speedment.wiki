@@ -29,7 +29,7 @@ To use Speedment in a Maven project, simply copy and paste the following lines (
 Make sure that you use the latest ${speedment.version} available. If you compile the project, you will  have two new Maven goals to play with! To launch the UI, simply call `mvn speedment:tool` or run it from your IDE as illustrated in the picture below.
 
 
-![Maven targets](https://raw.githubusercontent.com/speedment/speedment-resources/master/src/main/resources/wiki/gui/netbeans_maven_targets.png)
+![Maven targets](https://raw.githubusercontent.com/speedment/speedment-resources/master/src/main/resources/wiki/gui/idea_maven_targets.png)
 
 
 ## Step 2 - Join the community
@@ -48,7 +48,7 @@ Connect to your database. The Open Source version supports open source database 
 
 ## Step 4 - Generate java-code
 
-![Press the generate button](https://raw.githubusercontent.com/speedment/speedment-resources/master/src/main/resources/wiki/gui/generate_code.png)
+![Press the generate button](https://raw.githubusercontent.com/speedment/speedment-resources/master/src/main/resources/wiki/gui/tool_gui_ready_to_generate.png)
 
 Inside the UI, you can either change the configuration using the controls or just go ahead and press **Generate code**!
 
