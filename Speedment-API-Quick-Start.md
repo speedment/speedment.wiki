@@ -132,13 +132,12 @@ thowable = nothing thrown :-)
 ### Convert to JSON
 ```java
 // Encode a hare to JSON format
-String one = hares.newEmptyEntity()
-    .setName("Harry")
-    .toJson();
+ Human harry = humans.newEmptyEntity().setName("Harry");
+ String one = JsonEncoder.allOf(humans).apply(harry);
 
 // List all hares in JSON format
-String many = hares.stream()
-    .collect(CollectorUtil.toJson());
+String many = humans.stream()
+            .collect(JsonCollector.toJson(allOf(humans)));
 ```
 The value of "one" is
 ```text
