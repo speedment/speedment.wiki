@@ -104,33 +104,6 @@ hares.stream()
         ).forEach(System.out::println);
 ```
  
-### Full access to transaction metadata
-```java
-// If an SQL storage engine is used, you may set up your own
-// listener to obtain the actual transaction metadata.
-Consumer<MetaResult<Hare>> metaListener = meta -> {
-    meta.getSqlMetaResult().ifPresent(sql -> {
-        System.out.println("sql = " + sql.getQuery());
-        System.out.println("params = " + sql.getParameters());
-        System.out.println("thowable = " + sql.getThrowable()
-          .map(t -> t.getMessage())
-          .orElse("nothing thrown :-) ")
-        );
-    });
-};
-
-Optional<Hare> harry = hares.newEmptyEntity()
-    .setName("Harry")
-    .setColor("Gray")
-    .setAge(3)
-    .persist(metaListener);
-```
-This will produce the following output:
-```text
-sql = insert into hares.hare(id, name, color, age) values (?, ?, ?, ?)
-params = [null, Harry, Gray, 3]
-thowable = nothing thrown :-) 
-```
       
 ### Convert to JSON
 ```java
@@ -155,7 +128,7 @@ A complete guide of the JSON output formatting capabilities is [available here](
 
 
 ### Logging
-Logging is supported by the application builder. 
+Logging of the invoked SQL statements is supported by the application builder. 
 
 ```java
 HaresApplication loggingApp = new HaresApplicationBuilder()
