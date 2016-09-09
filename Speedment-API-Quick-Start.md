@@ -136,8 +136,7 @@ thowable = nothing thrown :-)
  String one = JsonEncoder.allOf(humans).apply(harry);
 
 // List all hares in JSON format
-String many = humans.stream()
-            .collect(JsonCollector.toJson(allOf(humans)));
+String many = humans.stream().collect(JsonCollector.toJson(allOf(humans)));
 ```
 The value of "one" is
 ```text
