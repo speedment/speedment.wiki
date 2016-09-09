@@ -46,7 +46,8 @@ List<Hare> oldHares = hares.stream()
 ```
 The value of "oldHares" is:
 ```text
-[HareImpl { id = 3, name = Henry, color = Black, age = 9 }, HareImpl { id = 7, name = perra, color = Gray, age = 48 }]
+[HareImpl { id = 3, name = Henry, color = Black, age = 9 }, 
+ HareImpl { id = 7, name = perra, color = Gray, age = 48 }]
 ```
 
 ### Optimized key-value cache
@@ -146,7 +147,8 @@ The value of "one" is
 ```
 The value of "many" is
 ```text
-[{"id":1,"name":"Harry","color":"Gray","age":3}, {"id":2,"name":"Henrietta","color":"White","age":2}]
+[{"id":1,"name":"Harry","color":"Gray","age":3}, 
+ {"id":2,"name":"Henrietta","color":"White","age":2}]
 ```
 
 A complete guide of the JSON output formatting capabilities is [available here](https://github.com/speedment/speedment/wiki/Formatting-your-output-as-JSON).
