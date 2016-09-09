@@ -10,6 +10,8 @@ HaresApplication haresApplication = new HaresApplicationBuilder()
             .withSchema("hares")
             .build();
 HareManager hares = haresApplication.getOrThrow(HareManager.class);
+CarrotManager carrots = haresApplication.getOrThrow(CarrotManager.class);
+HumanManager humans = haresApplication.getOrThrow(HumanManager.class);
 ```
 Because Speedment cares about your passwords, secret stuff are never stored elsewhere and thus needs to be set manually.
 
