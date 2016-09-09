@@ -5,15 +5,17 @@ At the [end of this page](./Speedment-API-Quick-Start#database), you can see the
 ### Easy initialization
 ```java
 // A configuration-class is generated from the database.
-Speedment speedment = new HareApplication().withPassword("myPwd").build();
-Manager<Hare> hares = speedment.managerOf(Hare.class);
-
+HaresApplication haresApplication = new HaresApplicationBuilder()
+            .withPassword("myPwd")
+            .withSchema("hares")
+            .build();
+HareManager hares = haresApplication.getOrThrow(HareManager.class);
 ```
 Because Speedment cares about your passwords, secret stuff are never stored elsewhere and thus needs to be set manually.
 
-The ```Speedment``` variable holds the entire execution environment for the Speedment framework and you need this variable to run your application. The ```Speedment``` class makes up a pluggable component platform. You can plug in your own custom component implementations if you want to change how Speedment behaves. 
+The ```haresApplication``` variable holds the entire execution environment for the Speedment framework and you need this variable to run your application. The ```HaresApplication``` class makes up a pluggable component platform. You can plug in your own custom component implementations if you want to change how Speedment behaves. 
 
-The ```hares``` variable is a reference to a hare ```Manager```. A Manager is an abstraction for a specific table in the underlying database. As you will see in the examples below, managers are of great importance.
+The ```hares``` variable is a reference to a ```HareManager ```. A Manager is an abstraction for a specific table in the underlying database. As you will see in the examples below, managers are of great importance.
 
 ### Easy persistence
 ```java
@@ -22,7 +24,7 @@ Hare harry = hares.newEmptyEntity()
     .setName("Harry")
     .setColor("Gray")
     .setAge(3)
-    .persist();
+    .persist(hares);
 ```
 
 The value of "harry" is:
@@ -63,7 +65,7 @@ Use the predicates that are built in (e.g using Hare.ID, Hare.NAME and Hare.AGE)
 // Different tables form a traversable graph in memory.
 Optional<Carrot> carrot = hares.stream()
     .filter(NAME.equal("Harry"))
-    .flatMap(Hare::findCarrots) // Carrot is a foreign key table.
+    .flatMap(hares::findCarrots) // Carrot is a foreign key table.
     .findAny();
 ```
 The value of "carrot" is:
