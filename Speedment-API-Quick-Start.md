@@ -9,6 +9,7 @@ HaresApplication haresApplication = new HaresApplicationBuilder()
             .withPassword("myPwd")
             .withSchema("hares")
             .build();
+
 HareManager hares = haresApplication.getOrThrow(HareManager.class);
 CarrotManager carrots = haresApplication.getOrThrow(CarrotManager.class);
 HumanManager humans = haresApplication.getOrThrow(HumanManager.class);
