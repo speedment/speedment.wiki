@@ -125,8 +125,9 @@ The value of "many" is
  {"id":2,"name":"Henrietta","color":"White","age":2}]
 ```
 
+<!-- TODO - this needs an update for version 3.0
 A complete guide of the JSON output formatting capabilities is [available here](https://github.com/speedment/speedment/wiki/Formatting-your-output-as-JSON).
-
+-->
 
 ### Logging
 Logging of the invoked SQL statements is supported by the application builder. 
