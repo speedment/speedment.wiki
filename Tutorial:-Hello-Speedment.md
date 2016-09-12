@@ -140,7 +140,7 @@ Make sure that you use the latest `${speedment.version}` available.
 
 Two new Maven targets will be available, `speedment:generate` and `speedment:gui`. `generate` is used to generate code from an existing `.json` project file and `gui` is used to connect to a database and create a json-file from that. We will use the `gui` command.
 
-![Maven targets](https://raw.githubusercontent.com/speedment/speedment-resources/master/src/main/resources/wiki/gui/netbeans_maven_targets.png)
+![Maven targets](https://raw.githubusercontent.com/speedment/speedment-resources/master/src/main/resources/wiki/gui/idea_maven_targets.png)
 
 The first time the GUI launches, you will be able to fill out your email adress to join our java-community.
 
