@@ -41,7 +41,7 @@ The first time the UI launches, you will be able to fill out your email address 
 
 ## Step 3 - Connect to your database
 
-![Enter your database credentials](https://raw.githubusercontent.com/speedment/speedment-resources/master/src/main/resources/wiki/gui/connect_to_database.png)
+![Enter your database credentials](https://raw.githubusercontent.com/speedment/speedment-resources/master/src/main/resources/wiki/gui/select_database.png)
 
 Connect to your database. The Open Source version supports open source database managers. Remember to fill out the name of the database schema at the bottom!
 
