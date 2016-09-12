@@ -148,11 +148,11 @@ The first time the GUI launches, you will be able to fill out your email adress 
 
 Connect to your database. The Open Source version supports open source database managers. Remember to fill out the name of the database schema at the bottom!
 
-![Enter your database credentials](https://raw.githubusercontent.com/speedment/speedment-resources/master/src/main/resources/wiki/hellospeedment/new_project.png)
+![Enter your database credentials](https://raw.githubusercontent.com/speedment/speedment-resources/master/src/main/resources/wiki/hellospeedment/hello_speedment_select_database.png)
 
 Inside the GUI, you can either change the configuration using the controls or just go ahead and press **Generate code**!
 
-![Press the generate button](https://raw.githubusercontent.com/speedment/speedment-resources/master/src/main/resources/wiki/hellospeedment/gui.png)
+![Press the generate button](https://raw.githubusercontent.com/speedment/speedment-resources/master/src/main/resources/wiki/hellospeedment/hello_speedment_ready_to_generate.png)
 
 Done! Speedment has generated models for every table in the database! You can now switch back to your IDE and start coding or you can go back to the GUI to further configure the generation.
 
@@ -169,16 +169,16 @@ package com.company.speedment.test.hellospeedment;
  */
 public class Main {
     public static void main(String... params) {
-        Speedment speedment = new HellospeedmentApplication().build();
-        Manager<User> users = speedment.managerOf(User.class);
+        HellospeedmentApplication app = new HellospeedmentApplicationBuilder().build();
+        UserManager users = app.getOrThrow(UserManager.class);
     }
 }
 ```
 
-The `HellospeedmentApplication`-class is generated automatically by Speedment and will connect to the database and handle all the initialization for you! If you have a password on your MySQL database, you will need to set that manually like this:
+The `HellospeedmentApplication`-instance is generated automatically by Speedment and will connect to the database and handle all the initialization for you! If you have a password on your MySQL database, you will need to set that manually like this:
 
 ```java 
-Speedment speedment = new HellospeedmentApplication()
+HellospeedmentApplication app = new HellospeedmentApplicationBuilder()
     .withPassword("YourSuperSecretPassword")
     .build();
 ```
@@ -203,7 +203,7 @@ Now we want to persist this information to the database. This is done by creatin
 users.newEmptyEntity()
     .setName(name)
     .setAge(age)
-    .persist();
+    .persist(users);
 ```
 
 We can also react on the query, printing a message if anything failed. This could for an example happen if the name is already persisted.
@@ -212,21 +212,26 @@ try {
     User user = users.newEmptyEntity()
         .setName(name)
         .setAge(age)
-        .persist();
+        .persist(users);
         System.out.print("Hello, " + user.getName() + "!");
 } catch (SpeedmentException se) {
-   System.out.print("Why are you so persistant?");
+   System.out.print("Why are you so persistent?");
    se.printStackTrace();
 }
 ```
 
-If you want to know exactly what is happening with your `persist()` command, you can provide a listener. There is one predefined listener that will convert metadata to text, so you can use that for testing. Of course, you can provide your own custom listener too.
+If you want to know exactly what is happening with your `persist()` command, you can set up the application for logging as follows.
 
 ```java
+HellospeedmentApplication app = new HellospeedmentApplicationBuilder()
+    .withLoggingOf(PERSIST)
+    .build();
+UserManager users = app.getOrThrow(UserManager.class);
+
 User user = users.newEmptyEntity()
     .setName(name)
     .setAge(age)
-    .persist(MetadataUtil.toText(System.out::println));
+    .persist(users);
 ```
 
 This might give the following output:
