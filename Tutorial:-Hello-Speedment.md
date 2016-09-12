@@ -34,7 +34,7 @@ Then add the following to your project's `pom.xml`-file:
         <plugin>
             <groupId>com.speedment</groupId>
             <artifactId>speedment-maven-plugin</artifactId>
-            <version>2.3.7</version>
+            <version>3.0.0-EA</version>
             <dependencies>
                 <dependency>
                     <groupId>mysql</groupId>
@@ -50,8 +50,8 @@ Then add the following to your project's `pom.xml`-file:
     ...
     <dependency>
         <groupId>com.speedment</groupId>
-        <artifactId>speedment</artifactId>
-        <version>2.3.7</version>
+        <artifactId>runtime</artifactId>
+        <version>3.0.0-EA</version>
     </dependency>
     <dependency>
         <groupId>mysql</groupId>
@@ -71,7 +71,7 @@ Then add the following to your project's `pom.xml`-file:
         <plugin>
             <groupId>com.speedment</groupId>
             <artifactId>speedment-maven-plugin</artifactId>
-            <version>2.3.7</version>
+            <version>3.0.0-EA</version>
             <dependencies>
                 <dependency>
                     <groupId>org.postgresql</groupId>
@@ -87,8 +87,8 @@ Then add the following to your project's `pom.xml`-file:
     ...
     <dependency>
         <groupId>com.speedment</groupId>
-        <artifactId>speedment</artifactId>
-        <version>2.3.7</version>
+        <artifactId>runtime</artifactId>
+        <version>3.0.0-EA</version>
     </dependency>
     <dependency>
         <groupId>org.postgresql</groupId>
@@ -108,7 +108,7 @@ Then add the following to your project's `pom.xml`-file:
         <plugin>
             <groupId>com.speedment</groupId>
             <artifactId>speedment-maven-plugin</artifactId>
-            <version>2.3.7</version>
+            <version>3.0.0-EA</version>
             <dependencies>
                 <dependency>
                     <groupId>org.mariadb.jdbc</groupId>
@@ -124,8 +124,8 @@ Then add the following to your project's `pom.xml`-file:
     ...
     <dependency>
         <groupId>com.speedment</groupId>
-        <artifactId>speedment</artifactId>
-        <version>2.3.7</version>
+        <artifactId>runtime</artifactId>
+        <version>3.0.0-EA</version>
     </dependency>
     <dependency>
         <groupId>org.mariadb.jdbc</groupId>
@@ -138,7 +138,7 @@ Then add the following to your project's `pom.xml`-file:
 
 Make sure that you use the latest `${speedment.version}` available.
 
-Two new Maven targets will be available, `speedment:generate` and `speedment:gui`. `generate` is used to generate code from an existing `.json` project file and `gui` is used to connect to a database and create a json-file from that. We will use the `gui` command.
+Two new Maven targets will be available, `speedment:generate` and `speedment:tool`. `generate` is used to generate code from an existing `.json` project file and `tool` is used to connect to a database and create a json-file from that. We will use the `tool` command.
 
 ![Maven targets](https://raw.githubusercontent.com/speedment/speedment-resources/master/src/main/resources/wiki/gui/idea_maven_targets.png)
 
