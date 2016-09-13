@@ -57,8 +57,7 @@ Go into your `src/main/json/` folder, creating it if it doesn't exist, and creat
         "host" : "localhost",
         "port" : 3306,
         "typeName" : "MySQL",
-        "username" : "root",
-        "password" : "!!!ROOT PASSWORD HERE!!!"
+        "username" : "root"
       }
     ],
     "enabled" : true
@@ -66,7 +65,7 @@ Go into your `src/main/json/` folder, creating it if it doesn't exist, and creat
 }
 ```
 
-If your database is located somewhere else than on localhost, remember to change the info before you generate. When the file looks correct, run the `mvh speedment:reload` goal. The json file will be expanded with information about the entities in the database. Note that the json-file needs access to the database structure when the code is generated, but you can set more limited credentials in your runtime-application. To generate the java code, invoke the `mvn speedment:generate` goal.
+If your database is located somewhere else than on localhost, remember to change the info before you generate. When the file looks correct, run the `mvh speedment:reload -Ddbms.password="!!!ROOT PASSWORD HERE!!!"` goal. The password to the database needs to be supplied on the command line. The json file will be expanded with information about the entities in the database. Note that the json-file needs access to the database structure when the code is generated, but you can set more limited credentials in your runtime-application. To generate the java code, invoke the `mvn speedment:generate` goal.
 
 Three packages should be created. The location of these can be controlled in the `.groovy`-file.
 
