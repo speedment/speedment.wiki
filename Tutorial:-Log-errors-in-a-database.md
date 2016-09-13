@@ -121,25 +121,25 @@ Now when all the database code has been generated it is easy to add logging to t
 
 ```java
 public final class ErrorLogger {
-    
-    private final Speedment speed;
+
+    private final ErrorsApplication speed;
     private final ErrorManager errors;
 
     private ErrorLogger() {
-        speed = new ErrorsApplication()
-            .withUsername("error_logger")
-            .withPassword("pass1234")
-            .build();
+        speed = new ErrorsApplicationBuilder()
+                .withUsername("logger")
+                .withPassword("pass1234")
+                .build();
 
-        errors = speed.managerOf(Error.class);
+        errors = speed.getOrThrow(ErrorManager.class);
     }
-    
+
     public void log(Throwable thrw) {
         errors.newEmptyEntity()
-            .setMessage(thrw.getMessage())
-            .persist();
+                .setMessage(thrw.getMessage())
+                .persist(errors);
     }
-    
+
     public static ErrorLogger inst() {
         return Holder.INST;
     }
