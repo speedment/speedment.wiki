@@ -47,17 +47,18 @@ The last step before we can start coding is to create the Speedment project. To 
 
 [Link to the server project on GitHub](https://github.com/Pyknic/SocialPhotoNetworkServer)
 
-The first thing you will notice if you open the pom.xml-file is that there are two dependencies. Speedment is of course required to generate files from the database and to model the database in the memory. The other dependency is the "NanoHttpd"-file that acts as a basic http-server for out project.
+The first thing you will notice if you open the pom.xml-file is that there are three dependencies. Speedment is of course required to generate files from the database and to model the database in the memory. The second dependency is the "NanoHttpd"-file that acts as a basic http-server for out project, the third is a dependency to basic log4j logging functionality.
 
 We have prepared some files to the lab in advance so your project view will probably look something like this:
+
 ![A screenshot of the IDE before code generation](https://raw.githubusercontent.com/speedment/speedment-resources/master/src/main/resources/wiki/gui/before_generation.png)
 
 Three files have been provided to help you get started. The first file, `Server.java`, is the entry-point of our program and the file where we will write our business logic. As you can see, the file already contains empty shells for the methods defined in the social photo network API. The second file, `ServerAPI.java`, is an interface for the same API methods that `Server` implements. Finally, `ServerBase.java` is a helper class for receiving http requests can delegating them to the correct API method.
 
 ## Generating code
-Now when the project is setup it is time to connect to our database and generate some code. Clean and build the entire server project so that all the dependencies are downloaded from the Maven central and then execute the `speedment:gui`-goal. It should start the GUI.
+Now when the project is setup it is time to connect to our database and generate some code. Clean and build the entire server project so that all the dependencies are downloaded from the Maven central and then execute the `speedment:tool`-goal. It should start the GUI.
 
-![Maven targets](https://raw.githubusercontent.com/speedment/speedment-resources/master/src/main/resources/wiki/gui/netbeans_maven_targets.png)
+![Maven targets](https://raw.githubusercontent.com/speedment/speedment-resources/master/src/main/resources/wiki/gui/idea_maven_targets.png)
 
 A complete guide for using the GUI [is available here](https://github.com/speedment/speedment/wiki/Tutorial:-Get-started-with-the-GUI) if you encounter any problems.
 
