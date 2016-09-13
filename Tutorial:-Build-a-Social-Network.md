@@ -506,8 +506,7 @@ The `onBrowse` method is a bit longer than the rest, but not more complex. After
 ```java
     ⋮
     @Override
-        public String onBrowse(String sessionKey,
-                           Optional<Timestamp> from, Optional<Timestamp> to) {
+    public String onBrowse(String sessionKey, OptionalLong from, OptionalLong to) {
         // TODO: Write browse function.
 
         final Optional<User> user = getLoggedIn(sessionKey);
@@ -522,8 +521,8 @@ The `onBrowse` method is a bit longer than the rest, but not more complex. After
 
             final Stream<Image> images = visibleUsers
                     .flatMap(users::findImages)
-                    .filter(img -> !from.isPresent() || img.getUploaded().after(from.get()))
-                    .filter(img -> !to.isPresent()   || img.getUploaded().before(to.get()))
+                    .filter(img -> !from.isPresent() || img.getUploaded().after(new Timestamp(from.getAsLong())))
+                    .filter(img -> !to.isPresent()   || img.getUploaded().before(new Timestamp(to.getAsLong())))
                     ;
 
             final String result = images
