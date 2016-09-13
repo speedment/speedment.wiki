@@ -1,4 +1,4 @@
-When developing distributed applications that communicates over the web it is useful to have a solid framework as the foundation. In this tutorial you will see how easy it is to integrate Speedment into a new Java EE application.
+When developing distributed applications that communicate over the web it is useful to have a solid framework as the foundation. In this tutorial you will see how easy it is to integrate Speedment into a new Java EE application.
 
 ### Prerequisites
 In this tutorial we use Netbeans IDE bundled with JDK 8 and Java EE. You can use any major IDE, but you might need to change some of the steps in the tutorial to better fit that environment.
@@ -75,25 +75,25 @@ In this file we will create a Singleton to hold our Speedment instance. We can a
 public enum App {
     INSTANCE;
     
-    private final Speedment speedment;
+    private final MyawesomeappApplication app;
     
     App() {
-        this.speedment = new MyawesomeappApplication()
+        this.app = new MyawesomeappApplicationBuilder()
             .withPassword("pass1234")
             .build();
     }
     
-    public Manager<Stock> stocks() {
-        return speedment.managerOf(Stock.class);
+    public StockManager stocks() {
+        return app.getOrThrow(StockManager.class);
     }
     
     public Manager<Trade> trades() {
-        return speedment.managerOf(Trade.class);
+        return app.getOrThrow(TradeManager.class);
     }
 }
 ```
 
-We can now access the managers for the tables `Stock` and `Trade` from anywhere in our application. This also means that we can share the `Speedment` instance between sessions and threads.
+We can now access the managers for the tables `Stock` and `Trade` from anywhere in our application. This also means that we can share the `MyawesomeappApplication` instance between sessions and threads.
 
 Now it's time to actually do something. Let's create a service that lists all the trades that has been registered on the stock market the last hour. Right click the `myawesomeapp` package again and select `New -> Java Class...`. Name the class something appropriate for your new service, for an example `MyAwesomeService.java`.
 
@@ -133,7 +133,7 @@ public class MyAwesomeService {
             App.INSTANCE.trades()
                 .stream()
                 .filter(Trade.DATE.greaterThan(oneWeekAgo))
-                .map(Trade::toJson)
+                .map(JsonEncoder.allOf(App.INSTANCE.trades())::apply)
                 .collect(joining(",")) +
             "]";
             
@@ -163,7 +163,7 @@ public class MyAwesomeService {
                 .filter(Trade.STOCK.equal(stock))
                 .skip(skip)
                 .limit(limit)
-                .map(Trade::toJson)
+                .map(JsonEncoder.allOf(App.INSTANCE.trades())::apply)
                 .collect(joining(",")) +
             "]";
             
