@@ -238,7 +238,7 @@ The stream filters those user(s) having the same (ignore-case) mail and password
 ### Self
 This command is also very easy to implement. When the user logs into the network or opens the profile page, this command will be called to retrieve a `json`-encoded string with all the information about the currently logged in user. Since we already have a method for finding the current user (remember `getLoggedIn()` we wrote earlier?), this will go fast. The somewhat tricky part is to encode the retrieved entity object into json. Luckily for us, Speedment has a utility class for this called `JsonEncoder`.
 
-The `JsonEncoder` is available in the `json` speedment plugin which becomes available by adding an explicit dependency in the project `pom.xml` file. Add the following lines to the list of dependencies near the end of the `pom.xml` file as follows.
+The `JsonEncoder` is available in the `json-stream` speedment plugin which becomes available by adding an explicit dependency in the project `pom.xml` file. Add the following lines to the list of dependencies near the end of the `pom.xml`.
 
 ```xml
     ⋮
@@ -253,7 +253,7 @@ The `JsonEncoder` is available in the `json` speedment plugin which becomes avai
 </project>
 ```
 
-First off, we need to define the encoder. In the most simple use case, we could just call the method `toJson()` on an `User` to convert into a json-string, but that would also mean that passwords will be exposed. I have already said that security is not a priority in this workshop, but avoiding this particular security issue is not difficult.
+First off, we need to define the encoder. In the most simple use case, we could just call the method `toJson()` on a `User` to convert into a json-string, but that would also mean that passwords will be exposed. It have already said that security is not a priority in this workshop, but avoiding this particular security issue is not difficult.
 
 At the top of the file we will create a new single encoder that will parse all users into json without exposing sensitive information.
 ```java
@@ -292,7 +292,7 @@ In this lab, we use `base64`-encoded strings to store images in the database. Si
     public String onUpload(String title, String description, 
         String imgData, String sessionKey) {
         // TODO: Write upload function.
-       try {
+        try {
             return getLoggedIn(sessionKey)
                     .map(user
                     -> {
@@ -302,7 +302,7 @@ In this lab, we use `base64`-encoded strings to store images in the database. Si
                                 .setImgData(imgData)
                                 .setUploaded(new Timestamp(System.currentTimeMillis()))
                                 .setUploader(user.getId())
-                                .persist();
+                                .persist(images);
                         return "true";
                     }
                     ).orElse("false");
@@ -329,16 +329,17 @@ We will do this in three steps. First off, we write a solution that returns all 
         if (getLoggedIn(sessionKey).isPresent()) {
             return "{\"users\":[" + users.stream()
                     .filter(
-                            User.FIRSTNAME.contains(freeText).or(
-                            User.LASTNAME.contains(freeText).or(
-                            User.MAIL.contains(freeText)))
+                            User.FIRST_NAME.contains(freeText).or(
+                                    User.LAST_NAME.contains(freeText).or(
+                                            User.MAIL.contains(freeText)))
                     )
-                    .map(User::toJson)
+                    .map(jsonUserEncoder::apply)
                     .collect(joining(", "))
                     + "]}";
         } else {
             return "{\"users\":[]}";
         }
+    }
     ⋮
 ```
 We do a basic stream of all users, separate them with commas (",") to create a string an surround the result in the json structure. If the user is not logged in, the Optional will be empty from the beginning and `"false"` will be returned. Now we can start with the actual logic. First of, we only want to see users that match the inputted text in some way. To do this, we create a custom predicate that check if any field starts with the inputted text.
@@ -366,8 +367,8 @@ One irritating thing you will notice is that we show up in the list. Following y
 ```java
     ⋮
                 .filter(
-                    User.FIRSTNAME.startsWith(freeText).or(
-                    User.LASTNAME.startsWith(freeText)).or(
+                    User.FIRST_NAME.startsWith(freeText).or(
+                    User.LAST_NAME.startsWith(freeText)).or(
                     User.MAIL.startsWith(freeText))
                 )
 
@@ -398,36 +399,36 @@ The final code should look like this:
     @Override
     public String onFind(String freeText, String sessionKey) {
         final Optional<User> user = getLoggedIn(sessionKey);
-        
+
         if (user.isPresent()) {
             final User me = user.get();
-            
+
             final Stream<User> found = users.stream()
-                // If the free text matches any field.
-                .filter(
-                    User.FIRSTNAME.startsWith(freeText).or(
-                    User.LASTNAME.startsWith(freeText)).or(
-                    User.MAIL.startsWith(freeText))
-                )
+                    // If the free text matches any field.
+                    .filter(
+                            User.FIRST_NAME.startsWith(freeText).or(
+                                    User.LAST_NAME.startsWith(freeText)).or(
+                                    User.MAIL.startsWith(freeText))
+                    )
 
-                // And this is not us.
-                .filter(User.ID.notEqual(me.getId()))
+                    // And this is not us.
+                    .filter(User.ID.notEqual(me.getId()))
 
-                // Remove people we already follow
-                .filter(them -> !me.dindLinksByFollower()
-                    .anyMatch(Link.FOLLOWS.equal(them.getId()))
-                )
+                    // Remove people we already follow
+                    .filter(them -> !users.findLinksByFollower(me)
+                            .anyMatch(Link.FOLLOWS.equal(them.getId()))
+                    )
 
-                // Limit result to 10 persons.
-                .limit(10);
-            
+                    // Limit result to 10 persons.
+                    .limit(10);
+
             final String result = found
-                .map(jsonUserEncoder::apply)
-                .collect(joining(", "));
-            
+                    .map(jsonUserEncoder::apply)
+                    .collect(joining(", "));
+
             return "{\"users\":[" + result + "]}";
         }
-        
+
         return "false";
     }
 ```
@@ -446,7 +447,7 @@ To follow another user, we simply create and persist a `Link` entity in the data
                         links.newEmptyEntity()
                                 .setFollower(user.getId())
                                 .setFollows(userId)
-                                .persist();
+                                .persist(links);
                         return "true";
                     }).orElse("false");
         } catch (SpeedmentException se) {
@@ -488,7 +489,7 @@ To achieve this we use one of the `.put()`-methods from the JsonFormatter class.
     public Server() {
        ⋮
         
-        jsonImageFormatter = JsonEncoder
+        jsonImageEncoder = JsonEncoder
             .allOf(images)
             .put(Image.UPLOADER, 
                 JsonEncoder.allOf(users)
@@ -500,38 +501,38 @@ To achieve this we use one of the `.put()`-methods from the JsonFormatter class.
     ⋮
 ```
 
-The `onBrowse` method is a bit longer than the rest, but not more complex. After making sure the user is logged in we define a stream of all the people that should appear in our feed. This includes ourselves as well as people we follow. We then flatMap this stream to get the images uploaded by everyone in the stream. The images is filtered to only show the ones uploaded in the selected timespan. Finally we use our newly created `jsonImageFormatter` to display the images as json.
+The `onBrowse` method is a bit longer than the rest, but not more complex. After making sure the user is logged in we define a stream of all the people that should appear in our feed. This includes ourselves as well as people we follow. We then flatMap this stream to get the images uploaded by everyone in the stream. The images are filtered to only show the ones uploaded in the selected timespan. Finally we use our newly created `jsonImageEncoder` to display the images as json.
 
 ```java
     ⋮
     @Override
-    public String onBrowse(String sessionKey, 
-        Optional<Timestamp> from, Optional<Timestamp> to) {
+        public String onBrowse(String sessionKey,
+                           Optional<Timestamp> from, Optional<Timestamp> to) {
         // TODO: Write browse function.
 
         final Optional<User> user = getLoggedIn(sessionKey);
-        
+
         if (user.isPresent()) {
             final User me = user.get();
-            
+
             final Stream<User> visibleUsers = Stream.concat(
-                Stream.of(me),
-                me.findLinksByFollower().map(Link::findFollows)
+                    Stream.of(me),
+                    users.findLinksByFollower(me).map(links::findFollows)
             );
-            
+
             final Stream<Image> images = visibleUsers
-                .flatMap(User::findImages)
-                .filter(img -> !from.isPresent() || img.getUploaded().after(from.get()))
-                .filter(img -> !to.isPresent()   || img.getUploaded().before(to.get()))
-            ;
-            
+                    .flatMap(users::findImages)
+                    .filter(img -> !from.isPresent() || img.getUploaded().after(from.get()))
+                    .filter(img -> !to.isPresent()   || img.getUploaded().before(to.get()))
+                    ;
+
             final String result = images
-                .map(jsonImageEncoder::apply)
-                .collect(joining(","));
-            
+                    .map(jsonImageEncoder::apply)
+                    .collect(joining(","));
+
             return "{\"images\":[" + result + "]}";
         }
-        
+
         return "false";
     }
     ⋮
@@ -539,35 +540,29 @@ The `onBrowse` method is a bit longer than the rest, but not more complex. After
 The images shown should be custom to the user currently logged in.
 
 **Traversing the graph**
-> The `User::findImages` is a really useful method that is generated for each entity class that either has foreign keys to other tables or is referenced by another table. The method returns a concatenated stream of all the references between two tables, independent of the direction. In this case, this will be the same as calling `User::findImagesByUploader`, but if you look at the `Link` references you can see that `User` has three methods; `User::findLinks`, `User::findLinksByFollower`, `User::findLinksByFollows`. One method for each direction in the graph and one to get all connections, independent of the direction.
+> The `users::findImages` is a really useful method that is generated for each entity class that either has foreign keys to other tables or is referenced by another table. The method returns a concatenated stream of all the references between two tables, independent of the direction. In this case, this will be the same as calling `User::findImagesByUploader`, but if you look at the `Link` references you can see that `User` has three methods; `User::findLinks`, `User::findLinksByFollower`, `User::findLinksByFollows`. One method for each direction in the graph and one to get all connections, independent of the direction.
 
 ### Update
 The last operation in the tutorial is the update command. It allows the user to edit his or her profile by changing name, email or profile avatar. This is a little bit different from earlier operations as updating an existing entity is done with the `update()` method. It returns an `Optional<User>`, and here is the tricky part, _this is a completely new java object_! From the moment the update method is called, the old entity should be discarded and allowed to garbage collect. Holding references to it will only waste space in the memory.
 ```java
     ⋮
     @Override
-    public String onUpdate(String mail, String firstname, 
-        String lastName, Optional<String> avatar, 
-        String sessionKey) {
-        // TODO: Write update function.
-
-        String lastName, Optional<String> avatar, 
-        String sessionKey) {
+    public String onUpdate(String mail, String firstname,
+                           String lastName, Optional<String> avatar,
+                           String sessionKey) {
         // TODO: Write update function.
 
         final Optional<User> user = getLoggedIn(sessionKey);
-        
+
         if (user.isPresent()) {
             try {
-                user
-                    .map(u -> {
-                        final User ub = users.newEmptyEntity()
-                                .setMail(mail)
-                                .setFirstName(firstname)
-                                .setLastName(lastName);
-                        avatar.ifPresent(a -> ub.setAvatar(a));
-                        return ub.update().toJson();
-                    });
+                final User ub = users.newEmptyEntity()
+                        .setMail(mail)
+                        .setFirstName(firstname)
+                        .setLastName(lastName);
+                avatar.ifPresent(ub::setAvatar);
+                ub.update(users);
+                return JsonEncoder.allOf(users).apply(ub);
             } catch (SpeedmentException se) {
                 return "false";
             }
