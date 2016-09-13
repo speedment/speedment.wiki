@@ -150,7 +150,7 @@ In our social network, users should be able to login and maintain a session duri
         sessions = new HashMap<>();
     }
 
-    private String createSession(User user) {
+    private String newSession(User user) {
         final String key = nextSessionId();
         sessions.put(key, user.getId());
         return key;
