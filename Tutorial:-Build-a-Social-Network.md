@@ -47,7 +47,7 @@ The last step before we can start coding is to create the Speedment project. To 
 
 [Link to the server project on GitHub](https://github.com/Pyknic/SocialPhotoNetworkServer)
 
-The first thing you will notice if you open the pom.xml-file is that there are three dependencies. Speedment is of course required to generate files from the database and to model the database in the memory. The second dependency is the "NanoHttpd"-file that acts as a basic http-server for out project, the third is a dependency to basic log4j logging functionality.
+The first thing you will notice if you open the pom.xml-file is that there are four dependencies. Speedment is of course required to generate files from the database and to model the database in the memory. The second dependency is the "NanoHttpd"-file that acts as a basic http-server for out project, the third is a dependency to basic log4j logging functionality and the fourth is a dependency on he needed mysql driver.
 
 We have prepared some files to the lab in advance so your project view will probably look something like this:
 
@@ -196,7 +196,7 @@ We find the current session using `sessions.get()`, we wrap it in a Java 8 Optio
 ### Register
 Now we have the infrastructure in place for creating our first API command. Since the "Register"-command is the first to be called when the user visit the social network, we begin with that.
 
-To create a new entity in the database, we begin with creating a new bean for that table, fill in all the mandatory information and then call `persist()`. The social network API also requires us to return a session key if the operation succeeded, else the string "false". For an example, if a user already exists with the specified mail address, the operation should fail and "false" should be returned. We don't have to worry about that though. Since the `mail`-column in the database is unique, Speedment will do that for us.
+To create a new entity in the database, we begin with creating a new bean for that table, fill in all the mandatory information and then call the method `persist()` with the `users` `Manager` as a parameter. The social network API also requires us to return a session key if the operation succeeded, else the string "false". For an example, if a user already exists with the specified mail address, the operation should fail and "false" should be returned. We don't have to worry about that though. Since the `mail`-column in the database is unique, Speedment will do that for us.
 ```java
     ⋮
     @Override
@@ -205,7 +205,7 @@ To create a new entity in the database, we begin with creating a new bean for th
             return newSession(users.newEmptyEntity()
                     .setMail(mail)
                     .setPassword(password)
-                    .persist());
+                    .persist(users));
         } catch (SpeedmentException e) {
             e.printStackTrace();
             return "false";
@@ -213,7 +213,7 @@ To create a new entity in the database, we begin with creating a new bean for th
     }
     ⋮
 ```
-Since the `persist()`-method throws an Exception if something goes wrong, we can just return `false` in case there is a database issue. 
+Since the `persist(users)`-method call throws an Exception if something goes wrong, we can just return `false` in case there is a database issue. 
 
 Now would be a good time to start the server and try it out with the client. The client is predefined to access a server at `localhost`. If you are trying this out at an external host, modify the `settings.properties`-file in the root of the client project to access the IP-address of your server.
 
@@ -237,6 +237,21 @@ The stream filters those user(s) having the same (ignore-case) mail and password
 
 ### Self
 This command is also very easy to implement. When the user logs into the network or opens the profile page, this command will be called to retrieve a `json`-encoded string with all the information about the currently logged in user. Since we already have a method for finding the current user (remember `getLoggedIn()` we wrote earlier?), this will go fast. The somewhat tricky part is to encode the retrieved entity object into json. Luckily for us, Speedment has a utility class for this called `JsonEncoder`.
+
+The `JsonEncoder` is available in the `json` speedment plugin which becomes available by adding an explicit dependency in the project `pom.xml` file. Add the following lines to the list of dependencies near the end of the `pom.xml` file as follows.
+
+```xml
+    ⋮
+    <dependencies>
+        ⋮
+        <dependency>
+            <groupId>com.speedment.plugins</groupId>
+            <artifactId>json-stream</artifactId>
+            <version>${speedment.version}</version>
+        </dependency>
+    </dependencies>
+</project>
+```
 
 First off, we need to define the encoder. In the most simple use case, we could just call the method `toJson()` on an `User` to convert into a json-string, but that would also mean that passwords will be exposed. I have already said that security is not a priority in this workshop, but avoiding this particular security issue is not difficult.
 
