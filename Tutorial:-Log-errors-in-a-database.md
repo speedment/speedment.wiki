@@ -67,7 +67,7 @@ Go into your `src/main/json/` folder, creating it if it doesn't exist, and creat
 
 If your database is located somewhere else than on localhost, remember to change the info before you generate. When the file looks correct, run the `reload` maven goal and supply the database user password as follows.
 
-```mvh speedment:reload -Ddbms.password="!!!ROOT PASSWORD HERE!!!"```
+```mvn speedment:reload -Ddbms.password="!!!ROOT PASSWORD HERE!!!"```
 
 The password to the database needs to be supplied on the command line. The json file will be expanded with information about the entities in the database. Note that the json-file needs access to the database structure when the code is generated, but you can set more limited credentials in your runtime-application. To generate the java code, invoke the `mvn speedment:generate` goal.
 
