@@ -40,78 +40,33 @@ GRANT INSERT ON `errors`.`error`
 
 And now we can start with the java part. Open up your favorite IDE and add the `Speedment` dependency and `Speedment Maven Plugin` to your `pom.xml`-file. A complete guide for how to do this [is available here](https://github.com/speedment/speedment/wiki/Tutorial:-Get-started-with-the-UI).
 
-Go into your `src/main/groovy/` folder, creating it if it doesn't exist, and create a new file called `speedment.groovy`. Enter the following details into the file:
+Go into your `src/main/json/` folder, creating it if it doesn't exist, and create a new file called `speedment.json`. Enter the following details into the file:
 
-```groovy
-import com.speedment.config.parameters.OrderType;
-import com.speedment.internal.core.db.MySqlDbmsHandler;
-
-name = "errors";
-enabled = true;
-packageName = "com.speedment.examples";
-packageLocation = "src/main/java";
-
-dbms {
-    name = "db0";
-    enabled = true;
-    username = "root";
-    password = "!!!ROOT PASSWORD HERE!!!";
-    typeName = "MySQL";
-    ipAddress = "127.0.0.1";
-    port = 3306;
-
-    schema {
-        name = "errors";
-        enabled = true;
-        schemaName = "errors";
-        defaultSchema = false;
-        
-        table {
-            name = "error";
-            tableName = "error";
-            enabled = true;
-            
-            column {
-                name = "id";
-                enabled = true;
-                nullable = false;
-                mapping = java.lang.Long.class;
-                autoincrement = true;
-            }
-            column {
-                name = "timestamp";
-                enabled = true;
-                nullable = false;
-                mapping = java.sql.Timestamp.class;
-            }
-            column {
-                name = "message";
-                enabled = true;
-                nullable = false;
-                mapping = java.lang.String.class;
-            }
-            primaryKeyColumn {
-                name = "id";
-                enabled = true;
-            }
-            index {
-                name = "PRIMARY";
-                enabled = true;
-                unique = true;
-                indexColumn {
-                    name = "id";
-                    orderType = OrderType.ASC;
-                    enabled = true;
-                }
-            }
-        }
-    }
+```json
+{
+  "config" : {
+    "name" : "errors",
+    "dbmses" : [
+      {
+        "schemas" : [
+          {
+            "name" : "errors"
+          }
+        ],
+        "name" : "db0",
+        "host" : "localhost",
+        "port" : 3306,
+        "typeName" : "MySQL",
+        "username" : "root",
+        "password" : "!!!ROOT PASSWORD HERE!!!"
+      }
+    ],
+    "enabled" : true
+  }
 }
 ```
 
-If your database is located somewhere else than on localhost, remember to change the info before you generate. When the file looks correct, click on the project node and run the `speedment generate` goal. Note that the groovy-file need access to the database structure when the code is generated, but you can set more limited credentials in your runtime-application.
-
-![The maven goal for generating sources](https://raw.githubusercontent.com/speedment/speedment-resources/master/src/main/resources/wiki/errorlogger/generate_goal.png)
+If your database is located somewhere else than on localhost, remember to change the info before you generate. When the file looks correct, run the `mvh speedment:reload` goal. The json file will be expanded with information about the entities in the database. Note that the json-file need access to the database structure when the code is generated, but you can set more limited credentials in your runtime-application. To generate the java code, invoke the `mvn speedment:generate` goal.
 
 Three packages should be created. The location of these can be controlled in the `.groovy`-file.
 
