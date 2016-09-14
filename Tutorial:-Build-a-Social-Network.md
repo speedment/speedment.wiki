@@ -469,7 +469,7 @@ Since this command requires us to parse images to json and our current formatter
             "title" : "<string>",
             "description" : "<string>",
             "imgdata" : "<base64>"
-            "uploaded" : "<localdatetime>",
+            "uploaded" : <localdatetime>,
             "uploader" : {
                 "id" : <long>,
                 "mail" : "<string>",
@@ -481,7 +481,8 @@ Since this command requires us to parse images to json and our current formatter
 }
 ```
 
-To achieve this we use one of the `.put()`-methods from the JsonFormatter class. This will allow us to override a certain parameter and define a hierarchial format for the result.
+To achieve this we use one of the `.put()`-methods from the JsonFormatter class. This will allow us to override a certain parameter and define our own format for the result. In this case we need to override the format for `uploaded` and `uploader`. For the former, we want the timestamp to be represented as a `Long` instead of a `String` and the `uploader` we need a hierarchical structure.
+
 ```java
     ⋮
     private final JsonEncoder<Image> jsonImageEncoder;
@@ -491,6 +492,7 @@ To achieve this we use one of the `.put()`-methods from the JsonFormatter class.
         
         jsonImageEncoder = JsonEncoder
             .allOf(images)
+            .putLong(Image.UPLOADED.identifier().columnName(), image -> image.getUploaded().getTime())
             .put(Image.UPLOADER, 
                 JsonEncoder.allOf(users)
                     .remove(User.AVATAR)
