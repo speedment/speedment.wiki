@@ -514,10 +514,11 @@ The `onBrowse` method is a bit longer than the rest, but not more complex. After
         if (user.isPresent()) {
             final User me = user.get();
 
-            final Stream<User> visibleUsers = Stream.concat(
+            final Stream<User> visibleUsers = StreamComposition.concatAndAutoClose(
                     Stream.of(me),
                     users.findLinksByFollower(me).map(links::findFollows)
             );
+
 
             final Stream<Image> images = visibleUsers
                     .flatMap(users::findImages)
