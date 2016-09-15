@@ -4,6 +4,7 @@ Speedment use json configuration files to generate java code from your database.
 To use Speedment in a Maven project, simply copy and paste the following lines (between the ... marker  lines) into your pom.xml-file.
 
 ```xml
+...
 <properties>
     <speedment.version>3.0.0</speedment.version>
     <db.groupId>mysql</db.groupId>
