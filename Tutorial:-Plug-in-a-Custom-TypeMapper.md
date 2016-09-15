@@ -146,9 +146,7 @@ To use a plugin in a project, you only need to modify the pom.xml-file of that p
     <configuration>
         <components>
             <!-- Path to the component installer -->
-            <component implementation="
-com.github.pyknic.salesinfo.plugin.CustomMappingComponent
-            " />
+            <component>com.github.pyknic.salesinfo.plugin.CustomMappingComponent</component>
         </components>
     </configuration>
 </plugin>
@@ -173,7 +171,7 @@ That’s it! The plugin is installed! If you want to a particular column to be m
 
 ![A Custom TypeMapper has been plugged into Speedment](https://raw.githubusercontent.com/speedment/speedment-resources/master/src/main/resources/wiki/custom-typemapper/select_typemapper.png)
 
-If you want to see a list of all the components and/or type mappers loaded into the platform, you can also go to "About" → "Components..." in the UI. There you should see the new component.
+If you want to see a list of all the components and/or type mappers loaded into the platform, you can also go to "Help" → "Components..." in the UI. There you should see the new component.
 
 ![The components dialog of the Speedment UI](https://raw.githubusercontent.com/speedment/speedment-resources/master/src/main/resources/wiki/custom-typemapper/components_plugin.png)
 
