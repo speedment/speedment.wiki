@@ -13,60 +13,44 @@ Begin by creating a new Maven Project and declare Speedment as a dependency. You
 ```xml
 <dependency>
     <groupId>com.speedment</groupId>
-    <artifactId>speedment</artifactId>
+    <artifactId>runtime</artifactId>
     <version>${speedment.version}</version>
 </dependency>
 ```
 
-The plugin system revolves around two interfaces; `Component` and `ComponentConstructor`. A `Component` is a pluggable piece of software that can be executed as part of the Speedment lifecycle. Every component has a number of stages in which it is allowed to execute. These are "initialize", "load", "resolve" and "start".
-
-The `ComponentConstructor` is a lightweight type that has a default constructor and a method for initializing new instances of the custom component. This is used by the maven plugin to setup the new code.
-
-Here is how our two implementations will look:
+A `Component` is a pluggable piece of software that can be executed as part of the Speedment lifecycle. Every component has a number of stages in which it is allowed to execute. These are "initialize", "resolve" and "start".
 
 ##### CustomMappingComponent.java
 ```java
-public final class CustomMappingComponent 
-extends AbstractComponent {
-    
-    CustomMappingComponent(Speedment speedment) {
-        super(speedment);
+public final class CustomMappingComponent extends InternalOpenSourceComponent {
+    @Override
+    protected String getTitle() {
+        return "Custom Mapping Component";
     }
 
     @Override
-    public void onResolve() {
-        // Resolve logic here...
+    protected String getDescription() {
+        return "A custom mapping example component for DB enums";
+    }
+
+    @Override
+    protected String getVersion() {
+        return "1.0";
+    }
+
+    @Override
+    protected License getLicense() {
+        return APACHE_2;
+    }
+
+    @ExecuteBefore(RESOLVED)
+    public void onResolve(@WithState(INITIALIZED) TypeMapperComponent typeMapper) {
+        typeMapper.install(String.class, StringToGenderMapper::new);
     }
 
     @Override
     public Class<CustomMappingComponent> getComponentClass() {
         return CustomMappingComponent.class;
-    }
-
-    @Override
-    public Software asSoftware() {
-        return AbstractSoftware.with(
-            "Custom Mapping Component", 
-            "1.0", 
-            APACHE_2
-        );
-    }
-
-    @Override
-    public Component defaultCopy(Speedment speedment) {
-        return new CustomMappingComponent(speedment);
-    }
-}
-```
-
-##### CustomMappingComponentInstaller.java
-```java
-public final class CustomMappingComponentInstaller 
-implements ComponentConstructor<CustomMappingComponent> {
-
-    @Override
-    public Component create(Speedment speedment) {
-        return new CustomMappingComponent(speedment);
     }
 }
 ```
@@ -76,7 +60,7 @@ We now have a bare-bone plugin that can be added to a Speedment project. The nex
 ##### Gender.java
 ```java
 public enum Gender {
-    MALE   ("Male"), 
+    MALE   ("Male"),
     FEMALE ("Female"),
     OTHER  ("Other");
 
@@ -89,65 +73,46 @@ public enum Gender {
     public String getDatabaseName() {
         return databaseName;
     }
+
+    public static Gender ofDatabaseName(String name) {
+       for (Gender gender : values()) {
+            if (gender.databaseName.equals(name)) {
+                return gender;
+            }
+        }
+        throw new UnsupportedOperationException(
+                "Unknown gender '" + name + "'."
+        );
+    }
 }
 ```
 
 If you store the enum values in upper-case in the database, this class could be much shorter since you could simply use the `Enum.name()`-method to get the database name, but this approach is better if you want flexibility in naming the constants.
 
-Now for the final piece. We need to declare a type that implements the `TypeMapper`-interface in Speedment. A type mapper is really simple. It contains two methods for mapping to and from the database type as well as methods for retrieving the java class of both types.
+Now for the final piece. We need to declare a type that implements the `TypeMapper`-interface in Speedment. A type mapper is really simple. It contains two methods for mapping to and from the database type as well as methods for retrieving the java type and label for the mapper.
 
 ##### StringToGenderMapper.java
 ```java
 public final class StringToGenderMapper implements TypeMapper<String, Gender> {
-    
     @Override
-    public Class<Gender> getJavaType() {
+    public String getLabel() {
+        return "String to Gender";
+    }
+
+    @Override
+    public Type getJavaType(Column column) {
         return Gender.class;
     }
 
     @Override
-    public Class<String> getDatabaseType() {
-        return String.class;
-    }
-
-    @Override
-    public Gender toJavaType(String value) {
-        if (value == null) {
-            return null;
-        } else {
-            return Stream.of(Gender.values())
-                .filter(g -> g.getDatabaseName().equals(value))
-                .findAny()
-                .orElseThrow(() -> 
-                    new UnsupportedOperationException(
-                        "Unknown gender '" + value + "'."
-                    )
-                );
-        }
+    public Gender toJavaType(Column column, Class<?> aClass, String value) {
+        return value != null ? Gender.ofDatabaseName(value) : null;
     }
 
     @Override
     public String toDatabaseType(Gender value) {
-        if (value == null) return null;
-        else return value.getDatabaseName();
+        return value != null ? value.getDatabaseName() : null;
     }
-
-    @Override
-    public boolean isIdentityMapper() {
-        return false;
-    }
-}
-```
-
-This new mapper also need to be installed in the Speedment platform. We can do that from the component we created earlier by modifying the `onResolve()`-method:
-
-##### CustomMappingComponent.java
-```java
-@Override
-public void onResolve() {
-    // Resolve logic here...
-    getSpeedment().getTypeMapperComponent()
-        .install(StringToGenderMapper::new);
 }
 ```
 
@@ -182,7 +147,7 @@ To use a plugin in a project, you only need to modify the pom.xml-file of that p
         <components>
             <!-- Path to the component installer -->
             <component implementation="
-com.github.pyknic.salesinfo.plugin.CustomMappingComponentInstaller
+com.github.pyknic.salesinfo.plugin.CustomMappingComponent
             " />
         </components>
     </configuration>
