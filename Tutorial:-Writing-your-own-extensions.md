@@ -23,52 +23,37 @@ Each custom component should reside in its own maven project. This will allow yo
     <dependencies>
         <dependency>
             <groupId>com.speedment</groupId>
-            <artifactId>speedment</artifactId>
+            <artifactId>runtime</artifactId>
             <version>${project.version}</version>
         </dependency>
     </dependencies>
 </project>
 ```
 
-## Step 2 - Write a Builder Class
-There are two files that are important in a Speedment component project. The builder and the component itself. The builder is basically just a marker class that is used by the [Speedment Maven Plugin](https://github.com/speedment/speedment-maven-plugin) to know which class to instantiate if we run Speedment using a maven command.
-
-```java
-public final class AwesomeBuilder extends AbstractComponentBuilder<Awesome> {
-    public AwesomeBuilder() {
-        super(Awesome::new);
-    }
-}
-```
-
-## Step 3 - Write a Component Class
+## Step 2 - Write a Component Class
 The real magic of the plugins is done inside the component class. Here we can hook up code to run at different stages during the execution. All is accessible to use through the `getSpeedment()` method.
 
 ```java
-public final class Awesome extends Apache2AbstractComponent {
-
-    public Awesome(Speedment speedment) {
-        super(speedment);
-    }
+public final class Awesome extends AbstractComponent {
 
     @Override
     public Class<? extends Component> getComponentClass() {
         return Awesome.class;
     }
 
-    @Override
+    @ExecuteBefore(INITIALIZED)
     public AbstractComponent initialize() {
         // Write some code here...
         return this;
     }
 
-    @Override
-    public AbstractComponent resolve() {
+    @ExecuteBefore(RESOLVED)
+    public AbstractComponent resolve( @WithState(INITIALIZED) OtherComponent other) {
         // ...or here...
         return this;
     }
 
-    @Override
+    @ExecuteBefore(STARTED)
     public AbstractComponent start() {
         // ...or even here.
         return this;
@@ -105,7 +90,7 @@ public AbstractComponent resolve() {
 }
 ```
 
-### Step 4 - Using the Component in an External Project
+### Step 3 - Using the Component in an External Project
 If you want to use your new component in an external project and you want it to be executed in the same java runtime as for an example the GUI, you need to do two small adjustments to the `speedment-maven-plugin`-tag of your `pom.xml`. You need to add your new componenet project as an dependency to the Speedment plugin and configure it to load it.
 
 ```xml
