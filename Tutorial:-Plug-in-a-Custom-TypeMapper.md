@@ -75,7 +75,7 @@ public enum Gender {
     }
 
     public static Gender ofDatabaseName(String name) {
-       for (Gender gender : values()) {
+        for (Gender gender : values()) {
             if (gender.databaseName.equals(name)) {
                 return gender;
             }
