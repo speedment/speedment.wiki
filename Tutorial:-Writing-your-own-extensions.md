@@ -1,7 +1,7 @@
 Speedment is built up using a number of different components. These components handle everything from translating the relational database results into an object oriented metadata model to logging debug messages throughout the system. One important feature of the component system is the ability to extend the platform with your own code. In this tutorial we will go through how to create a new custom component and add it to an existing Speedment project.
 
 ## Step 1 - Create a component project
-Each custom component should reside in its own maven project. This will allow you to add it as an dependency to any project where you want to make use of the component. Begin by creating a new project and specify the `pom.xml` file to extend the speedment main project with the same version as the project version:
+Each custom component should reside in its own maven project. This will allow you to add it as a dependency to any project where you want to make use of the component. Begin by creating a new project and specify the `pom.xml` file to extend the speedment main project with the same version as the project version:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -31,7 +31,7 @@ Each custom component should reside in its own maven project. This will allow yo
 ```
 
 ## Step 2 - Write a Component Class
-The real magic of the plugins is done inside the component class. Here we can hook up code to run at different stages during the execution. All is accessible to use through the `getSpeedment()` method.
+The real magic of the plugins is done inside the component class. Here we can hook up code to run at different stages during the execution.
 
 ```java
 public final class Awesome extends AbstractComponent {
@@ -61,23 +61,24 @@ public final class Awesome extends AbstractComponent {
 }
 ```
 
+Other components can be made available by declaring them as parameters. During start-up components progress through the states `CREATED`, `INITIALIZED`, `RESOLVED` and `STARTED` in that order. Initialization order dependencies of components may be expressed with the `@WithState` annotation. The number of available states to ask for in the `@WithState` annotation are limited by the fact that no component will enter a state before all other components have reached the preceding state (thus all components will reach for example `INITIALIZED` before any component can reach `RESOLVED`).
+
 Here is an example of how a plugin could define a new `DbmsType`:
 ```java
-@Override
-public AbstractComponent resolve() {
-    getSpeedment().getDbmsHandlerComponent().install(
-        new ReallyCoolNewDbmsType()
-    );
-    return this;
-}
+    @ExecuteBefore(RESOLVED)
+    public AbstractComponent resolve(@WithState(RESOLVED) DbmsHandlerComponent dbmsHandler) {
+        dbmsHandler.install(
+                new ReallyCoolNewDbmsType()
+        );
+    }
 ```
 
 Another example of the power in the component system is the extendability of the GUI. In this example, we will add some extra logic to analyze the generated metamodel before it is shown in the GUI.
 
 ```java
-@Override
-public AbstractComponent resolve() {
-    speedment.getEventComponent().on(ProjectLoaded.EVENT, event -> {
+@ExecuteBefore(RESOLVED)
+public AbstractComponent resolve(@WithState(RESOLVED) EventComponent eventComponent) {
+    eventComponent.on(ProjectLoaded.EVENT, event -> {
         event.project().traverseOver(ForeignKey.class).forEach(fk -> {
             System.out.println("Found path between " +
                 fk.ancestor(Table.class).map(Table::getName).get() + 
@@ -105,7 +106,7 @@ If you want to use your new component in an external project and you want it to 
         <dependency>
             <groupId>com.speedment</groupId>
             <artifactId>speedment-awesome-plugin</artifactId>
-            <version>${speedment.version}</version>
+            <version>2.2.1</version>
         </dependency>
     </dependencies>
                 
