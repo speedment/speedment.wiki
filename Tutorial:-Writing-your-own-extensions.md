@@ -65,12 +65,12 @@ Other components can be made available by declaring them as parameters. During s
 
 Here is an example of how a plugin could define a new `DbmsType`:
 ```java
-    @ExecuteBefore(RESOLVED)
-    public AbstractComponent resolve(@WithState(RESOLVED) DbmsHandlerComponent dbmsHandler) {
-        dbmsHandler.install(
-                new ReallyCoolNewDbmsType()
-        );
-    }
+@ExecuteBefore(RESOLVED)
+public AbstractComponent resolve(@WithState(RESOLVED) DbmsHandlerComponent dbmsHandler) {
+    dbmsHandler.install(
+            new ReallyCoolNewDbmsType()
+    );
+}
 ```
 
 Another example of the power in the component system is the extendability of the GUI. In this example, we will add some extra logic to analyze the generated metamodel before it is shown in the GUI.
