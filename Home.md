@@ -4,7 +4,7 @@ Welcome to the Speedment Wiki! In the menu at the right you will find useful gui
 You can read [the API Quick Start here](https://github.com/speedment/speedment/wiki/Speedment-API-Quick-Start)
 
 ## Tutorials
-* [Tutorial 1 - Set up the IDE](https://github.com/speedment/speedment/wiki/Tutorial:-Set-up-IDE)
+* [Tutorial 1 - Set up the IDE](https://github.com/speedment/speedment/wiki/Tutorial:-Set-up-the-IDE)
 * [Tutorial 2 - Get started with the UI](https://github.com/speedment/speedment/wiki/Tutorial:-Get-started-with-the-UI)
 * [Tutorial 3 - Hello Speedment](https://github.com/speedment/speedment/wiki/Tutorial:-Hello-Speedment)
 * [Tutorial 4 - Build a Social Network](https://github.com/speedment/speedment/wiki/Tutorial:-Build-a-Social-Network)
