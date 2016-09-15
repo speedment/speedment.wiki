@@ -1,1 +1,1 @@
-# Set up the IDE
+The following tutorial describes how to set up your IDE for development with Speedment.
