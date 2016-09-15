@@ -1,4 +1,4 @@
-Speedment use Groovy configuration files to generate java code from your database. The groovy files can either be created manually or by using the Speedment UI.
+Speedment use json configuration files to generate java code from your database. The json files can either be created manually or by using the Speedment UI.
 
 ## Step 1 - Add Speedment to your pom.xml
 To use Speedment in a Maven project, simply copy and paste the following lines (between the ... marker  lines) into your pom.xml-file.
