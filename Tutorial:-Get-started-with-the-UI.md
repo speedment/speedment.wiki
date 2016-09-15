@@ -41,14 +41,14 @@ The first time the UI launches, you will be able to fill out your email address 
 
 ## Step 3 - Connect to your database
 
-![Enter your database credentials](https://raw.githubusercontent.com/speedment/speedment-resources/master/src/main/resources/wiki/gui/select_database.png)
+<img src="https://raw.githubusercontent.com/speedment/speedment-resources/master/src/main/resources/wiki/gui/select_database.png" width="500">
 
 Connect to your database. The Open Source version supports open source database managers. Remember to fill out the name of the database schema at the bottom!
 
 
 ## Step 4 - Generate java-code
 
-![Press the generate button](https://raw.githubusercontent.com/speedment/speedment-resources/master/src/main/resources/wiki/gui/tool_gui_ready_to_generate.png)
+<img src="https://raw.githubusercontent.com/speedment/speedment-resources/master/src/main/resources/wiki/gui/tool_gui_ready_to_generate.png" width="500">
 
 Inside the UI, you can either change the configuration using the controls or just go ahead and press **Generate code**!
 
