@@ -4,6 +4,13 @@ Speedment use json configuration files to generate java code from your database.
 To use Speedment in a Maven project, simply copy and paste the following lines (between the ... marker  lines) into your pom.xml-file.
 
 ```xml
+<properties>
+    <speedment.version>3.0.0</speedment.version>
+    <db.groupId>mysql</db.groupId>
+    <db.artifactId>mysql-connector-java</db.artifactId>
+    <db.version>5.1.39</db.version>
+</properties>
+...
 <build>
     <plugins>
         ...
@@ -11,7 +18,15 @@ To use Speedment in a Maven project, simply copy and paste the following lines (
             <groupId>com.speedment</groupId>
             <artifactId>speedment-maven-plugin</artifactId>
             <version>${speedment.version}</version>
+            <dependencies>
+                <dependency>
+                    <groupId>${db.groupId}</groupId>
+                    <artifactId>${db.artifactId}</artifactId>
+                    <version>${db.version}</version>
+                </dependency>
+            </dependencies>
         </plugin>
+
         ...
     </plugins>
 </build>
@@ -22,11 +37,16 @@ To use Speedment in a Maven project, simply copy and paste the following lines (
         <artifactId>runtime</artifactId>
         <version>${speedment.version}</version>
     </dependency>
+    <dependency>
+        <groupId>${db.groupId}</groupId>
+        <artifactId>${db.artifactId}</artifactId>
+        <version>${db.version}</version>
+    </dependency>
     ...
 </dependencies>
 ```
 
-Make sure that you use the latest ${speedment.version} available. If you compile the project, you will  have two new Maven goals to play with! To launch the UI, simply call `mvn speedment:tool` or run it from your IDE as illustrated in the picture below.
+Make sure that you use the latest ${speedment.version} available. The above example assumes using a mysql database. If you compile the project, you will  have two new Maven goals to play with! To launch the UI, simply call `mvn speedment:tool` or run it from your IDE as illustrated in the picture below.
 
 
 ![Maven targets](https://raw.githubusercontent.com/speedment/speedment-resources/master/src/main/resources/wiki/gui/idea_maven_targets.png)
