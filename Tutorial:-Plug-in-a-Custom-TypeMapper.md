@@ -8,12 +8,12 @@ We can achieve this using a plugin for Speedment!
 ## Creating the Plugin Project
 To do any custom modifications to the Speedment platform we will need to define a plugin. A plugin is a piece of software that can be plugged into the Speedment runtime from the `pom.xml`-file. The plugin resides in its own maven project and can be shared between projects.
 
-Begin by creating a new Maven Project and declare Speedment as a dependency. You will not need the `speedment-maven-plugin` in this project.
+Begin by creating a new Maven Project and declare the Speedment generator as a dependency. You will not need the `speedment-maven-plugin` in this project.
 
 ```xml
 <dependency>
     <groupId>com.speedment</groupId>
-    <artifactId>runtime</artifactId>
+    <artifactId>generator</artifactId>
     <version>${speedment.version}</version>
 </dependency>
 ```
