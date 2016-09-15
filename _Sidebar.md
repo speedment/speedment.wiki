@@ -5,7 +5,7 @@
 2. [Read JavaDoc Online](http://www.javadoc.io/doc/com.speedment/runtime/)
 
 ## Tutorials
-1. [Set up the IDE](https://github.com/speedment/speedment/wiki/Tutorial:-Set-up-IDE)
+1. [Set up the IDE](https://github.com/speedment/speedment/wiki/Tutorial:-Set-up-the-IDE)
 2. [Get started with the GUI](https://github.com/speedment/speedment/wiki/Tutorial:-Get-started-with-the-UI)
 3. [Hello Speedment](https://github.com/speedment/speedment/wiki/Tutorial:-Hello-Speedment)
 4. [Build a Social Network](https://github.com/speedment/speedment/wiki/Tutorial:-Build-a-Social-Network)
