@@ -1,12 +1,12 @@
 Often when you write database applications you will need to send different output to a client app. There are many protocols for sending results over a network. One of the most common is [json](http://json.org/).
 
-Speedment can handle JSON output out of the box. It is as simple as calling the `toJson`-method of an entity.
+Speedment can handle JSON output using the json plugin.
 
 ## Single entity
 ```java
 // Single user as json.
 User user = ...;
-String json = user.toJson();
+String json = allOf(users).apply(user);
 ```
 
 ## Multiple entities
@@ -14,14 +14,14 @@ Using method references, this can be done inline in the stream declaration.
 ```java
 // List of all users as json.
 List<String> userJsonList = users.stream()
-    .map(User::toJson)
+    .map(JsonEncoder.allOf(users)::apply)
     .collect(toList());
 ```
 
 If you want to parse the complete result to one single json array, simply call collect.
 ```java
 // Json array of all users.
-String json = users.stream().collect(CollectorUtil.toJson());
+String many = users.stream().collect(JsonCollector.toJson(allOf(users)));
 ```
 
 ## Choose which data to include
@@ -33,7 +33,7 @@ JsonEncoder<User> encoder = JsonEncoder.noneOf(users)
     .put(User.FIRSTNAME)
     .put(User.LASTNAME);
         
-String json = users.stream().collect(CollectorUtil.toJson(encoder));
+String json = users.stream().collect(JsonCollector.toJson(encoder));
 ```
 
 ## Follow foreign-keys
@@ -44,7 +44,7 @@ The encoder can be configured to follow foreign keys. In this example, we also w
 JsonEncoder<User> encoder = JsonEncoder.noneOf(users)
     .put(User.FIRSTNAME)
     .put(User.LASTNAME)
-    .putAll("images", User::findImages, JsonFormatter.noneOf(images)
+    .put("images", (user, imageManager) -> users.findImages(users), JsonFormatter.noneOf(images)
         .put(Image.TITLE)
     );
 
