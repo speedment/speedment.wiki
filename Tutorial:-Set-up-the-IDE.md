@@ -28,7 +28,7 @@ This guide explains the steps of creating a new Speedment project in IntelliJ ID
 
 6. Double-click the file named "**pom.xml**" and copy-paste the following to the contents of that file. 
 
-```xml
+  ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
@@ -85,9 +85,9 @@ This guide explains the steps of creating a new Speedment project in IntelliJ ID
 </project>
 ```
 
-As perhaps evident from the **`<properties>`** this assumes a mysql database. Please replace the **`<properties>`** to refer to another database if needed as follows.
+  As perhaps evident from the **`<properties>`** this assumes a mysql database. Please replace the **`<properties>`** to refer to another database if needed as follows.
 
-### PostgreSQL
+  PostgreSQL
 
 ```xml
     <properties>
@@ -98,7 +98,7 @@ As perhaps evident from the **`<properties>`** this assumes a mysql database. Pl
     </properties>
 ```
 
-### MariaDB
+ MariaDB
 
 ```xml
     <properties>
@@ -108,3 +108,13 @@ As perhaps evident from the **`<properties>`** this assumes a mysql database. Pl
         <db.version>1.4.0</db.version>
     </properties>
 ```
+
+7. Reimport the edited pom.xml file in case Idea is not configured to do so automatically.
+
+<img src="https://raw.githubusercontent.com/speedment/speedment-resources/master/src/main/resources/wiki/ide/idea/intellij7.png" width=600>
+
+8. Run the **speedment:tool** maven goal to start up the Speedment UI tool. 
+
+<img src="https://raw.githubusercontent.com/speedment/speedment-resources/master/src/main/resources/wiki/ide/idea/intellij8.png" width=600>
+
+Thus having started the Speedment UI for your new project, you are set to start exploring the power of Speedment. One good place to continue your journey is the step 2 of the [Get started with the UI tutorial](https://github.com/speedment/speedment/wiki/Tutorial:-Get-started-with-the-UI#step-2---join-the-community). (Step one of that tutorial is a less verbose version of the page you have just read.)
