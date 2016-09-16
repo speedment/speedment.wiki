@@ -1,1 +1,110 @@
-The following tutorial describes how to set up your IDE for development with Speedment.
+Assuming you have a relational database, this tutorial describes how to set up your IDE to access the database data via Speedment. Depending on your choice of IDE, please refer to the corresponding section.
+
+[IntelliJ IDEA](#intellij-idea)
+
+## IntelliJ IDEA
+
+This guide explains the steps of creating a new Speedment project in IntelliJ IDEA.
+
+1. Go to **File → New → Project...**
+
+2. Make sure you are under the **Maven** tab, make sure that the **Project SDK** is 1.8 and that the **Create from archetype**-checkbox is unchecked. Click the Next button.
+
+  <img src="https://raw.githubusercontent.com/speedment/speedment-resources/master/src/main/resources/wiki/ide/idea/intellij1.png" width=600>
+
+3. Enter a **GroupId**, **ArtifactId** and **Version** for the new project. Any values can be used.
+
+  <img src="https://raw.githubusercontent.com/speedment/speedment-resources/master/src/main/resources/wiki/ide/idea/intellij2.png" width=600>
+
+  When you have entered the properties, click **Next**.
+
+4. Enter a **Project name** and **Project location**. Any values can be used. Click **Finish**.
+
+  <img src="https://raw.githubusercontent.com/speedment/speedment-resources/master/src/main/resources/wiki/ide/idea/intellij3.png" width=600>
+
+5. You will now return to the workspace of IntelliJ IDEA. Expand the newly created project by clicking the arrow on the left side of the project name.
+
+  ![The pom](https://raw.githubusercontent.com/speedment/speedment-resources/master/src/main/resources/wiki/ide/idea/intellij4.png)
+
+6. Double-click the file named "**pom.xml**" and copy-paste the following to the contents of that file. 
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.company</groupId>
+    <artifactId>speedment-test</artifactId>
+    <version>1.0.0-SNAPSHOT</version>
+
+    <properties>
+        <speedment.version>3.0.0-EA</speedment.version>
+        <db.groupId>mysql</db.groupId>
+        <db.artifactId>mysql-connector-java</db.artifactId>
+        <db.version>5.1.39</db.version>
+    </properties>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>com.speedment</groupId>
+                <artifactId>speedment-maven-plugin</artifactId>
+                <version>${speedment.version}</version>
+                <dependencies>
+                    <dependency>
+                        <groupId>${db.groupId}</groupId>
+                        <artifactId>${db.artifactId}</artifactId>
+                        <version>${db.version}</version>
+                    </dependency>
+                </dependencies>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <configuration>
+                    <source>1.8</source>
+                    <target>1.8</target>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+    <dependencies>
+        <dependency>
+            <groupId>com.speedment</groupId>
+            <artifactId>runtime</artifactId>
+            <version>${speedment.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>${db.groupId}</groupId>
+            <artifactId>${db.artifactId}</artifactId>
+            <version>${db.version}</version>
+        </dependency>
+    </dependencies>
+</project>
+```
+
+As perhaps evident from the **`<properties>`** this assumes a mysql database. Please replace the **`<properties>`** to refer to another database if needed as follows.
+
+### PostgreSQL
+
+```xml
+    <properties>
+        <speedment.version>3.0.0-EA</speedment.version>
+        <db.groupId>org.postgresql</db.groupId>
+        <db.artifactId>postgresql</db.artifactId>
+        <db.version>9.4-1206-jdbc4</db.version>
+    </properties>
+```
+
+### MariaDB
+
+```xml
+    <properties>
+        <speedment.version>3.0.0-EA</speedment.version>
+        <db.groupId>org.mariadb.jdbc</db.groupId>
+        <db.artifactId>mariadb-java-client</db.artifactId>
+        <db.version>1.4.0</db.version>
+    </properties>
+```
