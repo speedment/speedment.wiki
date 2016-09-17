@@ -14,7 +14,7 @@ HareManager hares = haresApplication.getOrThrow(HareManager.class);
 CarrotManager carrots = haresApplication.getOrThrow(CarrotManager.class);
 HumanManager humans = haresApplication.getOrThrow(HumanManager.class);
 ```
-Because Speedment cares about your passwords, secret stuff are never stored elsewhere and thus needs to be set manually.
+Because Speedment cares about credentials security, passwords are never stored elsewhere and thus needs to be set manually.
 
 The ```haresApplication``` variable holds the entire execution environment for the Speedment framework and you need this variable to run your application. The ```HaresApplication``` class makes up a pluggable component platform. You can plug in your own custom component implementations if you want to change how Speedment behaves. 
 
