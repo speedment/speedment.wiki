@@ -6,7 +6,7 @@ Assuming you have a relational database, this tutorial describes how to set up y
 
 [Eclipse](#eclipse)
 
-Following the specific instructions for your IDE you will start the Speedment UI for your new project. You are then set to start exploring the power of Speedment. One good place to continue your journey is the step 2 of the [Get started with the UI tutorial](https://github.com/speedment/speedment/wiki/Tutorial:-Get-started-with-the-UI#step-2---join-the-community). (Step one of that tutorial is a less verbose version of the page you have just read.)
+Following the specific instructions for your IDE you will start the Speedment UI for your new project. You are then set to start exploring the power of Speedment. The recommended next step is the [step 2 of the Get started with the UI tutorial](https://github.com/speedment/speedment/wiki/Tutorial:-Get-started-with-the-UI#step-2---join-the-community). (Step one of that tutorial is a less verbose version of the page you have just read.)
 
 ## IntelliJ IDEA
 
