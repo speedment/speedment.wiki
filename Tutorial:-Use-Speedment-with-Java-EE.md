@@ -50,19 +50,19 @@ If you open up your new project's `pom.xml`-file you can see that Netbeans have 
 
 You can either replace `${speedment.version}` with the latest release of Speedment or configure it to point to the latest version in the `<properties>` section of the file.
 
-Step 3: Run the Speedment GUI
------------------------------
+Step 3: Run the Speedment Tool
+------------------------------
 Now when you have added the Speedment dependencies to your POM you can select the project root node in the Netbeans `Projects` panel and look for two new Maven goals in the `Navigator` panel. It should look something like the picture below:
 
 ![The navigator panel](https://raw.githubusercontent.com/speedment/speedment-resources/master/src/main/resources/wiki/javaee/step4_navigator.png)
 
-Double click the `speedment:generate` goal to open up the GUI.
+Double click the `speedment:tool` goal to open up the UI.
 
-A complete guide on [how to use the Speedment GUI is available here](https://github.com/speedment/speedment/wiki/Tutorial:-Get-started-with-the-GUI).
+A complete guide on [how to use the Speedment UI is available here](https://github.com/speedment/speedment/wiki/Tutorial:-Get-started-with-the-UI).
 
 Step 4: Create your First WebService
 ------------------------------------
-When you have generated your domain model using the Speedment GUI your project tree should look something like this:
+When you have generated your domain model using the Speedment UI your project tree should look something like this:
 
 ![The project tree with generated code](https://raw.githubusercontent.com/speedment/speedment-resources/master/src/main/resources/wiki/javaee/step5_project.png)
 
