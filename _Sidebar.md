@@ -6,7 +6,7 @@
 
 ## Tutorials
 1. [Set up the IDE](https://github.com/speedment/speedment/wiki/Tutorial:-Set-up-the-IDE)
-2. [Get started with the GUI](https://github.com/speedment/speedment/wiki/Tutorial:-Get-started-with-the-UI)
+2. [Get started with the UI](https://github.com/speedment/speedment/wiki/Tutorial:-Get-started-with-the-UI)
 3. [Hello Speedment](https://github.com/speedment/speedment/wiki/Tutorial:-Hello-Speedment)
 4. [Build a Social Network](https://github.com/speedment/speedment/wiki/Tutorial:-Build-a-Social-Network)
 5. [Log errors in a database](https://github.com/speedment/speedment/wiki/Tutorial:-Log-errors-in-a-database)
