@@ -1,4 +1,4 @@
-Assuming you have a relational database, this tutorial describes how to set up your IDE to access the database data via Speedment. Depending on your choice of IDE, please refer to the corresponding section.
+Assuming you have a relational database, this tutorial describes how to set up your IDE to access the data via Speedment. Depending on your choice of IDE, please refer to the corresponding section. For an even quicker project setup, please refer to the [Quick Start](https://github.com/speedment/speedment#quick-start) which shows you how to set up a Speedment powered Java project by copy-pasting and run a single line to your command line.
 
 [IntelliJ IDEA](#intellij-idea)
 
