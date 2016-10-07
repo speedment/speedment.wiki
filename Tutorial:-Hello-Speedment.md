@@ -34,12 +34,12 @@ Then add the following to your project's `pom.xml`-file:
         <plugin>
             <groupId>com.speedment</groupId>
             <artifactId>speedment-maven-plugin</artifactId>
-            <version>3.0.0-EA</version>
+            <version>3.0.0-EA2</version>
             <dependencies>
                 <dependency>
                     <groupId>mysql</groupId>
                     <artifactId>mysql-connector-java</artifactId>
-                    <version>5.1.38</version>
+                    <version>5.1.39</version>
                 </dependency>
             </dependencies> 
         </plugin>
@@ -51,12 +51,13 @@ Then add the following to your project's `pom.xml`-file:
     <dependency>
         <groupId>com.speedment</groupId>
         <artifactId>runtime</artifactId>
-        <version>3.0.0-EA</version>
+        <version>3.0.0-EA2</version>
+        <type>pom</type>
     </dependency>
     <dependency>
         <groupId>mysql</groupId>
         <artifactId>mysql-connector-java</artifactId>
-        <version>5.1.38</version>
+        <version>5.1.39</version>
     </dependency>
     ...
 </dependencies>
@@ -71,7 +72,7 @@ Then add the following to your project's `pom.xml`-file:
         <plugin>
             <groupId>com.speedment</groupId>
             <artifactId>speedment-maven-plugin</artifactId>
-            <version>3.0.0-EA</version>
+            <version>3.0.0-EA2</version>
             <dependencies>
                 <dependency>
                     <groupId>org.postgresql</groupId>
@@ -88,7 +89,8 @@ Then add the following to your project's `pom.xml`-file:
     <dependency>
         <groupId>com.speedment</groupId>
         <artifactId>runtime</artifactId>
-        <version>3.0.0-EA</version>
+        <version>3.0.0-EA2</version>
+        <type>pom</type>
     </dependency>
     <dependency>
         <groupId>org.postgresql</groupId>
@@ -108,7 +110,7 @@ Then add the following to your project's `pom.xml`-file:
         <plugin>
             <groupId>com.speedment</groupId>
             <artifactId>speedment-maven-plugin</artifactId>
-            <version>3.0.0-EA</version>
+            <version>3.0.0-EA2</version>
             <dependencies>
                 <dependency>
                     <groupId>org.mariadb.jdbc</groupId>
@@ -125,7 +127,8 @@ Then add the following to your project's `pom.xml`-file:
     <dependency>
         <groupId>com.speedment</groupId>
         <artifactId>runtime</artifactId>
-        <version>3.0.0-EA</version>
+        <version>3.0.0-EA2</version>
+        <type>pom</type>
     </dependency>
     <dependency>
         <groupId>org.mariadb.jdbc</groupId>
@@ -136,7 +139,7 @@ Then add the following to your project's `pom.xml`-file:
 </dependencies>
 ```
 
-Make sure that you use the latest version of Speedment available (`3.0.0-EA` in the examples above).
+Make sure that you use the latest version of Speedment available (`3.0.0-EA2` in the examples above).
 
 Two new Maven targets will be available, `speedment:generate` and `speedment:tool`. `generate` is used to generate code from an existing `.json` project file and `tool` is used to connect to a database and create a json-file from that. We will use the `tool` command.
 
@@ -200,20 +203,21 @@ final int age = scn.nextInt();
 
 Now we want to persist this information to the database. This is done by creating a new entity, setting its values, and calling `persist()` on it.
 ```java
-users.newEmptyEntity()
-    .setName(name)
-    .setAge(age)
-    .persist(users);
+users.persist(
+    new UserImpl()
+        .setName(name)
+        .setAge(age)
+);
 ```
 
 We can also react on the query, printing a message if anything failed. This could for an example happen if the name is already persisted.
 ```java
 try {
-    User user = users.newEmptyEntity()
+    User user = new UserImpl()
         .setName(name)
-        .setAge(age)
-        .persist(users);
-        System.out.print("Hello, " + user.getName() + "!");
+        .setAge(age);
+    user = users.persist(user);
+    System.out.print("Hello, " + user.getName() + "!");
 } catch (SpeedmentException se) {
    System.out.print("Why are you so persistent?");
    se.printStackTrace();
@@ -228,10 +232,11 @@ HellospeedmentApplication app = new HellospeedmentApplicationBuilder()
     .build();
 UserManager users = app.getOrThrow(UserManager.class);
 
-User user = users.newEmptyEntity()
-    .setName(name)
-    .setAge(age)
-    .persist(users);
+users.persist(
+    new UserImpl()
+        .setName(name)
+        .setAge(age)
+);
 ```
 
 This might give the following output:
