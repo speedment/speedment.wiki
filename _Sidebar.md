@@ -13,6 +13,7 @@
 6. [Use Speedment with Java EE](https://github.com/speedment/speedment/wiki/Tutorial:-Use-Speedment-with-Java-EE)
 7. [Writing Custom Extensions](https://github.com/speedment/speedment/wiki/Tutorial:-Writing-your-own-extensions)
 8. [Import Custom TypeMappers](https://github.com/speedment/speedment/wiki/Tutorial:-Plug-in-a-Custom-TypeMapper)
+9. [Create Event Sourced Systems](https://github.com/speedment/speedment/wiki/Tutorial:-Create-an-Event-Sourced-System)
 
 ## Socialize
 1. [Chat on Gitter](https://gitter.im/speedment/speedment)
