@@ -139,7 +139,8 @@ String json = hares.stream()
     ));
 ```
 
-#Database
+## Database
+Here is the example database used in the examples above.
 ```sql
 CREATE TABLE `hares`.`hare` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
