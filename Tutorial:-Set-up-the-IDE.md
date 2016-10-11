@@ -239,7 +239,7 @@ This guide explains the steps of creating a new Speedment project in NetBeans ID
 
 ***
 
-## Ecplipse
+## Eclipse
 
 This guide explains the steps of creating a new Ext Speeder project in Eclipse.
 
