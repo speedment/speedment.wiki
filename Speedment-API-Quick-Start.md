@@ -3,206 +3,170 @@ Here are a few examples of how you could use Speedment from your code. The API w
 At the [end of this page](./Speedment-API-Quick-Start#database), you can see the structure of the underlying database and content of the different tables. Use this as a reference for the different examples.
 
 ### Easy initialization
+The `HareApplication`, `HareApplicationBuilder` and `HareManager` classes are generated automatically from the database.
 ```java
-// A configuration-class is generated from the database.
-HaresApplication haresApplication = new HaresApplicationBuilder()
-            .withPassword("myPwd")
-            .withSchema("hares")
-            .build();
-
-HareManager hares = haresApplication.getOrThrow(HareManager.class);
-CarrotManager carrots = haresApplication.getOrThrow(CarrotManager.class);
-HumanManager humans = haresApplication.getOrThrow(HumanManager.class);
+// Connect to the database
+final HareApplication app = new HareApplicationBuilder()
+    .withPassword("myPwd729")
+    .build();
+    
+// Retrieve managers for the four tables
+final HareManager   hares   = app.getOrThrow(HareManager.class);
+final CarrotManager carrots = app.getOrThrow(CarrotManager.class);
+final HumanManager  humans  = app.getOrThrow(HumanManager.class);
+final FriendManager friends = app.getOrThrow(FriendManager.class);
 ```
-Because Speedment cares about credentials security, passwords are never stored elsewhere and thus needs to be set manually.
 
-The ```haresApplication``` variable holds the entire execution environment for the Speedment framework and you need this variable to run your application. The ```HaresApplication``` class makes up a pluggable component platform. You can plug in your own custom component implementations if you want to change how Speedment behaves. 
 
-The ```hares``` variable is a reference to a ```HareManager ```. A Manager is an abstraction for a specific table in the underlying database. As you will see in the examples below, managers are of great importance.
+### Query with optimised Stream predicate short-circuit
+Search for an old hare (of age greater than 5):
+```java
+// Searches are optimized in the background!
+Optional<Hare> oldHare = hares.stream()
+    .filter(Hare.AGE.greaterThan(5))
+    .findAny();
+``` 
+
+Results in the following SQL query:
+```sql
+SELECT id, name, color, age FROM hare 
+    WHERE (age > 5)
+    LIMIT 1;
+```
 
 ### Easy persistence
+Entities can easily be persisted in a database.
 ```java
-// A builder like pattern can be used to create an entity in a database.
-Hare harry = hares.newEmptyEntity()
-    .setName("Harry")
-    .setColor("Gray")
-    .setAge(3)
-    .persist(hares);
+Hare newHare = new HareImpl();  // Creates a new empty Hare
+newHare.setName("Harry");
+newHare.setColor("Gray");
+newHare.setAge(3);
+
+Hare persistedHare = hares.persist(newHare); // Auto-Increment-fields have been set by the database
 ```
 
-The value of "harry" is:
-```text
-HareImpl { id = 1, name = Harry, color = Gray, age = 3 }
-```
-Note that the database created an id automatically and you got back the id automatically in the ```harry``` variable.
-
-If there is an error when data is persisted (e.g. if you chose to set the id explicitly and that id was already used), an unchecked ```SpeedmentException``` is thrown. Catch the exception if you want to find out what went wrong.
-
-### Easy querying
+### Update
 ```java
-// Large quantities of data can be reduced in-memory using predicates.
-List<Hare> oldHares = hares.stream()
-    .filter(h -> h.getAge() > 8)
-    .collect(toList());
-```
-The value of "oldHares" is:
-```text
-[HareImpl { id = 3, name = Henry, color = Black, age = 9 }, 
- HareImpl { id = 7, name = perra, color = Gray, age = 48 }]
-```
-
-### Optimized key-value cache
-```java
-// Key-value searches are optimized in the background!
-Optional<Hare> harry = hares.stream()
-    .filter(NAME.equal("Harry"))
-    .findAny();
-```
-The value of "harry" is:
-```text
-Optional[HareImpl { id = 1, name = Harry, color = Gray, age = 3 }]
-```
-Use the predicates that are built in (e.g using Hare.ID, Hare.NAME and Hare.AGE) for each Field and your performance will always stay on top. The query above, for example, will be translated to a SQL-query ```select id, name, age from hare where name = 'Harry'``` so that the stream only iterates over a minimum amount of rows.
-    
-### Entities are linked
-```java
-// Different tables form a traversable graph in memory.
-Optional<Carrot> carrot = hares.stream()
-    .filter(NAME.equal("Harry"))
-    .flatMap(hares::findCarrots) // Carrot is a foreign key table.
-    .findAny();
-```
-The value of "carrot" is:
-```text
-Optional[CarrotImpl { id = 1, name = The big one, owner = 1, rival = 3 }]
-```
-
-### Get Optional instead of ```null```
-```java
-// Find carrot with id=1 and use it in the example below
-Carrot carrot = carrots.stream()
-    .filter(Carrot.ID.equals(1))
-    .findFirst().get();
-
-// column "rival" can be null so we will
-// get an Optional for free!
-Optional<Hare> oHare = carrot.findRival();
-```
-The value of "oHare" is:
-```text
-Optional[HareImpl { id = 3, name = Henry, color = Black, age = 9 }]
-```
-
-### Easy multi-threading
-```java
-// Find all hares that share name with a human using multiple 
-// threads.
 hares.stream()
-        .parallel()
-        .filter(hare -> humans.stream()
-                .filter(Human.NAME.equal(hare.getName()))
-                .findAny().isPresent()
-        ).forEach(System.out::println);
+    .filter(Hare.ID.equal(42))  // Filters out all Hares with ID = 42 (just one)
+    .map(Hare.AGE.setTo(10))    // Applies a setter that sets the age to 10
+    .forEach(hares.updater());  // Applies the updater function
 ```
- 
-      
-### Convert to JSON
+or another example
 ```java
-// Encode a hare to JSON format
- Human harry = humans.newEmptyEntity().setName("Harry");
- String one = JsonEncoder.allOf(humans).apply(harry);
-
-// List all hares in JSON format
-String many = humans.stream().collect(JsonCollector.toJson(allOf(humans)));
-```
-The value of "one" is
-```text
-{"id":null,"name":"Harry","color":null,"age":null}
-```
-The value of "many" is
-```text
-[{"id":1,"name":"Harry","color":"Gray","age":3}, 
- {"id":2,"name":"Henrietta","color":"White","age":2}]
+hares.stream()
+    .filter(Hare.ID.between(48, 102))   // Filters out all Hares with ID between 48 and 102
+    .map(h -> h.setAge(h.getAge() + 1)) // Applies a lambda that increases their age by one
+    .forEach(hares.updater());          // Applies the updater function to the selected hares
 ```
 
-<!-- TODO - this needs an update for version 3.0
-A complete guide of the JSON output formatting capabilities is [available here](https://github.com/speedment/speedment/wiki/Formatting-your-output-as-JSON).
--->
-
-### Logging
-Logging of the invoked SQL statements is supported by the application builder. 
-
+### Remove
 ```java
-HaresApplication loggingApp = new HaresApplicationBuilder()
-                .withPassword("myPwd")
-                .withLoggingOf(STREAM)
-                .withLoggingOf(PERSIST)
-                .withLoggingOf(UPDATE)
-                .withLoggingOf(REMOVE)
-                .build();
+hares.stream()
+    .filter(Hare.ID.equal(71))  // Filters out all Hares with ID = 71 (just one)
+    .forEach(hares.remover());  // Applies the remover function
+```
+
+### Join
+Construct a Map with all Hares and their corresponding Carrots
+```java
+Map<Hare, List<Carrot>> join = carrots.stream()
+    .collect(
+        groupingBy(hares.finderBy(Carrot.OWNER)) // Applies the finderBy(Carrot.OWNER) classifier
+    );        
+```
+
+### Many-to-many
+Construct a Map with all Humans and their corresponding Friend Hares
+```java
+Map<Human, List<Hare>> humanFriends = friends.stream()
+    .collect(
+        groupingBy(humans.finderBy(Friend.HUMAN), // Applies the Friend to Human classifier
+            mapping(
+                hares.finderBy(Friend.HARE),      // Applies the Friend to Hare finder
+                toList()                          // Use a List collector for downstream aggregation.
+            )
+        )
+    );        
+```
+
+### Entities are linked
+No need for complicated joins!
+```java
+// Find the owner of the orange carrot
+Optional<Hare> hare = carrots.stream()
+    .filter(Carrot.NAME.equal("Orange"))
+    .map(hares.finderBy(Carrot.OWNER))
+    .findAny();
+
+// Find one carrot owned by Harry
+Optional<Carrot> carrot = hares.stream()
+    .filter(Hare.NAME.equal("Harry"))
+    .flatMap(carrots.finderBackwardsBy(Carrot.OWNER)) // Carrot is a foreign key table.
+    .findAny();
+```
+
+### Full Transparency
+By appending a logger to the builder, you can follow exactly what happens behind the scenes.
+```java
+HareApplication app = new HareApplicationBuilder()
+    .withPassword("myPwd729")
+    .withLogging(ApplicationBuilder.LogType.STREAM)
+    .withLogging(ApplicationBuilder.LogType.PERSIST)
+    .withLogging(ApplicationBuilder.LogType.UPDATE)
+    .withLogging(ApplicationBuilder.LogType.REMOVE)
+    .build();
+```
+
+### Convert to JSON using a stardard Plugin
+Using the JSON Stream Plugin, you can easily convert a stream into JSON:
+```java
+// List all hares as a complex JSON object where the ID and AGE
+// is ommitted and a new field 'carrots' list the id's of all
+// carrots associated by a particular hare.
+JsonComponent json = app.getOrThrow(JsonComponent.class);
+String json = hares.stream()
+    .collect(json.toJson(
+        json.allOf(hares)
+            .remove(Hare.ID)
+            .remove(Hare.AGE)
+            .putStreamer(
+                "carrots",                             // Declare a new attribute
+                hares.finderBackwardsBy(Carrot.OWNER), // How it is calculated
+                json.noneOf(carrots)                   // How it is formatted
+                    .put(Carrot.ID)
+            )
+    ));
 ```
 
 
 #Database
-```sql
-mysql> explain hare;
-+-------+-------------+------+-----+---------+----------------+
-| Field | Type        | Null | Key | Default | Extra          |
-+-------+-------------+------+-----+---------+----------------+
-| id    | int(11)     | NO   | PRI | NULL    | auto_increment |
-| name  | varchar(45) | NO   |     | NULL    |                |
-| color | varchar(45) | NO   |     | NULL    |                |
-| age   | int(11)     | NO   |     | NULL    |                |
-+-------+-------------+------+-----+---------+----------------+
+  `name` varchar(45) NOT NULL,
+  `owner` int(11) NOT NULL,
+  `rival` int(11),
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 AUTO_INCREMENT=100;
 
-mysql> explain carrot;
-+-------+-------------+------+-----+---------+----------------+
-| Field | Type        | Null | Key | Default | Extra          |
-+-------+-------------+------+-----+---------+----------------+
-| id    | int(11)     | NO   | PRI | NULL    | auto_increment |
-| name  | varchar(45) | NO   |     | NULL    |                |
-| owner | int(11)     | NO   |     | NULL    |                |
-| rival | int(11)     | YES  |     | NULL    |                |
-+-------+-------------+------+-----+---------+----------------+
+CREATE TABLE IF NOT EXISTS `hares`.`human` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `name` varchar(45) NOT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 AUTO_INCREMENT=100;
 
-mysql> explain human;
-+-------+-------------+------+-----+---------+----------------+
-| Field | Type        | Null | Key | Default | Extra          |
-+-------+-------------+------+-----+---------+----------------+
-| id    | int(11)     | NO   | PRI | NULL    | auto_increment |
-| name  | varchar(45) | NO   |     | NULL    |                |
-+-------+-------------+------+-----+---------+----------------+
+CREATE TABLE `hares`.`friend` (
+  `hare` int(11) NOT NULL,
+  `human` int(11) NOT NULL,
+  PRIMARY KEY (`hare`, `human`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
-mysql> select * from hare;
-+----+-----------+--------+-----+
-| id | name      | color  | age |
-+----+-----------+--------+-----+
-|  1 | Harry     | Gray   |   3 |
-|  2 | Henrietta | White  |   2 |
-|  3 | Henry     | Black  |   9 |
-|  4 | Olle      | Yellow |   8 |
-|  5 | Olle2     | Yellow |   8 |
-|  6 | Olle3     | Yellow |   8 |
-|  7 | perra     | Gray   |  48 |
-+----+-----------+--------+-----+
+ALTER TABLE `hares`.`carrot`
+  ADD CONSTRAINT `carrot_owner_to_hare_id` FOREIGN KEY (`owner`) REFERENCES `hare` (`id`);
+ALTER TABLE `hares`.`carrot`
+  ADD CONSTRAINT `carrot_rival_to_hare_id` FOREIGN KEY (`rival`) REFERENCES `hare` (`id`);
 
-mysql> select * from carrot;
-+----+--------------------+-------+-------+
-| id | name               | owner | rival |
-+----+--------------------+-------+-------+
-|  1 | The big one        |     1 |     3 |
-|  2 | Orange             |     1 |     2 |
-|  3 | The small          |     2 |  NULL |
-|  4 | The old and rotten |     3 |  NULL |
-+----+--------------------+-------+-------+
-ADD CONSTRAINT `carrot_owner_to_hare_id` FOREIGN KEY (`owner`) REFERENCES `hare` (`id`);
-ADD CONSTRAINT `carrot_rival_to_hare_id` FOREIGN KEY (`rival`) REFERENCES `hare` (`id`);
+ALTER TABLE `hares`.`friend`
+  ADD CONSTRAINT `friend_hare_to_hare_id` FOREIGN KEY (`hare`) REFERENCES `hare` (`id`);
+ALTER TABLE `hares`.`friend`
+  ADD CONSTRAINT `friend_human_to_human_id` FOREIGN KEY (`human`) REFERENCES `human` (`id`);
 
-mysql> select * from human;
-+----+-------+
-| id | name  |
-+----+-------+
-|  1 | Harry |
-|  2 | Alice |
-+----+-------+
 ```
