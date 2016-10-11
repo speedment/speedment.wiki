@@ -139,8 +139,18 @@ String json = hares.stream()
     ));
 ```
 
-
 #Database
+```sql
+CREATE TABLE `hares`.`hare` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `name` varchar(45) NOT NULL,
+  `color` varchar(45) NOT NULL,
+  `age` int(11) NOT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 AUTO_INCREMENT=100;
+
+CREATE TABLE IF NOT EXISTS `hares`.`carrot` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
   `name` varchar(45) NOT NULL,
   `owner` int(11) NOT NULL,
   `rival` int(11),
