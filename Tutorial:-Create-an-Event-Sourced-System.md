@@ -1,7 +1,7 @@
 ![Spire and Duke in the Sauna](https://lh5.googleusercontent.com/Vw_FXOwoRQf8FLi-TxjL5z4VYESLs1EsQ2V5k3fXAZGTXFGgwnYZjxsFvC8VUtQU-XDeuOO9x9hA1Wvaqoqop5iH-rBISIV8OxQG43j9pkA_MJ37c174mYpaSLSzIMhdq2Lj1FmL)
 Anyone that has tried to implement a fully ACID compliant system knows that there are a lot of considerations you have to do. You need to make sure database entities can be freely created, modified and deleted without the risk of errors, and in most cases, the solution will be at the cost of performance. One methodology that can be used to get around this is to design the system based on a series of events rather than mutable states. This is generally called Event Sourcing.
 
-In this tutorial we will build a demo application that uses Speedment to rapidly get a scalable event-sourced database application up and running. Full source code for the example [https://github.com/Pyknic/speedment-sauna-example](is available here).
+In this tutorial we will build a demo application that uses Speedment to rapidly get a scalable event-sourced database application up and running. Full source code for the example [is available here](https://github.com/Pyknic/speedment-sauna-example).
 
 ## What is Event Sourcing? ##
 In a typical relational database system you store the _state_ of an entity as a row in a database. When the state changes, the application modifies the row using an UPDATE or a DELETE-statement. A problem with this method is that it adds a lot of requirements on the database when it comes to making sure that no row is changed in a way that puts the system in an illegal state. You don’t want anyone to withdraw more money than they have in their account or bid on an auction that has already been closed.
