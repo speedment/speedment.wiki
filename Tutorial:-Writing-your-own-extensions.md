@@ -25,6 +25,7 @@ Each custom component should reside in its own maven project. This will allow yo
             <groupId>com.speedment</groupId>
             <artifactId>runtime</artifactId>
             <version>${project.version}</version>
+            <type>pom</type>
         </dependency>
     </dependencies>
 </project>
