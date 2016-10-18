@@ -37,6 +37,7 @@ To use Speedment in a Maven project, simply copy and paste the following lines (
         <groupId>com.speedment</groupId>
         <artifactId>runtime</artifactId>
         <version>${speedment.version}</version>
+        <type>pom</type>
     </dependency>
     <dependency>
         <groupId>${db.groupId}</groupId>
