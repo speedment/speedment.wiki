@@ -15,6 +15,7 @@ Begin by creating a new Maven Project and declare the Speedment generator as a d
     <groupId>com.speedment</groupId>
     <artifactId>generator</artifactId>
     <version>${speedment.version}</version>
+    <type>pom</type>
 </dependency>
 ```
 
@@ -22,35 +23,12 @@ A `Component` is a pluggable piece of software that can be executed as part of t
 
 ##### CustomMappingComponent.java
 ```java
-public final class CustomMappingComponent extends InternalOpenSourceComponent {
-    @Override
-    protected String getTitle() {
-        return "Custom Mapping Component";
-    }
-
-    @Override
-    protected String getDescription() {
-        return "A custom mapping example component for DB enums";
-    }
-
-    @Override
-    protected String getVersion() {
-        return "1.0";
-    }
-
-    @Override
-    protected License getLicense() {
-        return APACHE_2;
-    }
+@InjectKey(CustomMappingComponent.class)
+public final class CustomMappingComponent {
 
     @ExecuteBefore(RESOLVED)
     public void onResolve(@WithState(INITIALIZED) TypeMapperComponent typeMapper) {
         typeMapper.install(String.class, StringToGenderMapper::new);
-    }
-
-    @Override
-    public Class<CustomMappingComponent> getComponentClass() {
-        return CustomMappingComponent.class;
     }
 }
 ```
