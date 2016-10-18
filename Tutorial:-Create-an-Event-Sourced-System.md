@@ -44,7 +44,7 @@ The next step is to generate code for the project using Speedment. Simply create
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <maven.compiler.source>1.8</maven.compiler.source>
     <maven.compiler.target>1.8</maven.compiler.target>
-    <speedment.version>3.0.0-EA2</speedment.version>
+    <speedment.version>3.0.0</speedment.version>
     <mysql.version>5.1.39</mysql.version>
 </properties>
 
