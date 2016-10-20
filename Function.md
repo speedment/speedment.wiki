@@ -13,7 +13,7 @@ A complement to the `java.util` and `java.util.function` packages that add missi
 More classes may be added in future versions.
 
 ## Maven
-To use Invariant in your own projects, add the following to your `pom.xml`-file.
+To use Function in your own projects, add the following to your `pom.xml`-file.
 ```xml
 <dependency>
     <groupId>com.speedment.common</groupId>
