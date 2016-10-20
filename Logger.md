@@ -31,6 +31,7 @@ LoggerManager.getLogger(MyClass.class).setLevel(Level.DEBUG);
 ```
 
 ## Install
+To use Logger in your own projects, add the following to your `pom.xml`-file:
 ```xml
 <dependency>
     <groupId>com.speedment.common</groupId>
