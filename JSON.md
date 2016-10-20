@@ -1,5 +1,5 @@
 # Speedment - Common - JSON
-A lightweight JSON serializer and deserializer made with the ambition to reduce complexity for non-performance critical parsing situations. It is not as fast as Gson or feature-rich as Jackson, but very thin and easy to embed in various applications. 
+A lightweight JSON serializer and deserializer made with the ambition to reduce complexity for non-performance critical parsing situations. It is not as fast as [Gson](https://github.com/google/gson) or feature-rich as [Jackson](https://github.com/FasterXML/jackson), but very thin and easy to embed in various applications. 
 
 This JSON library is designed to deserialize JSON into hierarchical `java.util.Map` and `java.util.List` instances.
 
