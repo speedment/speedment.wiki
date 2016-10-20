@@ -46,7 +46,7 @@ This guide explains the steps of creating a new Speedment project in IntelliJ ID
     <version>1.0.0-SNAPSHOT</version>
 
     <properties>
-        <speedment.version>3.0.0</speedment.version>
+        <speedment.version>3.0.1</speedment.version>
         <db.groupId>mysql</db.groupId>
         <db.artifactId>mysql-connector-java</db.artifactId>
         <db.version>5.1.39</db.version>
@@ -98,7 +98,7 @@ This guide explains the steps of creating a new Speedment project in IntelliJ ID
 
   ```xml
     <properties>
-        <speedment.version>3.0.0</speedment.version>
+        <speedment.version>3.0.1</speedment.version>
         <db.groupId>org.postgresql</db.groupId>
         <db.artifactId>postgresql</db.artifactId>
         <db.version>9.4-1206-jdbc4</db.version>
@@ -109,7 +109,7 @@ This guide explains the steps of creating a new Speedment project in IntelliJ ID
 
   ```xml
     <properties>
-        <speedment.version>3.0.0</speedment.version>
+        <speedment.version>3.0.1</speedment.version>
         <db.groupId>org.mariadb.jdbc</db.groupId>
         <db.artifactId>mariadb-java-client</db.artifactId>
         <db.version>1.4.0</db.version>
@@ -160,7 +160,7 @@ This guide explains the steps of creating a new Speedment project in NetBeans ID
     <version>1.0.0-SNAPSHOT</version>
 
     <properties>
-        <speedment.version>3.0.0</speedment.version>
+        <speedment.version>3.0.1</speedment.version>
         <db.groupId>mysql</db.groupId>
         <db.artifactId>mysql-connector-java</db.artifactId>
         <db.version>5.1.39</db.version>
@@ -212,7 +212,7 @@ This guide explains the steps of creating a new Speedment project in NetBeans ID
 
   ```xml
     <properties>
-        <speedment.version>3.0.0</speedment.version>
+        <speedment.version>3.0.1</speedment.version>
         <db.groupId>org.postgresql</db.groupId>
         <db.artifactId>postgresql</db.artifactId>
         <db.version>9.4-1206-jdbc4</db.version>
@@ -223,7 +223,7 @@ This guide explains the steps of creating a new Speedment project in NetBeans ID
 
   ```xml
     <properties>
-        <speedment.version>3.0.0</speedment.version>
+        <speedment.version>3.0.1</speedment.version>
         <db.groupId>org.mariadb.jdbc</db.groupId>
         <db.artifactId>mariadb-java-client</db.artifactId>
         <db.version>1.4.0</db.version>
@@ -277,7 +277,7 @@ This guide explains the steps of creating a new Ext Speeder project in Eclipse.
     <version>1.0.0-SNAPSHOT</version>
 
     <properties>
-        <speedment.version>3.0.0</speedment.version>
+        <speedment.version>3.0.1</speedment.version>
         <db.groupId>mysql</db.groupId>
         <db.artifactId>mysql-connector-java</db.artifactId>
         <db.version>5.1.39</db.version>
@@ -329,7 +329,7 @@ This guide explains the steps of creating a new Ext Speeder project in Eclipse.
 
   ```xml
     <properties>
-        <speedment.version>3.0.0</speedment.version>
+        <speedment.version>3.0.1</speedment.version>
         <db.groupId>org.postgresql</db.groupId>
         <db.artifactId>postgresql</db.artifactId>
         <db.version>9.4-1206-jdbc4</db.version>
@@ -340,7 +340,7 @@ This guide explains the steps of creating a new Ext Speeder project in Eclipse.
 
   ```xml
     <properties>
-        <speedment.version>3.0.0</speedment.version>
+        <speedment.version>3.0.1</speedment.version>
         <db.groupId>org.mariadb.jdbc</db.groupId>
         <db.artifactId>mariadb-java-client</db.artifactId>
         <db.version>1.4.0</db.version>
