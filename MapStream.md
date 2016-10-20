@@ -1,4 +1,4 @@
-# Speedment - Common - Invariant
+# Speedment - Common - MapStream
 An utility class that expands the Java 8 Stream API to work with native Key-Value pair collections like `Map`. 
 
 ## Example Usage
