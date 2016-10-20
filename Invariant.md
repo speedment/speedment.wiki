@@ -25,6 +25,6 @@ To use Invariant in your own projects, add the following to your `pom.xml`-file.
 <dependency>
     <groupId>com.speedment.common</groupId>
     <artifactId>invariant</artifactId>
-    <version>1.0.1</version>
+    <version>1.0.0</version>
 </dependency>
 ```
