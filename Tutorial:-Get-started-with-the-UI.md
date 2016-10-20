@@ -6,7 +6,7 @@ To use Speedment in a Maven project, simply copy and paste the following lines (
 ```xml
 ...
 <properties>
-    <speedment.version>3.0.0</speedment.version>
+    <speedment.version>3.0.1</speedment.version>
     <db.groupId>mysql</db.groupId>
     <db.artifactId>mysql-connector-java</db.artifactId>
     <db.version>5.1.39</db.version>
