@@ -34,7 +34,7 @@ Then add the following to your project's `pom.xml`-file:
         <plugin>
             <groupId>com.speedment</groupId>
             <artifactId>speedment-maven-plugin</artifactId>
-            <version>3.0.0</version>
+            <version>3.0.1</version>
             <dependencies>
                 <dependency>
                     <groupId>mysql</groupId>
@@ -51,7 +51,7 @@ Then add the following to your project's `pom.xml`-file:
     <dependency>
         <groupId>com.speedment</groupId>
         <artifactId>runtime</artifactId>
-        <version>3.0.0</version>
+        <version>3.0.1</version>
         <type>pom</type>
     </dependency>
     <dependency>
@@ -72,7 +72,7 @@ Then add the following to your project's `pom.xml`-file:
         <plugin>
             <groupId>com.speedment</groupId>
             <artifactId>speedment-maven-plugin</artifactId>
-            <version>3.0.0</version>
+            <version>3.0.1</version>
             <dependencies>
                 <dependency>
                     <groupId>org.postgresql</groupId>
@@ -89,7 +89,7 @@ Then add the following to your project's `pom.xml`-file:
     <dependency>
         <groupId>com.speedment</groupId>
         <artifactId>runtime</artifactId>
-        <version>3.0.0</version>
+        <version>3.0.1</version>
         <type>pom</type>
     </dependency>
     <dependency>
@@ -110,7 +110,7 @@ Then add the following to your project's `pom.xml`-file:
         <plugin>
             <groupId>com.speedment</groupId>
             <artifactId>speedment-maven-plugin</artifactId>
-            <version>3.0.0</version>
+            <version>3.0.1</version>
             <dependencies>
                 <dependency>
                     <groupId>org.mariadb.jdbc</groupId>
@@ -127,7 +127,7 @@ Then add the following to your project's `pom.xml`-file:
     <dependency>
         <groupId>com.speedment</groupId>
         <artifactId>runtime</artifactId>
-        <version>3.0.0</version>
+        <version>3.0.1</version>
         <type>pom</type>
     </dependency>
     <dependency>
@@ -139,7 +139,7 @@ Then add the following to your project's `pom.xml`-file:
 </dependencies>
 ```
 
-Make sure that you use the latest version of Speedment available (`3.0.0` in the examples above).
+Make sure that you use the latest version of Speedment available (`3.0.1` in the examples above).
 
 Two new Maven targets will be available, `speedment:generate` and `speedment:tool`. `generate` is used to generate code from an existing `.json` project file and `tool` is used to connect to a database and create a json-file from that. We will use the `tool` command.
 
