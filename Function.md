@@ -9,7 +9,7 @@ A complement to the `java.util` and `java.util.function` packages that add missi
 * ToBooleanFunction
 * TriConsumer
 * TriFunction
-```
+
 More classes may be added in future versions.
 
 ## Maven
