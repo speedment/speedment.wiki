@@ -102,24 +102,43 @@ public class Server extends ServerBase {
 First of, we need to initalise Speedment and add a Manager for each table we want to handle. To do this, add these rows the `Server.java`-file and to a new default constructor.
 ```java
 ⋮
-/**
- *
- * @author Emil Forslund
- */
 public class Server extends ServerBase {
 
-    protected final Random random = new SecureRandom();
-    protected final SocialnetworkApplication application;
-    protected final UserManager users;
-    protected final ImageManager images;
-    protected final LinkManager links;
+    private final Random random = new SecureRandom();
+    private final SocialnetworkApplication application;
+    private final UserManager users;
+    private final ImageManager images;
+    private final LinkManager links;
+    private final Map<String, Long> sessions;
+    private final JsonEncoder<User> jsonUserEncoder;
+    private final JsonEncoder<User> jsonUserAllEncoder;
+    private final JsonEncoder<Image> jsonImageEncoder;
 
     public Server() {
-        application = new SocialnetworkApplicationBuilder().build();
+        application = new SocialnetworkApplicationBuilder()
+                .withUsername("root")
+                .withPassword("root")
+                .withBundle(JsonBundle.class)
+                .build();
         users = application.getOrThrow(UserManager.class);
         images = application.getOrThrow(ImageManager.class);
         links = application.getOrThrow(LinkManager.class);
-    }   
+        sessions = new HashMap<>();
+
+        final JsonComponent jsonComponent = application.getOrThrow(JsonComponent.class);
+
+        jsonUserEncoder = jsonComponent.allOf(users).remove(User.PASSWORD);
+
+        jsonUserAllEncoder = jsonComponent.allOf(users);
+
+        jsonImageEncoder = jsonComponent.allOf(images)
+                .putLong(Image.UPLOADED.identifier().getColumnName(), image -> image.getUploaded().getTime())
+
+                .put(Image.UPLOADER, jsonComponent.allOf(users)
+                        .remove(User.AVATAR)
+                        .remove(User.PASSWORD)
+                );
+    }
 
     @Override
     public String onRegister(String mail, String password) {
