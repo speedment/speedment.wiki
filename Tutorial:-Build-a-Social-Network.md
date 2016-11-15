@@ -112,7 +112,6 @@ public class Server extends ServerBase {
     private final Map<String, Long> sessions;
     private final JsonEncoder<User> jsonUserEncoder;
     private final JsonEncoder<User> jsonUserAllEncoder;
-    private final JsonEncoder<Image> jsonImageEncoder;
 
     public Server() {
         application = new SocialnetworkApplicationBuilder()
@@ -130,14 +129,6 @@ public class Server extends ServerBase {
         jsonUserEncoder = jsonComponent.allOf(users).remove(User.PASSWORD);
 
         jsonUserAllEncoder = jsonComponent.allOf(users);
-
-        jsonImageEncoder = jsonComponent.allOf(images)
-                .putLong(Image.UPLOADED.identifier().getColumnName(), image -> image.getUploaded().getTime())
-
-                .put(Image.UPLOADER, jsonComponent.allOf(users)
-                        .remove(User.AVATAR)
-                        .remove(User.PASSWORD)
-                );
     }
 
     @Override
