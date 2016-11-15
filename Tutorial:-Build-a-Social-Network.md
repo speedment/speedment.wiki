@@ -295,7 +295,9 @@ In this lab, we use `base64`-encoded strings to store images in the database. Si
                                         .setTitle(title)
                                         .setDescription(description)
                                         .setImgData(imgData)
-                                        .setUploaded(new Timestamp(System.currentTimeMillis()))
+                                        .setUploaded(new Timestamp(
+                                            System.currentTimeMillis()
+                                        ))
                                         .setUploader(user.getId())
                                 );
                                 return "true";
@@ -486,7 +488,8 @@ To achieve this we use one of the `.put()`-methods from the JsonFormatter class.
         ⋮
         final JsonComponent jsonComponent = application.getOrThrow(JsonComponent.class);
         jsonImageEncoder = jsonComponent.allOf(images)
-                .putLong(Image.UPLOADED.identifier().getColumnName(), image -> image.getUploaded().getTime())
+                .putLong(Image.UPLOADED.identifier().getColumnName(), image -> 
+                        image.getUploaded().getTime())
                 .put(Image.UPLOADER, jsonComponent.allOf(users)
                         .remove(User.AVATAR)
                         .remove(User.PASSWORD)
@@ -508,13 +511,17 @@ The `onBrowse` method is a bit longer than the rest, but not more complex. After
 
             final Stream<User> visibleUsers = StreamComposition.concatAndAutoClose(
                     Stream.of(me),
-                    links.stream().filter(Link.FOLLOWER.equal(me.getId())).map(users.finderBy(Link.FOLLOWS))
+                    links.stream()
+                        .filter(Link.FOLLOWER.equal(me.getId()))
+                        .map(users.finderBy(Link.FOLLOWS))
             );
 
             final Stream<Image> displayedImages = visibleUsers
                     .flatMap(images.finderBackwardsBy(Image.UPLOADER))
-                    .filter(img -> !from.isPresent() || img.getUploaded().after(new Timestamp(from.getAsLong())))
-                    .filter(img -> !to.isPresent()   || img.getUploaded().before(new Timestamp(to.getAsLong())))
+                    .filter(img -> !from.isPresent() || 
+                        img.getUploaded().after(new Timestamp(from.getAsLong())))
+                    .filter(img -> !to.isPresent()   || 
+                        img.getUploaded().before(new Timestamp(to.getAsLong())))
                     ;
 
             final String result = displayedImages
