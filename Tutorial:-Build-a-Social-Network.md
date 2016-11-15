@@ -114,7 +114,10 @@ public class Server extends ServerBase {
     private final JsonEncoder<User> jsonUserAllEncoder;
 
     public Server() {
-        application = new SocialnetworkApplicationBuilder().build();
+       application = new SocialnetworkApplicationBuilder()
+                .withUsername("root")
+                .withBundle(JsonBundle.class)
+                .build();
         users = application.getOrThrow(UserManager.class);
         images = application.getOrThrow(ImageManager.class);
         links = application.getOrThrow(LinkManager.class);
