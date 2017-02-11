@@ -112,7 +112,7 @@ This guide explains the steps of creating a new Speedment project in IntelliJ ID
         <speedment.version>3.0.1</speedment.version>
         <db.groupId>org.mariadb.jdbc</db.groupId>
         <db.artifactId>mariadb-java-client</db.artifactId>
-        <db.version>1.4.0</db.version>
+        <db.version>1.5.7</db.version>
     </properties>
 ```
 
