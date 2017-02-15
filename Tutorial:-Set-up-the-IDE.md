@@ -46,10 +46,9 @@ This guide explains the steps of creating a new Speedment project in IntelliJ ID
     <version>1.0.0-SNAPSHOT</version>
 
     <properties>
+        <maven.compiler.source>1.8</maven.compiler.source>
+        <maven.compiler.target>1.8</maven.compiler.target>
         <speedment.version>3.0.1</speedment.version>
-        <db.groupId>mysql</db.groupId>
-        <db.artifactId>mysql-connector-java</db.artifactId>
-        <db.version>5.1.39</db.version>
     </properties>
 
     <build>
@@ -58,24 +57,10 @@ This guide explains the steps of creating a new Speedment project in IntelliJ ID
                 <groupId>com.speedment</groupId>
                 <artifactId>speedment-maven-plugin</artifactId>
                 <version>${speedment.version}</version>
-                <dependencies>
-                    <dependency>
-                        <groupId>${db.groupId}</groupId>
-                        <artifactId>${db.artifactId}</artifactId>
-                        <version>${db.version}</version>
-                    </dependency>
-                </dependencies>
-            </plugin>
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-compiler-plugin</artifactId>
-                <configuration>
-                    <source>1.8</source>
-                    <target>1.8</target>
-                </configuration>
             </plugin>
         </plugins>
     </build>
+
     <dependencies>
         <dependency>
             <groupId>com.speedment</groupId>
@@ -84,36 +69,37 @@ This guide explains the steps of creating a new Speedment project in IntelliJ ID
             <type>pom</type>
         </dependency>
         <dependency>
-            <groupId>${db.groupId}</groupId>
-            <artifactId>${db.artifactId}</artifactId>
-            <version>${db.version}</version>
+            <groupId>mysql</groupId>
+            <artifactId>mysql-connector-java</artifactId>
+            <version>5.1.40</version>
+            <scope>runtime</scope>
         </dependency>
     </dependencies>
 </project>
 ```
 
-  As perhaps evident from the **`<properties>`** this assumes a mysql database. Please replace the **`<properties>`** to refer to another database if needed as follows.
+  As perhaps evident from the **`<dependencies>`** this assumes a mysql database. Please replace the **`<dependencies>`** to refer to another database if needed as follows.
 
   PostgreSQL
 
   ```xml
-    <properties>
-        <speedment.version>3.0.1</speedment.version>
-        <db.groupId>org.postgresql</db.groupId>
-        <db.artifactId>postgresql</db.artifactId>
-        <db.version>9.4-1206-jdbc4</db.version>
+    <dependency>
+        <groupId>org.postgresql</groupId>
+        <artifactId>postgresql</artifactId>
+        <version>9.4-1206-jdbc4</version>
+        <scope>runtime</scope>
     </properties>
 ```
 
  MariaDB
 
   ```xml
-    <properties>
-        <speedment.version>3.0.1</speedment.version>
-        <db.groupId>org.mariadb.jdbc</db.groupId>
-        <db.artifactId>mariadb-java-client</db.artifactId>
-        <db.version>1.5.7</db.version>
-    </properties>
+    <dependency>
+        <groupId>org.mariadb.jdbc</groupId>
+        <artifactId>mariadb-java-client</artifactId>
+        <version>1.5.7</version>
+        <scope>runtime</scope>
+    </dependency>
 ```
 
 7. Reimport the edited pom.xml file in case Idea is not configured to do so automatically.
@@ -148,7 +134,6 @@ This guide explains the steps of creating a new Speedment project in NetBeans ID
 
 5. Replace the **pom.xml** file contents with the following.
 
-  ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
@@ -160,10 +145,9 @@ This guide explains the steps of creating a new Speedment project in NetBeans ID
     <version>1.0.0-SNAPSHOT</version>
 
     <properties>
+        <maven.compiler.source>1.8</maven.compiler.source>
+        <maven.compiler.target>1.8</maven.compiler.target>
         <speedment.version>3.0.1</speedment.version>
-        <db.groupId>mysql</db.groupId>
-        <db.artifactId>mysql-connector-java</db.artifactId>
-        <db.version>5.1.39</db.version>
     </properties>
 
     <build>
@@ -172,24 +156,10 @@ This guide explains the steps of creating a new Speedment project in NetBeans ID
                 <groupId>com.speedment</groupId>
                 <artifactId>speedment-maven-plugin</artifactId>
                 <version>${speedment.version}</version>
-                <dependencies>
-                    <dependency>
-                        <groupId>${db.groupId}</groupId>
-                        <artifactId>${db.artifactId}</artifactId>
-                        <version>${db.version}</version>
-                    </dependency>
-                </dependencies>
-            </plugin>
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-compiler-plugin</artifactId>
-                <configuration>
-                    <source>1.8</source>
-                    <target>1.8</target>
-                </configuration>
             </plugin>
         </plugins>
     </build>
+
     <dependencies>
         <dependency>
             <groupId>com.speedment</groupId>
@@ -198,36 +168,37 @@ This guide explains the steps of creating a new Speedment project in NetBeans ID
             <type>pom</type>
         </dependency>
         <dependency>
-            <groupId>${db.groupId}</groupId>
-            <artifactId>${db.artifactId}</artifactId>
-            <version>${db.version}</version>
+            <groupId>mysql</groupId>
+            <artifactId>mysql-connector-java</artifactId>
+            <version>5.1.40</version>
+            <scope>runtime</scope>
         </dependency>
     </dependencies>
 </project>
 ```
 
-  As perhaps evident from the **`<properties>`** this assumes a mysql database. Please replace the **`<properties>`** to refer to another database if needed as follows.
+  As perhaps evident from the **`<dependencies>`** this assumes a mysql database. Please replace the **`<dependencies>`** to refer to another database if needed as follows.
 
   PostgreSQL
 
   ```xml
-    <properties>
-        <speedment.version>3.0.1</speedment.version>
-        <db.groupId>org.postgresql</db.groupId>
-        <db.artifactId>postgresql</db.artifactId>
-        <db.version>9.4-1206-jdbc4</db.version>
+    <dependency>
+        <groupId>org.postgresql</groupId>
+        <artifactId>postgresql</artifactId>
+        <version>9.4-1206-jdbc4</version>
+        <scope>runtime</scope>
     </properties>
 ```
 
  MariaDB
 
   ```xml
-    <properties>
-        <speedment.version>3.0.1</speedment.version>
-        <db.groupId>org.mariadb.jdbc</db.groupId>
-        <db.artifactId>mariadb-java-client</db.artifactId>
-        <db.version>1.4.0</db.version>
-    </properties>
+    <dependency>
+        <groupId>org.mariadb.jdbc</groupId>
+        <artifactId>mariadb-java-client</artifactId>
+        <version>1.5.7</version>
+        <scope>runtime</scope>
+    </dependency>
 ```
 
 6. Select the new project in the **Projects tree**. Right-click on the project and select **Clean and Build…** Netbeans will now download all the Ext Speeder components.
@@ -265,7 +236,6 @@ This guide explains the steps of creating a new Ext Speeder project in Eclipse.
 
 6. The project is created. Expand the project and double-click the file named “pom.xml”. Select the tab “pom.xml” in the lower portion of the editor and add replace the contents of the “pom.xml” file with the following.
 
-  ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
@@ -277,10 +247,9 @@ This guide explains the steps of creating a new Ext Speeder project in Eclipse.
     <version>1.0.0-SNAPSHOT</version>
 
     <properties>
+        <maven.compiler.source>1.8</maven.compiler.source>
+        <maven.compiler.target>1.8</maven.compiler.target>
         <speedment.version>3.0.1</speedment.version>
-        <db.groupId>mysql</db.groupId>
-        <db.artifactId>mysql-connector-java</db.artifactId>
-        <db.version>5.1.39</db.version>
     </properties>
 
     <build>
@@ -289,24 +258,10 @@ This guide explains the steps of creating a new Ext Speeder project in Eclipse.
                 <groupId>com.speedment</groupId>
                 <artifactId>speedment-maven-plugin</artifactId>
                 <version>${speedment.version}</version>
-                <dependencies>
-                    <dependency>
-                        <groupId>${db.groupId}</groupId>
-                        <artifactId>${db.artifactId}</artifactId>
-                        <version>${db.version}</version>
-                    </dependency>
-                </dependencies>
-            </plugin>
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-compiler-plugin</artifactId>
-                <configuration>
-                    <source>1.8</source>
-                    <target>1.8</target>
-                </configuration>
             </plugin>
         </plugins>
     </build>
+
     <dependencies>
         <dependency>
             <groupId>com.speedment</groupId>
@@ -315,36 +270,37 @@ This guide explains the steps of creating a new Ext Speeder project in Eclipse.
             <type>pom</type>
         </dependency>
         <dependency>
-            <groupId>${db.groupId}</groupId>
-            <artifactId>${db.artifactId}</artifactId>
-            <version>${db.version}</version>
+            <groupId>mysql</groupId>
+            <artifactId>mysql-connector-java</artifactId>
+            <version>5.1.40</version>
+            <scope>runtime</scope>
         </dependency>
     </dependencies>
 </project>
 ```
 
-  As perhaps evident from the **`<properties>`** this assumes a mysql database. Please replace the **`<properties>`** to refer to another database if needed as follows.
+  As perhaps evident from the **`<dependencies>`** this assumes a mysql database. Please replace the **`<dependencies>`** to refer to another database if needed as follows.
 
   PostgreSQL
 
   ```xml
-    <properties>
-        <speedment.version>3.0.1</speedment.version>
-        <db.groupId>org.postgresql</db.groupId>
-        <db.artifactId>postgresql</db.artifactId>
-        <db.version>9.4-1206-jdbc4</db.version>
+    <dependency>
+        <groupId>org.postgresql</groupId>
+        <artifactId>postgresql</artifactId>
+        <version>9.4-1206-jdbc4</version>
+        <scope>runtime</scope>
     </properties>
 ```
 
  MariaDB
 
   ```xml
-    <properties>
-        <speedment.version>3.0.1</speedment.version>
-        <db.groupId>org.mariadb.jdbc</db.groupId>
-        <db.artifactId>mariadb-java-client</db.artifactId>
-        <db.version>1.4.0</db.version>
-    </properties>
+    <dependency>
+        <groupId>org.mariadb.jdbc</groupId>
+        <artifactId>mariadb-java-client</artifactId>
+        <version>1.5.7</version>
+        <scope>runtime</scope>
+    </dependency>
 ```
 
 7. Speedment is designed to run as a Maven Goal inside the IDE, but Eclipse does not have a list of executable goals like other IDEs have. Instead, an action for running the tool must be created manually.
