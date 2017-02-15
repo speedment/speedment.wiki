@@ -134,6 +134,7 @@ This guide explains the steps of creating a new Speedment project in NetBeans ID
 
 5. Replace the **pom.xml** file contents with the following.
 
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
@@ -181,7 +182,7 @@ This guide explains the steps of creating a new Speedment project in NetBeans ID
 
   PostgreSQL
 
-  ```xml
+```xml
     <dependency>
         <groupId>org.postgresql</groupId>
         <artifactId>postgresql</artifactId>
@@ -192,7 +193,7 @@ This guide explains the steps of creating a new Speedment project in NetBeans ID
 
  MariaDB
 
-  ```xml
+```xml
     <dependency>
         <groupId>org.mariadb.jdbc</groupId>
         <artifactId>mariadb-java-client</artifactId>
