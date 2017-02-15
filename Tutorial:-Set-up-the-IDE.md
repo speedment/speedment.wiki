@@ -2,7 +2,7 @@ Assuming you have a relational database, this tutorial describes how to set up y
 
 [IntelliJ IDEA](#intellij-idea)
 
-[Netbeans IDE](#netbeans)
+[Netbeans IDE](#netbeans-ide)
 
 [Eclipse](#eclipse)
 
