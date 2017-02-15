@@ -236,6 +236,7 @@ This guide explains the steps of creating a new Ext Speeder project in Eclipse.
 
 6. The project is created. Expand the project and double-click the file named “pom.xml”. Select the tab “pom.xml” in the lower portion of the editor and add replace the contents of the “pom.xml” file with the following.
 
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
