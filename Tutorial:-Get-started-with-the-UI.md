@@ -19,14 +19,7 @@ To use Speedment in a Maven project, simply copy and paste the following lines (
             <groupId>com.speedment</groupId>
             <artifactId>speedment-maven-plugin</artifactId>
             <version>${speedment.version}</version>
-            <dependencies>
-                <dependency>
-                    <groupId>${db.groupId}</groupId>
-                    <artifactId>${db.artifactId}</artifactId>
-                    <version>${db.version}</version>
-                </dependency>
-            </dependencies>
-        </plugin>
+           </plugin>
 
         ...
     </plugins>
