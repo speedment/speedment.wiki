@@ -2,7 +2,7 @@
 
 ## Documentation
 1. [API Quick Start](https://github.com/speedment/speedment/wiki/Speedment-API-Quick-Start)
-2. [Read JavaDoc Online](http://www.javadoc.io/doc/com.speedment/runtime/)
+2. [Read JavaDoc Online](http://www.javadoc.io/doc/com.speedment/runtime-deploy)
 
 ## Tutorials
 1. [Set up the IDE](https://github.com/speedment/speedment/wiki/Tutorial:-Set-up-the-IDE)
