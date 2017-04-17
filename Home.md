@@ -1,7 +1,7 @@
 Welcome to the Speedment Wiki! In the menu at the right you will find useful guides about how to use the framework. The first tutorial [Set up the IDE](https://github.com/speedment/speedment/wiki/Tutorial:-Set-up-the-IDE) is intended for a user with limited experience of Maven projects. A more experienced user would benefit from starting with [Get started with the UI](https://github.com/speedment/speedment/wiki/Tutorial:-Get-started-with-the-UI).
 
 ## Documentation
-You can read the API Quick Start [here](https://github.com/speedment/speedment/wiki/Speedment-API-Quick-Start).
+You can read the [API manual here](https://speedment.github.io/speedment-doc/introduction.html)!
 
 ## Quickstart Videos
 Watch [the Quickstart Videos](https://github.com/speedment/speedment/wiki/Quick-Start-Videos) to quickly get started using Speedment!
