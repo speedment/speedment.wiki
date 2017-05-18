@@ -7,7 +7,6 @@ The Sakila database can be downloaded [here](https://dev.mysql.com/doc/index-oth
 As in previous tutorials, create a new Java 8 Maven project and the Speedment dependencies to the `pom.xml`-file. For this tutorial we also add the spring framework dependencies. In the following we assume a MySQL database since the Sakila database linked above is MySQL. 
 
 ```xml
-
 <parent>
     <groupId>org.springframework.boot</groupId>
     <artifactId>spring-boot-starter-parent</artifactId>
@@ -63,7 +62,7 @@ public class Main {
 }
 ```
 
-To add any meaningful functionality to the application, we start out with creating the `RestController`. Using Spring annotations, we declare a class that will manage the server side of the REST end points for films.
+To add any meaningful functionality to the application, we start out with creating the `RestController`. Using Spring annotations, we declare a class that will manage the server side of the REST end points for films. The controller defines four different end points; the list of all films (`/`), film lookup by ID (`/{id}`), film lookup via any actor having a given name (`/byactor/{actorName}`), film lookup grouped on actor names (`/byactors/{actorName}`) and filtered on an actor name part.
 
 ```java
 @RestController
