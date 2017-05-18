@@ -48,7 +48,7 @@ This guide explains the steps of creating a new Speedment project in IntelliJ ID
     <properties>
         <maven.compiler.source>1.8</maven.compiler.source>
         <maven.compiler.target>1.8</maven.compiler.target>
-        <speedment.version>3.0.3</speedment.version>
+        <speedment.version>3.0.9s</speedment.version>
     </properties>
 
     <build>
