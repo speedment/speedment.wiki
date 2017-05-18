@@ -108,7 +108,8 @@ public class FilmsController {
     @GetMapping("byactors/{actorName}")
     Map<String, List<String>> getFilmByActors(@PathVariable String actorName) {
         Set<Integer> actorIds = actors.stream()
-                .filter(Actor.LAST_NAME.containsIgnoreCase(actorName).or(Actor.FIRST_NAME.containsIgnoreCase(actorName)))
+                .filter(Actor.LAST_NAME.containsIgnoreCase(actorName)
+                    .or(Actor.FIRST_NAME.containsIgnoreCase(actorName)))
                 .mapToInt(Actor.ACTOR_ID.getter())
                 .distinct()
                 .boxed()
@@ -117,9 +118,11 @@ public class FilmsController {
         return actorIds.isEmpty() ? Collections.EMPTY_MAP : filmActors.stream()
                 .filter(FilmActor.ACTOR_ID.in(actorIds))
                 .collect(
-                        groupingBy(actors.finderBy(FilmActor.ACTOR_ID).andThen(a -> a.getFirstName() + " " + a.getLastName()),
+                        groupingBy(actors.finderBy(FilmActor.ACTOR_ID)
+                                .andThen(a -> a.getFirstName() + " " + a.getLastName()),
                                 mapping(
-                                        films.finderBy(FilmActor.FILM_ID).andThen(GeneratedFilm::getTitle),
+                                        films.finderBy(FilmActor.FILM_ID)
+                                            .andThen(GeneratedFilm::getTitle),
                                         toList()
                                 )
                         )
