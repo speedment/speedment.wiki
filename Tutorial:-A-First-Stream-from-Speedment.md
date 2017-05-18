@@ -45,7 +45,7 @@ Previous tutorials describe in detail how to set up a Speedment applcation. Basi
 ```java
     public static void main(String... params) {
         SakilaApplication app = new SakilaApplicationBuilder()
-            .withPassword("root")
+            .withPassword("MyPassword")
             .build();
 
         FilmManager films = app.getOrThrow(FilmManager.class);
