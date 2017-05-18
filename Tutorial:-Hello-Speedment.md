@@ -34,7 +34,7 @@ Then add the following to your project's `pom.xml`-file:
         <plugin>
             <groupId>com.speedment</groupId>
             <artifactId>speedment-maven-plugin</artifactId>
-            <version>3.0.4</version>
+            <version>3.0.9</version>
         </plugin>
         ...
     </plugins>
@@ -44,7 +44,7 @@ Then add the following to your project's `pom.xml`-file:
     <dependency>
         <groupId>com.speedment</groupId>
         <artifactId>runtime</artifactId>
-        <version>3.0.4</version>
+        <version>3.0.9</version>
         <type>pom</type>
     </dependency>
     <dependency>
@@ -65,7 +65,7 @@ Then add the following to your project's `pom.xml`-file:
         <plugin>
             <groupId>com.speedment</groupId>
             <artifactId>speedment-maven-plugin</artifactId>
-            <version>3.0.4</version>
+            <version>3.0.9</version>
         </plugin>
         ...
     </plugins>
@@ -75,7 +75,7 @@ Then add the following to your project's `pom.xml`-file:
     <dependency>
         <groupId>com.speedment</groupId>
         <artifactId>runtime</artifactId>
-        <version>3.0.4</version>
+        <version>3.0.9</version>
         <type>pom</type>
     </dependency>
     <dependency>
@@ -96,7 +96,7 @@ Then add the following to your project's `pom.xml`-file:
         <plugin>
             <groupId>com.speedment</groupId>
             <artifactId>speedment-maven-plugin</artifactId>
-            <version>3.0.4</version>
+            <version>3.0.9</version>
         </plugin>
         ...
     </plugins>
@@ -106,7 +106,7 @@ Then add the following to your project's `pom.xml`-file:
     <dependency>
         <groupId>com.speedment</groupId>
         <artifactId>runtime</artifactId>
-        <version>3.0.4</version>
+        <version>3.0.9</version>
         <type>pom</type>
     </dependency>
     <dependency>
@@ -118,7 +118,7 @@ Then add the following to your project's `pom.xml`-file:
 </dependencies>
 ```
 
-Make sure that you use the latest version of Speedment available (`3.0.4` in the examples above).
+Make sure that you use the latest version of Speedment available (`3.0.9` in the examples above).
 
 Two new Maven targets will be available, `speedment:generate` and `speedment:tool`. `generate` is used to generate code from an existing `.json` project file and `tool` is used to connect to a database and create a json-file from that. We will use the `tool` command.
 
@@ -235,4 +235,4 @@ params = [null, John Smith, 10]
 thowable = Duplicate entry 'John Smith' for key 'name'
 ```
 
-This was all for this tutorial! If you feel confident about this and want to try out something a little bit more advanced, check out [the social photo network tutorial](https://github.com/speedment/speedment/wiki/Tutorial:-Build-a-Social-Network)!
+This was all for this tutorial! 
