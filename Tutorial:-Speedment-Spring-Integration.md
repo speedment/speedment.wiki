@@ -63,7 +63,7 @@ public class Main {
 }
 ```
 
-To add any meaningful functionality to the application, we start out with creating the `RestController`. Using Spring annotations, we declare a class that will manage the server side of the REST end points.
+To add any meaningful functionality to the application, we start out with creating the `RestController`. Using Spring annotations, we declare a class that will manage the server side of the REST end points for films.
 
 ```java
 @RestController
@@ -126,6 +126,112 @@ public class FilmsController {
                         )
                 );
     }
-
 }
+```
+
+As seen in the constructor of the controller, it relies on an instantiated Speedment `SakilaApplication`. Without any further instructions of how to do so, the Spring framework would try to instantiate such an object before creating the controller. As seen in previous tutorials, the Speedment application is created using a builder pattern and in order to tell Spring how to do that we create a configuration class. In the configuration class we also supply a JSON formatting builder which will be used by Spring when JSON encoding the returned data structures from the controller class above. The application would work without it, but adding a formatter allows us to customize the formatting and for this tutorial we want indented JSON.
+
+```java
+@Configuration
+public class Setup {
+    @Bean
+    public SakilaApplication createApplication() {
+        final SakilaApplicationBuilder applicationBuilder = new SakilaApplicationBuilder()
+                .withPassword("MyPassword");
+        return applicationBuilder.build();
+    }
+
+    @Bean
+    public Jackson2ObjectMapperBuilder jacksonBuilder() {
+        return new Jackson2ObjectMapperBuilder().indentOutput(true);
+    }
+}
+```
+
+Having a Main method as an executional starting point, a Controller for the logic behind the REST API and a Configuration class for setting things up, everything is provided for Spring to determine runtime dependencies and start an HTTP server that exposes our API to clients.
+
+### Example output
+
+Querying for a single film by its ID can be done as follows.
+
+```
+curl http://localhost:8080/film/14
+
+{
+  "filmId" : 14,
+  "title" : "ALICE FANTASIA",
+  "description" : {
+    "present" : true
+  },
+  "releaseYear" : {
+    "present" : true
+  },
+  "languageId" : 1,
+  "originalLanguageId" : {
+    "present" : false
+  },
+  "rentalDuration" : 6,
+  "rentalRate" : 0.99,
+  "length" : {
+    "asInt" : 94,
+    "present" : true
+  },
+  "replacementCost" : 23.99,
+  "rating" : {
+    "present" : true
+  },
+  "specialFeatures" : {
+    "present" : true
+  },
+  "lastUpdate" : 1139979822000
+}
+```
+
+Asking for all films featuring an actor with the last name Ball will yield a long list of films which we here abbreviate by means of `grep`ing for the film titles.
+```
+curl -s http://localhost:8080/film/byactor/ball | grep title
+  "title" : "ALONE TRIP",
+  "title" : "ANGELS LIFE",
+  "title" : "ANTITRUST TOMATOES",
+  "title" : "BALLOON HOMEWARD",
+  "title" : "BINGO TALENTED",
+  "title" : "BIRDCAGE CASPER",
+  "title" : "BRIGHT ENCOUNTERS",
+  "title" : "CABIN FLASH",
+  "title" : "CAT CONEHEADS",
+  "title" : "COMANCHEROS ENEMY",
+  "title" : "DESERT POSEIDON",
+  "title" : "DESPERATE TRAINSPOTTING",
+  "title" : "EXTRAORDINARY CONQUERER",
+  "title" : "GHOST GROUNDHOG",
+  "title" : "GREEDY ROOTS",
+  "title" : "HILLS NEIGHBORS",
+  "title" : "HOTEL HAPPINESS",
+  "title" : "HUNTER ALTER",
+  "title" : "JADE BUNCH",
+  "title" : "KING EVOLUTION",
+  "title" : "LOVERBOY ATTACKS",
+  "title" : "MAGNIFICENT CHITTY",
+  "title" : "MASK PEACH",
+  "title" : "NATURAL STOCK",
+  "title" : "NONE SPIKING",
+  "title" : "PATRIOT ROMAN",
+  "title" : "PERDITION FARGO",
+  "title" : "SCARFACE BANG",
+  "title" : "SENSE GREEK",
+  "title" : "TRAMP OTHERS",
+  "title" : "TROUBLE DATE",
+  "title" : "UNFAITHFUL KILL",
+  "title" : "WIND PHANTOM",
+```
+
+The output from the lookup of films by several actors is more brief, so for example listing the films of actors called Aykroyd yields the following result.
+
+```
+curl -s http://localhost:8080/film/byactors/Akroyd
+ 
+{
+  "KIRSTEN AKROYD" : [ "BOULEVARD MOB", "BRAVEHEART HUMAN", "BUCKET BROTHERHOOD", "BUGSY SONG", "CASABLANCA SUPER", "CHARADE DUFFEL", "DANGEROUS UPTOWN", "DEVIL DESIRE", "FRISCO FORREST", "GRINCH MASSAGE", "HOURS RAGE", "HURRICANE AFFAIR", "IMAGE PRINCESS", "ISHTAR ROCKETEER", "LABYRINTH LEAGUE", "LEAGUE HELLFIGHTERS", "MADIGAN DORADO", "MADNESS ATTACKS", "MAGIC MALLRATS", "MAKER GABLES", "MASSAGE IMAGE", "MEMENTO ZOOLANDER", "NECKLACE OUTBREAK", "PATHS CONTROL", "PLUTO OLEANDER", "PRIVATE DROP", "RAIDERS ANTITRUST", "REUNION WITCHES", "SKY MIRACLE", "SPEAKEASY DATE", "STAGECOACH ARMAGEDDON", "TIES HUNGER", "USUAL UNTOUCHABLES", "WORST BANGER" ],
+  "DEBBIE AKROYD" : [ "APOLLO TEEN", "CLUB GRAFFITI", "FAMILY SWEET", "FLINTSTONES HAPPINESS", "GALAXY SWEETHEARTS", "GLORY TRACY", "HALF OUTFIELD", "HEDWIG ALTER", "HOLIDAY GAMES", "HOUSE DYNAMITE", "MONEY HAROLD", "OPPOSITE NECKLACE", "PEAK FOREVER", "PIANIST OUTFIELD", "PILOT HOOSIERS", "PRESIDENT BANG", "RANDOM GO", "REDEMPTION COMFORTS", "SONG HEDWIG", "SPIKING ELEMENT", "STEPMOM DREAM", "SUNDANCE INVASION", "VICTORY ACADEMY", "WORLD LEATHERNECKS" ],
+  "CHRISTIAN AKROYD" : [ "BACKLASH UNDEFEATED", "BETRAYED REAR", "CAPER MOTIONS", "CATCH AMISTAD", "CHANCE RESURRECTION", "CONFUSED CANDLES", "CUPBOARD SINNERS", "DIVIDE MONSTER", "DOOM DANCING", "DOORS PRESIDENT", "DRIVER ANNIE", "FEATHERS METAL", "FIRE WOLVES", "HILLS NEIGHBORS", "HOME PITY", "INNOCENT USUAL", "JAWBREAKER BROOKLYN", "LUKE MUMMY", "MAGNOLIA FORRESTER", "MAIDEN HOME", "MAKER GABLES", "MILLION ACE", "MOURNING PURPLE", "NUTS TIES", "OKLAHOMA JUMANJI", "OPERATION OPERATION", "PRINCESS GIANT", "RESERVOIR ADAPTATION", "SABRINA MIDNIGHT", "SINNERS ATLANTIS", "STREETCAR INTENTIONS", "SUBMARINE BED" ]
 ```
