@@ -1,8 +1,8 @@
 # Tutorial: A First Stream from Speedment
-This tutorial covers some basic stream operations in a Speedment application using data from the Sakila film database.
+This tutorial covers some basic stream operations in a Speedment application using data from the [Sakila film database](https://dev.mysql.com/doc/sakila/en/).
 
 ## Step 1: Setup the database
-The Sakila database can be downloaded here.
+The Sakila database can be downloaded [here](https://dev.mysql.com/doc/index-other.html). Installation instructions are [here](https://dev.mysql.com/doc/sakila/en/sakila-installation.html).
 
 ## Step 2: Create a new Maven project
 As in previous tutorials, create a new Java 8 Maven project and the Speedment dependencies to the `pom.xml`-file. In the following we assume a MySQL database since the Sakila database linked above is MySQL. 
@@ -36,11 +36,11 @@ As in previous tutorials, create a new Java 8 Maven project and the Speedment de
 </dependencies>
 ```
 
-Please see the last tutorial for `pom.xml`-files for other databases and for how to use the Speedment maven goals to generate Speedment code for the database.
+If needed, please see [the Hello Speedment tutorial](https://github.com/speedment/speedment/wiki/Tutorial:-Hello-Speedment) for `pom.xml`-files for other databases and for how to use the Speedment maven goals to generate Speedment code for the database.
 
 ## Step 3:  Write the application
 
-Previous tutorials describe in detail how to set up a Speedment applcation. Basically, a simple example boils down to code of the following outline. First the app is built, then the managers needed for the application logic are fetched from the app and finally, the app is stopped when the application logic is completed.
+Previous tutorials describe in detail how to set up a Speedment applcation. Basically, a simple example boils down to code of the following outline. First the `app` is built, then the `Manager`s needed for the application logic are fetched from the `app` and finally, the `app` is stopped when the application logic is completed.
 
 ```java
     public static void main(String... params) {
@@ -58,9 +58,9 @@ Previous tutorials describe in detail how to set up a Speedment applcation. Basi
     }
 ```
 
-## Step 4: Simple film lookup
+## Step 4: Basic film lookup via primary key
 
-The first part of the application logic of this tutorial finds films using the ID of the film. Arguably the most basic kind of lookup, the code for accomplishing this task is very straight forward; The stream of films is filtered on ID and then the films of the stream are mapped to the kind of descriptions we are looking for.
+The first part of the application logic of this tutorial finds films using the ID of the film. Arguably the most basic kind of lookup, the code for accomplishing this task is very straight forward; the stream of films is filtered on ID and then the films of the stream are mapped to the kind of descriptions we are looking for.
 
 ```java
         System.out.println("Please enter Film ID ");
@@ -108,10 +108,12 @@ The following is an example output from the application, where we look for Film 
 ```
 Please enter Film ID 
 14
+
 Film ID 14 has title ALICE FANTASIA
 Please enter actor last name 
-akroyd
-Films with actor with last name akroyd:
+Akroyd
+
+Films with actor with last name Akroyd:
  APOLLO TEEN
  BACKLASH UNDEFEATED
  BETRAYED REAR
