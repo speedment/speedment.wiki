@@ -1,4 +1,4 @@
-Having covered basic Speedment code generation and application logic in previous tutorials, this tutorial builds on that knowlede to showcase how to create a REST API to a Speedment application using Spring.
+Having covered Speedment application setup and creating a REST API using Spring Boot in previous tutorials, this tutorial describes how to add JWT integration allowing query results to be affected by the contents of JSON Web Tokens supplied from the client.
 
 ## Step 1: Setup the database
 
