@@ -135,9 +135,9 @@ As seen in the constructor of the controller, it relies on an instantiated Speed
 public class Setup {
     @Bean
     public SakilaApplication createApplication() {
-        final SakilaApplicationBuilder applicationBuilder = new SakilaApplicationBuilder()
-                .withPassword("MyPassword");
-        return applicationBuilder.build();
+        return new SakilaApplicationBuilder()
+                .withPassword("MyPassword")
+                .build();
     }
 
     @Bean
