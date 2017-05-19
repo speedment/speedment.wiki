@@ -1,10 +1,10 @@
-Having covered basic Speedment code generation and application logic in previous tutorials, this tutorial builds on that knowlede to showcase how to create a REST API to a Speedment application using Spring.
+Having covered basic Speedment code generation and application logic in previous tutorials, this tutorial builds on that knowlede to showcase how to create a REST API to a Speedment application using Spring Boot.
 
 ## Step 1: Setup the database
 The Sakila database can be downloaded [here](https://dev.mysql.com/doc/index-other.html). Installation instructions are [here](https://dev.mysql.com/doc/sakila/en/sakila-installation.html).
 
 ## Step 2: Create a new Maven project
-As in previous tutorials, create a new Java 8 Maven project and the Speedment dependencies to the `pom.xml`-file. For this tutorial we also add the spring framework dependencies. In the following we assume a MySQL database since the Sakila database linked above is MySQL. 
+As in previous tutorials, create a new Java 8 Maven project and the Speedment dependencies to the `pom.xml`-file. For this tutorial we also add the Spring Boot framework dependencies. In the following we assume a MySQL database since the Sakila database linked above is MySQL. 
 
 ```xml
 <parent>
@@ -51,7 +51,7 @@ As in previous tutorials, create a new Java 8 Maven project and the Speedment de
 
 ## Step 3: Spring integration 
 
-The starting point of a Spring based application is the `SpringApplication.run` method. The following main class is all that is needed to bootstrap the application.
+The starting point of a Spring Boot based application is the `SpringApplication.run` method. The following main class is all that is needed to bootstrap the application.
 
 ```java
 @SpringBootApplication
