@@ -45,6 +45,10 @@ As in previous tutorials, create a new Java 8 Maven project and the Speedment de
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-web</artifactId>
     </dependency>
+    <dependency>
+        <groupId>com.fasterxml.jackson.datatype</groupId>
+        <artifactId>jackson-datatype-jdk8</artifactId>
+    </dependency>
     ...
 </dependencies>
 ```
