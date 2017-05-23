@@ -241,22 +241,22 @@ to
                 .collect(toList());
 ```
 
-## A Test Run
+## Using the Application
 
-To test run the JWT functionality a tool such as [Postman](https://www.getpostman.com) is highly valuable. 
+To test run the JWT functionality a tool such as [Postman](https://www.getpostman.com) is highly valuable. In the following we will show how to login and post requests using the tool to inspect and set JWTs in the same way a browser would do.
 
 First we login using a POST metod as follows
 
-<img src="https://raw.githubusercontent.com/wiki/speedment/speedment/img/Postman%20login.png" width=800>
+<img src="https://raw.githubusercontent.com/wiki/speedment/speedment/img/Postman%20login.png" width=1024>
 
-and get a JWT in response. 
+and get a JWT in response in the Authorization header. The header value starts with the string "Bearer" followed by the actual JWT returned by our server.
 
-<img src="https://raw.githubusercontent.com/wiki/speedment/speedment/img/Postman%20login%20response.png" width=800>
+<img src="https://raw.githubusercontent.com/wiki/speedment/speedment/img/Postman%20login%20response.png" width=1024>
 
 The token can be decoded for example at [jwt.io](https://jwt.io) and we find that the token is indeed signed using the secret of our application and contains the expected user name and PG ratings.
 
-<img src="https://raw.githubusercontent.com/wiki/speedment/speedment/img/JWT%20token%20decoded.png" width=800>
+<img src="https://raw.githubusercontent.com/wiki/speedment/speedment/img/JWT%20token%20decoded.png" width=1024>
 
 Adding the given JWT to subsequent requests, we will be allowed to GET films with matching PG rating. Requests with missing, malformed or unsigned JWT will be denied.
 
-<img src="https://raw.githubusercontent.com/wiki/speedment/speedment/img/Postman%20film%20lookup.png" width=800>
+<img src="https://raw.githubusercontent.com/wiki/speedment/speedment/img/Postman%20film%20lookup.png" width=1024>
