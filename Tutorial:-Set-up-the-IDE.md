@@ -48,7 +48,6 @@ This guide explains the steps of creating a new Speedment project in IntelliJ ID
     <properties>
         <maven.compiler.source>1.8</maven.compiler.source>
         <maven.compiler.target>1.8</maven.compiler.target>
-        <speedment.version>3.0.9</speedment.version>
     </properties>
 
     <build>
@@ -56,7 +55,7 @@ This guide explains the steps of creating a new Speedment project in IntelliJ ID
             <plugin>
                 <groupId>com.speedment</groupId>
                 <artifactId>speedment-maven-plugin</artifactId>
-                <version>${speedment.version}</version>
+                <version>3.0.9</version>
             </plugin>
         </plugins>
     </build>
@@ -65,7 +64,7 @@ This guide explains the steps of creating a new Speedment project in IntelliJ ID
         <dependency>
             <groupId>com.speedment</groupId>
             <artifactId>runtime</artifactId>
-            <version>${speedment.version}</version>
+            <version>3.0.9</version>
             <type>pom</type>
         </dependency>
         <dependency>
@@ -148,7 +147,6 @@ This guide explains the steps of creating a new Speedment project in NetBeans ID
     <properties>
         <maven.compiler.source>1.8</maven.compiler.source>
         <maven.compiler.target>1.8</maven.compiler.target>
-        <speedment.version>3.0.3</speedment.version>
     </properties>
 
     <build>
@@ -156,7 +154,7 @@ This guide explains the steps of creating a new Speedment project in NetBeans ID
             <plugin>
                 <groupId>com.speedment</groupId>
                 <artifactId>speedment-maven-plugin</artifactId>
-                <version>${speedment.version}</version>
+                <version>3.0.9</version>
             </plugin>
         </plugins>
     </build>
@@ -165,7 +163,7 @@ This guide explains the steps of creating a new Speedment project in NetBeans ID
         <dependency>
             <groupId>com.speedment</groupId>
             <artifactId>runtime</artifactId>
-            <version>${speedment.version}</version>
+            <version>3.0.9</version>
             <type>pom</type>
         </dependency>
         <dependency>
@@ -251,7 +249,6 @@ This guide explains the steps of creating a new Ext Speeder project in Eclipse.
     <properties>
         <maven.compiler.source>1.8</maven.compiler.source>
         <maven.compiler.target>1.8</maven.compiler.target>
-        <speedment.version>3.0.3</speedment.version>
     </properties>
 
     <build>
@@ -259,7 +256,7 @@ This guide explains the steps of creating a new Ext Speeder project in Eclipse.
             <plugin>
                 <groupId>com.speedment</groupId>
                 <artifactId>speedment-maven-plugin</artifactId>
-                <version>${speedment.version}</version>
+                <version>3.0.9</version>
             </plugin>
         </plugins>
     </build>
@@ -268,7 +265,7 @@ This guide explains the steps of creating a new Ext Speeder project in Eclipse.
         <dependency>
             <groupId>com.speedment</groupId>
             <artifactId>runtime</artifactId>
-            <version>${speedment.version}</version>
+            <version>3.0.9</version>
             <type>pom</type>
         </dependency>
         <dependency>

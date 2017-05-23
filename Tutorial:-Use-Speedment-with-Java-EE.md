@@ -32,7 +32,7 @@ If you open up your new project's `pom.xml`-file you can see that Netbeans have 
         <plugin>
             <groupId>com.speedment</groupId>
             <artifactId>speedment-maven-plugin</artifactId>
-            <version>${speedment.version}</version>
+            <version>3.0.9</version>
         </plugin>
         ...
     </plugins>
@@ -42,13 +42,13 @@ If you open up your new project's `pom.xml`-file you can see that Netbeans have 
     <dependency>
         <groupId>com.speedment</groupId>
         <artifactId>runtime</artifactId>
-        <version>${speedment.version}</version>
+        <version>3.0.9</version>
     </dependency>
     ...
 </dependencies>
 ```
 
-You can either replace `${speedment.version}` with the latest release of Speedment or configure it to point to the latest version in the `<properties>` section of the file.
+You can either replace `3.0.9` with the latest release of Speedment or configure it to point to the latest version in the `<properties>` section of the file.
 
 Step 3: Run the Speedment Tool
 ------------------------------

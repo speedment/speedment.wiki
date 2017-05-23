@@ -5,20 +5,13 @@ To use Speedment in a Maven project, simply copy and paste the following lines (
 
 ```xml
 ...
-<properties>
-    <speedment.version>3.0.1</speedment.version>
-    <db.groupId>mysql</db.groupId>
-    <db.artifactId>mysql-connector-java</db.artifactId>
-    <db.version>5.1.39</db.version>
-</properties>
-...
 <build>
     <plugins>
         ...
         <plugin>
             <groupId>com.speedment</groupId>
             <artifactId>speedment-maven-plugin</artifactId>
-            <version>${speedment.version}</version>
+            <version>3.0.9</version>
         </plugin>
 
         ...
@@ -29,19 +22,19 @@ To use Speedment in a Maven project, simply copy and paste the following lines (
     <dependency>
         <groupId>com.speedment</groupId>
         <artifactId>runtime</artifactId>
-        <version>${speedment.version}</version>
+        <version>3.0.9</version>
         <type>pom</type>
     </dependency>
     <dependency>
-        <groupId>${db.groupId}</groupId>
-        <artifactId>${db.artifactId}</artifactId>
-        <version>${db.version}</version>
+        <groupId>mysql</groupId>
+        <artifactId>mysql-connector-java</artifactId>
+        <version>1.2.3</version>
     </dependency>
     ...
 </dependencies>
 ```
 
-Make sure that you use the latest ${speedment.version} available. The above example assumes using a mysql database. If you compile the project, you will have two new Maven goals. To launch the UI, simply call `mvn speedment:tool` or run it from your IDE as illustrated in the picture below.
+Make sure that you use the latest 3.0.9 available. The above example assumes using a mysql database. If you compile the project, you will have two new Maven goals. To launch the UI, simply call `mvn speedment:tool` or run it from your IDE as illustrated in the picture below.
 
 
 ![Maven targets](https://raw.githubusercontent.com/speedment/speedment-resources/master/src/main/resources/wiki/gui/idea_maven_targets.png)

@@ -44,8 +44,6 @@ The next step is to generate code for the project using Speedment. Simply create
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <maven.compiler.source>1.8</maven.compiler.source>
     <maven.compiler.target>1.8</maven.compiler.target>
-    <speedment.version>3.0.1</speedment.version>
-    <mysql.version>5.1.39</mysql.version>
 </properties>
 
 <build>
@@ -53,13 +51,13 @@ The next step is to generate code for the project using Speedment. Simply create
         <plugin>
             <groupId>com.speedment</groupId>
             <artifactId>speedment-maven-plugin</artifactId>
-            <version>${speedment.version}</version>
+            <version>3.0.9</version>
 
             <dependencies>
                 <dependency>
                     <groupId>mysql</groupId>
                     <artifactId>mysql-connector-java</artifactId>
-                    <version>${mysql.version}</version>
+                    <version>0.0.0</version>
                 </dependency>
             </dependencies>
         </plugin>
@@ -70,13 +68,13 @@ The next step is to generate code for the project using Speedment. Simply create
     <dependency>
         <groupId>mysql</groupId>
         <artifactId>mysql-connector-java</artifactId>
-        <version>${mysql.version}</version>
+        <version>0.0.0</version>
     </dependency>
 
     <dependency>
         <groupId>com.speedment</groupId>
         <artifactId>runtime</artifactId>
-        <version>${speedment.version}</version>
+        <version>3.0.9</version>
         <type>pom</type>
     </dependency>
 </dependencies>

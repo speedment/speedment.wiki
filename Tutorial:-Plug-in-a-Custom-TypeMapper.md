@@ -14,7 +14,7 @@ Begin by creating a new Maven Project and declare the Speedment generator as a d
 <dependency>
     <groupId>com.speedment</groupId>
     <artifactId>generator</artifactId>
-    <version>${speedment.version}</version>
+    <version>3.0.9</version>
     <type>pom</type>
 </dependency>
 ```
@@ -104,7 +104,7 @@ To use a plugin in a project, you only need to modify the pom.xml-file of that p
 <plugin>
     <groupId>com.speedment</groupId>
     <artifactId>speedment-maven-plugin</artifactId>
-    <version>${speedment.version}</version>
+    <version>3.0.9</version>
 
     <dependencies>
         <dependency>
