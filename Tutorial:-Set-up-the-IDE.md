@@ -86,7 +86,7 @@ This guide explains the steps of creating a new Speedment project in IntelliJ ID
     <dependency>
         <groupId>org.postgresql</groupId>
         <artifactId>postgresql</artifactId>
-        <version>9.4-1206-jdbc4</version>
+        <version>42.0.0</version>
         <scope>runtime</scope>
     </properties>
 ```
@@ -186,7 +186,7 @@ This guide explains the steps of creating a new Speedment project in NetBeans ID
     <dependency>
         <groupId>org.postgresql</groupId>
         <artifactId>postgresql</artifactId>
-        <version>9.4-1206-jdbc4</version>
+        <version>42.0.0</version>
         <scope>runtime</scope>
     </properties>
 ```
@@ -289,7 +289,7 @@ This guide explains the steps of creating a new Ext Speeder project in Eclipse.
     <dependency>
         <groupId>org.postgresql</groupId>
         <artifactId>postgresql</artifactId>
-        <version>9.4-1206-jdbc4</version>
+        <version>42.0.0</version>
         <scope>runtime</scope>
     </properties>
 ```
