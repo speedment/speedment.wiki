@@ -48,8 +48,6 @@ If you open up your new project's `pom.xml`-file you can see that Netbeans have 
 </dependencies>
 ```
 
-You can either replace `3.0.9` with the latest release of Speedment or configure it to point to the latest version in the `<properties>` section of the file.
-
 Step 3: Run the Speedment Tool
 ------------------------------
 Now when you have added the Speedment dependencies to your POM you can select the project root node in the Netbeans `Projects` panel and look for two new Maven goals in the `Navigator` panel. It should look something like the picture below:
