@@ -97,7 +97,7 @@ This guide explains the steps of creating a new Speedment project in IntelliJ ID
     <dependency>
         <groupId>org.mariadb.jdbc</groupId>
         <artifactId>mariadb-java-client</artifactId>
-        <version>1.5.7</version>
+        <version>1.5.9</version>
         <scope>runtime</scope>
     </dependency>
 ```
@@ -197,7 +197,7 @@ This guide explains the steps of creating a new Speedment project in NetBeans ID
     <dependency>
         <groupId>org.mariadb.jdbc</groupId>
         <artifactId>mariadb-java-client</artifactId>
-        <version>1.5.7</version>
+        <version>1.5.9</version>
         <scope>runtime</scope>
     </dependency>
 ```
@@ -300,7 +300,7 @@ This guide explains the steps of creating a new Ext Speeder project in Eclipse.
     <dependency>
         <groupId>org.mariadb.jdbc</groupId>
         <artifactId>mariadb-java-client</artifactId>
-        <version>1.5.7</version>
+        <version>1.5.9</version>
         <scope>runtime</scope>
     </dependency>
 ```
