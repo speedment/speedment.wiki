@@ -71,7 +71,7 @@ This guide explains the steps of creating a new Speedment project in IntelliJ ID
         <dependency>
             <groupId>mysql</groupId>
             <artifactId>mysql-connector-java</artifactId>
-            <version>5.1.40</version>
+            <version>5.1.42</version>
             <scope>runtime</scope>
         </dependency>
     </dependencies>
@@ -171,7 +171,7 @@ This guide explains the steps of creating a new Speedment project in NetBeans ID
         <dependency>
             <groupId>mysql</groupId>
             <artifactId>mysql-connector-java</artifactId>
-            <version>5.1.40</version>
+            <version>5.1.42</version>
             <scope>runtime</scope>
         </dependency>
     </dependencies>
@@ -274,7 +274,7 @@ This guide explains the steps of creating a new Ext Speeder project in Eclipse.
         <dependency>
             <groupId>mysql</groupId>
             <artifactId>mysql-connector-java</artifactId>
-            <version>5.1.40</version>
+            <version>5.1.42</version>
             <scope>runtime</scope>
         </dependency>
     </dependencies>
