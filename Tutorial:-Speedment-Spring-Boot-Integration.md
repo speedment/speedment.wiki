@@ -164,32 +164,19 @@ Querying for a single film by its ID can be done as follows.
 curl http://localhost:8080/film/14
 
 {
-  "filmId" : 14,
-  "title" : "ALICE FANTASIA",
-  "description" : {
-    "present" : true
-  },
-  "releaseYear" : {
-    "present" : true
-  },
-  "languageId" : 1,
-  "originalLanguageId" : {
-    "present" : false
-  },
-  "rentalDuration" : 6,
-  "rentalRate" : 0.99,
-  "length" : {
-    "asInt" : 94,
-    "present" : true
-  },
-  "replacementCost" : 23.99,
-  "rating" : {
-    "present" : true
-  },
-  "specialFeatures" : {
-    "present" : true
-  },
-  "lastUpdate" : 1139979822000
+  "filmId": 14,
+  "title": "ALICE FANTASIA",
+  "description": "A Emotional Drama of a A Shark And a Database Administrator who must Vanquish a Pioneer in Soviet Georgia",
+  "releaseYear": "2006-01-01",
+  "languageId": 1,
+  "originalLanguageId": null,
+  "rentalDuration": 6,
+  "rentalRate": 0.99,
+  "length": 94,
+  "replacementCost": 23.99,
+  "rating": "NC-17",
+  "specialFeatures": "Trailers,Deleted Scenes,Behind the Scenes",
+  "lastUpdate": 1139979822000
 }
 ```
 
