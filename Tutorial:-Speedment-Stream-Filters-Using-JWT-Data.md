@@ -1,7 +1,5 @@
 Having covered Speedment application setup and creating a REST API using Spring Boot in previous tutorials, this tutorial will describe how to add JWT integration allowing query results to be affected by the contents of JSON Web Tokens supplied from the client.
 
-This tutorial is inspired by [this tutorial on Spring and JWTs](https://auth0.com/blog/securing-spring-boot-with-jwts/).
-
 ## Added Dependencies for JWTs and Authentication
 
 Starting from the [the last tutorial](https://github.com/speedment/speedment/wiki/Tutorial:-Speedment-Spring-Boot-Integration), a REST API to the Skill movie database, we will use `spring-boot-starter-security` to add authentication and standard libraries for handling JSON Web Tokens. The following is needed in the `pom.xml` file to achieve that.
