@@ -105,7 +105,7 @@ public class FilmsController {
 
         return actorId == null ? emptyList() : filmActors.stream()
                 .filter(FilmActor.ACTOR_ID.equal(actorId))
-                .map(f -> f.findFilmId(films))
+                .map(films.finderBy(FilmActor.FILM_ID))
                 .collect(toList());
     }
 

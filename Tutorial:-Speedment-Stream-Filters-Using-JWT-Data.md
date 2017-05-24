@@ -224,7 +224,7 @@ The return statement of getting films by actor name thus changes from
 ```java
         return actorId == null ? emptyList() : filmActors.stream()
                 .filter(FilmActor.ACTOR_ID.equal(actorId))
-                .map(fa -> fa.findFilmId(films))
+                .map(films.finderBy(FilmActor.FILM_ID))
                 .collect(toList());
 ```
 
@@ -234,7 +234,7 @@ to
         List<String> credentials = getCredentials();
         return actorId == null ? emptyList() : filmActors.stream()
                 .filter(FilmActor.ACTOR_ID.equal(actorId))
-                .map(fa -> fa.findFilmId(films))
+                .map(films.finderBy(FilmActor.FILM_ID))
                 .filter(film -> credentials.contains(film.getRating().orElse(null)))
                 .collect(toList());
 ```
