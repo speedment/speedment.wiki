@@ -57,7 +57,7 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
 
 We add filters to allow access to the `/login` path for all, add a login filter for said path and a JWT checking filter for all others. The logic is that an original request for `/login` is always allowed and will be used to return a JWT header which the client will send back in subsequent requests, which can then be authenticated by checking the signature of the JWT.
 
-In `configure` we create a user which i authorized to see films that are rated precicely PG-13 or PG-15 (but is blocked from too childish content). These authorities will be added to the JWT when logging in to be used to filter the results of subsequent film lookups.
+In `configure` we create a user which i authorized to see films that are rated precisely PG-13 or PG-15 (but is blocked from too childish content). These authorities will be added to the JWT when logging in to be used to filter the results of subsequent film lookups.
 
 ## Token Authentication
 
@@ -97,8 +97,10 @@ class TokenAuthenticator {
             Claims body = claims.getBody();
             String userName = body.getSubject();
 
+            final Collection<String> pgStrings = (Collection<String>) body.get(PG_CLAIM_LABEL);
+            final Set<String> credentials = unmodifiableSet(new HashSet<>(pgStrings));
             return userName != null ?
-                    new UsernamePasswordAuthenticationToken(userName, body.get(PG_CLAIM_LABEL), emptyList()) :
+                    new UsernamePasswordAuthenticationToken(userName, credentials, emptyList()) :
                     null;
         }
         return null;
@@ -106,7 +108,7 @@ class TokenAuthenticator {
 }
 ```
 
-The method `addAuthentication` creates and signs a JWT that has a subject containing the user name and claims of PG rating allowed for the user in question.
+The method `addAuthentication(...)` creates and signs a JWT that has a subject containing the user name and claims of PG rating allowed for the user in question and the method `getAuthentication(HttpServletRequest request)` parses the JWT of the headers of an incoming request
 
 ## Filters to Connect the Logic to the Request Handlers
 
@@ -201,13 +203,12 @@ to
         return getFilmStream().collect(toList());
     }
 
-    private List<String> getCredentials() {
-        return (List<String>) SecurityContextHolder.getContext().getAuthentication().getCredentials();
+    private Set<String> getCredentials() {
+        return (Set<String>) SecurityContextHolder.getContext().getAuthentication().getCredentials();
     }
 
     private Stream<Film> getFilmStream() {
-        return films.stream()
-                .filter(f -> getCredentials().contains(f.getRating().orElse(null)));
+        return films.stream().filter(Film.RATING.in(getCredentials()));
     }
 ```
 
@@ -216,7 +217,7 @@ where instead of operating on the raw stream, we use a filtered stream of films 
 For the other more complicated requests, all we need to do is filter the stream of films by a statement as follows
 
 ```java
-                .filter(film -> getCredentials().contains(film.getRating().orElse(null)))
+      .filter(Film.RATING.in(credentials))
 ```
 
 The return statement of getting films by actor name thus changes from
@@ -231,11 +232,11 @@ The return statement of getting films by actor name thus changes from
 to
 
 ```java
-        List<String> credentials = getCredentials();
+        Set<String> credentials = getCredentials();
         return actorId == null ? emptyList() : filmActors.stream()
                 .filter(FilmActor.ACTOR_ID.equal(actorId))
                 .map(films.finderBy(FilmActor.FILM_ID))
-                .filter(film -> credentials.contains(film.getRating().orElse(null)))
+                .filter(Film.RATING.in(credentials))
                 .collect(toList());
 ```
 
