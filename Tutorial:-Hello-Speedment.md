@@ -44,7 +44,7 @@ Then add the following to your project's `pom.xml`-file:
     <dependency>
         <groupId>com.speedment</groupId>
         <artifactId>runtime</artifactId>
-        <version>3.0.9</version>
+        <version>3.0.10</version>
         <type>pom</type>
     </dependency>
     <dependency>
@@ -75,7 +75,7 @@ Then add the following to your project's `pom.xml`-file:
     <dependency>
         <groupId>com.speedment</groupId>
         <artifactId>runtime</artifactId>
-        <version>3.0.9</version>
+        <version>3.0.10</version>
         <type>pom</type>
     </dependency>
     <dependency>
@@ -106,7 +106,7 @@ Then add the following to your project's `pom.xml`-file:
     <dependency>
         <groupId>com.speedment</groupId>
         <artifactId>runtime</artifactId>
-        <version>3.0.9</version>
+        <version>3.0.10</version>
         <type>pom</type>
     </dependency>
     <dependency>
