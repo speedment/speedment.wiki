@@ -79,25 +79,25 @@ Proper input validation is left out for clarity.
 A slightly more advanced use case of Speedment streams is to look for films featuring actors of a given last name. To achieve this, the application logic will be split in two parts. First we compute `selectedActorIds`, the actors with matching names. Then we filter the relation between films and actors in the actor IDs in question and finally map the items of the stream into the desired output format.
 
 ```java
-        System.out.println("Please enter actor last name ");
-        final String actorName = scn.nextLine().trim();
-        Set<Integer> selectedActorIds = actors.stream()
-            .filter(Actor.LAST_NAME.equalIgnoreCase(actorName))  
-            .mapToInt(Actor.ACTOR_ID.getter())                      // turning the stream into a stream of actor IDs
-            .boxed()                                                // turning IntStream into Stream<Integer>
-            .collect(toSet()); 
+    System.out.println("Please enter actor last name ");
+    final String actorName = scn.nextLine().trim();
+    Set<Integer> selectedActorIds = actors.stream()
+        .filter(Actor.LAST_NAME.equalIgnoreCase(actorName))  
+        .mapToInt(Actor.ACTOR_ID.getter())                      // turning the stream into a stream of actor IDs
+        .boxed()                                                // turning IntStream into Stream<Integer>
+        .collect(toSet()); 
 
-        if (selectedActorIds.isEmpty()) {
-            System.out.println("No actor with last name " + actorName + " found.");
-        } else {
-            System.out.println("Films with actor with last name " + actorName + ":");
-            filmActors.stream()
-                .filter(filmActor -> selectedActorIds.contains(filmActor.getActorId()))  
-                .map(filmActor -> filmActor.findFilmId(films))  // the stream of films we are looking for
-                .map(Film::getTitle)                            // the stream of film titles
-                .sorted()
-                .forEach(title -> System.out.println(" " + title));
-        }
+    if (selectedActorIds.isEmpty()) {
+        System.out.println("No actor with last name " + actorName + " found.");
+    } else {
+        System.out.println("Films with actor with last name " + actorName + ":");
+        filmActors.stream()
+            .filter(FilmActor.ACTOR_ID.in(selectedActorIds))   
+            .map(films.finderBy(FilmActor.FILM_ID))  // the stream of films we are looking for
+            .map(Film.TITLE.getter())                // the stream of film titles
+            .sorted()
+            .forEach(title -> System.out.println(" " + title));
+    }
 
 ``` 
 
