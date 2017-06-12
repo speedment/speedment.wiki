@@ -32,7 +32,7 @@ If you open up your new project's `pom.xml`-file you can see that Netbeans have 
         <plugin>
             <groupId>com.speedment</groupId>
             <artifactId>speedment-maven-plugin</artifactId>
-            <version>3.0.10</version>
+            <version>3.0.11</version>
         </plugin>
         ...
     </plugins>
