@@ -64,7 +64,7 @@ This guide explains the steps of creating a new Speedment project in IntelliJ ID
         <dependency>
             <groupId>com.speedment</groupId>
             <artifactId>runtime</artifactId>
-            <version>3.0.10</version>
+            <version>3.0.11</version>
             <type>pom</type>
         </dependency>
         <dependency>
@@ -163,7 +163,7 @@ This guide explains the steps of creating a new Speedment project in NetBeans ID
         <dependency>
             <groupId>com.speedment</groupId>
             <artifactId>runtime</artifactId>
-            <version>3.0.10</version>
+            <version>3.0.11</version>
             <type>pom</type>
         </dependency>
         <dependency>
@@ -265,7 +265,7 @@ This guide explains the steps of creating a new Ext Speeder project in Eclipse.
         <dependency>
             <groupId>com.speedment</groupId>
             <artifactId>runtime</artifactId>
-            <version>3.0.10</version>
+            <version>3.0.11</version>
             <type>pom</type>
         </dependency>
         <dependency>
