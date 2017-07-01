@@ -42,7 +42,7 @@ If you open up your new project's `pom.xml`-file you can see that Netbeans have 
     <dependency>
         <groupId>com.speedment</groupId>
         <artifactId>runtime</artifactId>
-        <version>3.0.11</version>
+        <version>3.0.12</version>
     </dependency>
     ...
 </dependencies>
