@@ -19,7 +19,7 @@ As in previous tutorials, create a new Java 8 Maven project and the Speedment de
         <plugin>
             <groupId>com.speedment</groupId>
             <artifactId>speedment-maven-plugin</artifactId>
-            <version>3.0.11</version>
+            <version>3.0.12</version>
         </plugin>
         <plugin>
             <groupId>org.springframework.boot</groupId>
