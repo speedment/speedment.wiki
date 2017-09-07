@@ -16,6 +16,10 @@ fi
 echo "Making sure we have the latest changes"
 git pull
 
+nano versions.sh
+git add versions.sh
+git commit -m "Update versions file"
+
 function update_wiki {
 	GROUP_ID=$1
 	ARTIFACT_ID=$2
