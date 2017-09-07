@@ -1,6 +1,6 @@
 #!/bin/bash
 
-source ./versions.sh
+VERSIONS_FILE=./versions.sh
 
 if [[ `git remote -v | grep speedment.wiki.git | wc -l` -eq 0 ]]; then
 	echo "The current directory does not seem to be a speedment.wiki git repo"
@@ -16,9 +16,11 @@ fi
 echo "Making sure we have the latest changes"
 git pull
 
-nano versions.sh
-git add versions.sh
-git commit -m "Update versions file"
+nano ${VERSIONS_FILE}
+git add ${VERSIONS_FILE}
+git commit -m "Update versions repository to new versions"
+
+source ${VERSIONS_FILE}
 
 function update_wiki {
 	GROUP_ID=$1
