@@ -1,9 +1,6 @@
 #!/bin/bash
 
-SPEEDMENT_VERSION=3.0.13
-MYSQL_CONNECTOR_VERSION=5.1.42
-POSTGRES_CONNECTOR_VERSION=42.0.0
-MARIA_DB_CONNECTOR_VERSION=1.5.9
+source ./versions.sh
 
 if [[ `git remote -v | grep speedment.wiki.git | wc -l` -eq 0 ]]; then
 	echo "The current directory does not seem to be a speedment.wiki git repo"
@@ -11,7 +8,7 @@ if [[ `git remote -v | grep speedment.wiki.git | wc -l` -eq 0 ]]; then
 fi
 
 if [[ `git status | grep "working tree clean" | wc -l` -eq 0 ]]; then
-	echo "There are changes to the current directory that need to be reverted/pushed before we can continue:"
+	echo "There are changes to the current directory that need to be committed/reverted before we can continue:"
 	git status
 	exit 10
 fi
