@@ -63,6 +63,7 @@ Previous tutorials describe in detail how to set up a Speedment applcation. Basi
 The first part of the application logic of this tutorial finds films using the ID of the film. Arguably the most basic kind of lookup, the code for accomplishing this task is very straight forward; the stream of films is filtered on ID and then the films of the stream are mapped to the kind of descriptions we are looking for.
 
 ```java
+        Scanner scn = new Scanner(System.in);
         System.out.println("Please enter Film ID ");
         final int id = Integer.decode(scn.nextLine().trim());
         System.out.println("Film ID " + id + films.stream()
