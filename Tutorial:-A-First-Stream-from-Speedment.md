@@ -66,11 +66,11 @@ The first part of the application logic of this tutorial finds films using the I
         Scanner scn = new Scanner(System.in);
         System.out.println("Please enter Film ID ");
         final int id = Integer.decode(scn.nextLine().trim());
-        System.out.println("Film ID " + id + films.stream()
+        System.out.format("Film ID %d %s.", id, films.stream()
             .filter(Film.FILM_ID.equal(id))                   // find the films we are looking for
             .findAny()                                        // we know that ID is unique
-            .map(f ->  " has title " + f.getTitle())          // map film instance to the desired output
-            .orElse(" not found."));                    // provide meaningful output for no film found
+            .map(f ->  "has title " + f.getTitle())           // map film instance to the desired output
+            .orElse("not found."));                     // provide meaningful output for no film found
 ```
 
 Proper input validation is left out for clarity.
