@@ -58,7 +58,7 @@ Previous tutorials describe in detail how to set up a Speedment applcation. Basi
     }
 ```
 
-## Step  Counting the number of items in a stream
+## Step 4 Counting the number of items in a stream
 
 As a first application we count number of films with rating of PG-13. 
 This is done by filtering the stream with the desired predicate 
@@ -106,7 +106,7 @@ There are 223 PG-13 films in the DB
 ``` 
 
 
-## Step : Basic film lookup via primary key
+## Step 5: Basic film lookup via primary key
 
 While the counting of items in the database can be fully delegated to the database engine by Speedment,
 a typical use case entails in-JVM data operations too. As a first example, consider the following code snippet that
@@ -134,7 +134,7 @@ the stream of films is filtered on ID and then the films of the stream are mappe
 
 Proper input validation is left out for clarity.
 
-## Step : Understanding Stream Optimization
+## Step 6: Understanding Stream Optimization
 
 The Speedment runtime framework handles the execution of the Speedment streams and since the stream in the
 application is a declarative construct the Speedment runtime may optimize the stream in any way it finds useful
@@ -169,7 +169,7 @@ where some parts are added only when certain conditionals hold. Knowing that the
 executing it allows the application designer to focus on functional correctness rather than all execution paths creating optimal
 streams.
 
-## Step : Classifying Films
+## Step 7: Classifying Films
 
 As a more elaborate example, the following code snippet collects the stream of films and group them by rating. This piece
 of code demonstrates how Speedment gives immediate access to the full versatility and power of Java Streams to any database 
@@ -192,7 +192,7 @@ There are 178 G rated films.
 There are 194 PG rated films.
 ```
 
-## Step : Film lookup via actor name
+## Step 8: Film lookup via actor name
 
 A slightly more advanced use case of Speedment streams is to look for films featuring actors of a given last name. To achieve this, the application logic will be split in two parts. First we compute `selectedActorIds`, the actors with matching names. Then we filter the relation between films and actors in the actor IDs in question and finally map the items of the stream into the desired output format.
 
