@@ -2,7 +2,7 @@ Having covered Speedment application setup and creating a REST API using Spring 
 
 ## Added Dependencies for JWTs and Authentication
 
-Starting from the [the last tutorial](https://github.com/speedment/speedment/wiki/Tutorial:-Speedment-Spring-Boot-Integration), a REST API to the Skill movie database, we will use `spring-boot-starter-security` to add authentication and standard libraries for handling JSON Web Tokens. The following is needed in the `pom.xml` file to achieve that.
+Starting from the [the last tutorial](https://github.com/speedment/speedment/wiki/Tutorial:-Speedment-Spring-Boot-Integration), a REST API to the Sakila movie database, we will use `spring-boot-starter-security` to add authentication and standard libraries for handling JSON Web Tokens. The following is needed in the `pom.xml` file to achieve that.
 
 ```xml
         <dependency>
