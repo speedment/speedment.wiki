@@ -38,7 +38,7 @@ As in previous tutorials, create a new Java 8 Maven project and the Speedment de
 
 If needed, please see [the Hello Speedment tutorial](https://github.com/speedment/speedment/wiki/Tutorial:-Hello-Speedment) for `pom.xml`-files for other databases and for how to use the Speedment maven goals to generate Speedment code for the database.
 
-## Step 3:  Write the application
+## Step 3:  Write the Application
 
 Previous tutorials describe in detail how to set up a Speedment applcation. Basically, a simple example boils down to code of the following outline. First the `app` is built, then the `Manager`s needed for the application logic are fetched from the `app` and finally, the `app` is stopped when the application logic is completed.
 
@@ -58,24 +58,141 @@ Previous tutorials describe in detail how to set up a Speedment applcation. Basi
     }
 ```
 
-## Step 4: Basic film lookup via primary key
+## Step  Counting the number of items in a stream
 
-The first part of the application logic of this tutorial finds films using the ID of the film. Arguably the most basic kind of lookup, the code for accomplishing this task is very straight forward; the stream of films is filtered on ID and then the films of the stream are mapped to the kind of descriptions we are looking for.
+As a first application we count number of films with rating of PG-13. 
+This is done by filtering the stream with the desired predicate 
+and then counting the items.
+
+```java
+        long count = films.stream()
+            .filter(Film.RATING.equal("PG-13"))
+            .count();
+
+        System.out.format("There are %d PG-13 films in the DB", count);
+```
+
+By adding a logging setting to the application when creating it, we can trace the internal operation
+of the Speedment runtime. The following application will produce the count of PG-13 films in the database
+as well as logging the SQL operations performed.
+
+```java
+    public static void main(String... params) {
+        SakilaApplication app = new SakilaApplicationBuilder()
+            .withPassword("sakila")
+            .withLogging(ApplicationBuilder.LogType.STREAM)
+            .build();
+
+        FilmManager films = app.getOrThrow(FilmManager.class);
+
+        long count = films.stream()
+            .filter(Film.RATING.equal("PG-13"))
+            .count();
+
+        System.out.format("There are %d PG-13 films in the DB", count);
+
+        app.stop();
+    }
+```
+
+The stream is actually declarative statement describing a result (the films with rating PG-13) rather than
+an imperative statement about which operations to perform and in which order. Therefore, the Speedment runtime
+is free to compute the desired result in any way it sees fit and it turns out that running this piece of code
+will result in the following SQL query to be executed by the database engine.
+
+```SQL
+SELECT COUNT(*) FROM sakia.film WHERE ('rating'  = 'PG-13' COLLATE utf8_bin)
+There are 223 PG-13 films in the DB
+``` 
+
+
+## Step : Basic film lookup via primary key
+
+While the counting of items in the database can be fully delegated to the database engine by Speedment,
+a typical use case entails in-JVM data operations too. As a first example, consider the following code snippet that
+finds films using the film ID. Arguably the most basic kind of lookup, the code for accomplishing this task is very straight forward; 
+the stream of films is filtered on ID and then the films of the stream are mapped to the kind of descriptions we are looking for.
 
 ```java
         Scanner scn = new Scanner(System.in);
         System.out.println("Please enter Film ID ");
         final int id = Integer.decode(scn.nextLine().trim());
-        System.out.format("Film ID %d %s.", id, films.stream()
-            .filter(Film.FILM_ID.equal(id))                   // find the films we are looking for
-            .findAny()                                        // we know that ID is unique
-            .map(f ->  "has title " + f.getTitle())           // map film instance to the desired output
-            .orElse("not found."));                     // provide meaningful output for no film found
+
+        final Optional<String> title = films.stream()
+            .filter(Film.FILM_ID.equal(id))      // find the films we are looking for
+            .map(Film::getTitle)                 // switch from a stream of films to one of titles
+            .findAny();                          // we want the first and only match for this unique key
+
+        if (title.isPresent()) {
+            System.out.format("Film ID %d has title %s.", id, title.get());
+        } else {
+            System.out.format("Film ID not found.", id);
+        }
+
+        app.stop();
 ```
 
 Proper input validation is left out for clarity.
 
-## Step 5: Film lookup via actor name
+## Step : Understanding Stream Optimization
+
+The Speedment runtime framework handles the execution of the Speedment streams and since the stream in the
+application is a declarative construct the Speedment runtime may optimize the stream in any way it finds useful
+as long as the final result remains the same.
+
+As an example of such optimization, consider the following code snippet:
+
+```java
+long count = films.stream()
+    .filter(Film.RATING.equal("PG-13"))
+    .filter(Film.LENGTH.greaterOrEqual(75))
+    .map(Film::getTitle)
+    .sorted()
+    .count();
+
+System.out.printf("Found %d films", count);
+```
+The result of this stream is a count of items that are filtered by two different predicates, mapped to Strings
+and finally sorted. The reader probably notes that mapping items from Films to titles of films as well as sorting titles
+of films will never affect the number of items of the stream. The Speedment runtime will draw the same conclusion and
+optimize away the sorting and mapping operations, leaving once again all the work to the database engine with a database 
+query along the following lines
+
+```SQL
+SELECT COUNT(*) FROM 'sakila'.'film' WHERE ('rating' = 'PG-13' COLLATE utf8_bin) AND ('length' >= 75)
+```
+
+Clearly, when the stream is built as a single sequence of statements as above, the optimization only helps if the 
+designer of the application creates suboptimal code. However, a non-terminated stream is a logical construct that can be passed around as a 
+parameter so it is quite possible to allow the construction of the structure of a stream to be the result of analysis of input data 
+where some parts are added only when certain conditionals hold. Knowing that the framework will optimize the stream before
+executing it allows the application designer to focus on functional correctness rather than all execution paths creating optimal
+streams.
+
+## Step : Classifying Films
+
+As a more elaborate example, the following code snippet collects the stream of films and group them by rating. This piece
+of code demonstrates how Speedment gives immediate access to the full versatility and power of Java Streams to any database 
+application.
+
+```java
+films.stream()
+    .collect(Collectors.groupingBy(Film.RATING.getter(),
+        Collectors.counting())).forEach(
+            (rating, count) -> System.out.printf("There are %d %s rated films.%n", count, rating));
+```
+
+The output looks as follows.
+
+```
+There are 223 PG-13 rated films.
+There are 195 R rated films.
+There are 210 NC-17 rated films.
+There are 178 G rated films.
+There are 194 PG rated films.
+```
+
+## Step : Film lookup via actor name
 
 A slightly more advanced use case of Speedment streams is to look for films featuring actors of a given last name. To achieve this, the application logic will be split in two parts. First we compute `selectedActorIds`, the actors with matching names. Then we filter the relation between films and actors in the actor IDs in question and finally map the items of the stream into the desired output format.
 
@@ -118,91 +235,7 @@ Films with actor with last name Akroyd:
  APOLLO TEEN
  BACKLASH UNDEFEATED
  BETRAYED REAR
- BOULEVARD MOB
- BRAVEHEART HUMAN
- BUCKET BROTHERHOOD
- BUGSY SONG
- CAPER MOTIONS
- CASABLANCA SUPER
- CATCH AMISTAD
- CHANCE RESURRECTION
- CHARADE DUFFEL
- CLUB GRAFFITI
- CONFUSED CANDLES
- CUPBOARD SINNERS
- DANGEROUS UPTOWN
- DEVIL DESIRE
- DIVIDE MONSTER
- DOOM DANCING
- DOORS PRESIDENT
- DRIVER ANNIE
- FAMILY SWEET
- FEATHERS METAL
- FIRE WOLVES
- FLINTSTONES HAPPINESS
- FRISCO FORREST
- GALAXY SWEETHEARTS
- GLORY TRACY
- GRINCH MASSAGE
- HALF OUTFIELD
- HEDWIG ALTER
- HILLS NEIGHBORS
- HOLIDAY GAMES
- HOME PITY
- HOURS RAGE
- HOUSE DYNAMITE
- HURRICANE AFFAIR
- IMAGE PRINCESS
- INNOCENT USUAL
- ISHTAR ROCKETEER
- JAWBREAKER BROOKLYN
- LABYRINTH LEAGUE
- LEAGUE HELLFIGHTERS
- LUKE MUMMY
- MADIGAN DORADO
- MADNESS ATTACKS
- MAGIC MALLRATS
- MAGNOLIA FORRESTER
- MAIDEN HOME
- MAKER GABLES
- MAKER GABLES
- MASSAGE IMAGE
- MEMENTO ZOOLANDER
- MILLION ACE
- MONEY HAROLD
- MOURNING PURPLE
- NECKLACE OUTBREAK
- NUTS TIES
- OKLAHOMA JUMANJI
- OPERATION OPERATION
- OPPOSITE NECKLACE
- PATHS CONTROL
- PEAK FOREVER
- PIANIST OUTFIELD
- PILOT HOOSIERS
- PLUTO OLEANDER
- PRESIDENT BANG
- PRINCESS GIANT
- PRIVATE DROP
- RAIDERS ANTITRUST
- RANDOM GO
- REDEMPTION COMFORTS
- RESERVOIR ADAPTATION
- REUNION WITCHES
- SABRINA MIDNIGHT
- SINNERS ATLANTIS
- SKY MIRACLE
- SONG HEDWIG
- SPEAKEASY DATE
- SPIKING ELEMENT
- STAGECOACH ARMAGEDDON
- STEPMOM DREAM
- STREETCAR INTENTIONS
- SUBMARINE BED
- SUNDANCE INVASION
- TIES HUNGER
- USUAL UNTOUCHABLES
- VICTORY ACADEMY
- WORLD LEATHERNECKS
- WORST BANGER
+ ...
 ```
+
+
