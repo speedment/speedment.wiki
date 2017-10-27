@@ -14,7 +14,7 @@ As in previous tutorials, create a new Java 8 Maven project and the Speedment de
         <plugin>
             <groupId>com.speedment</groupId>
             <artifactId>speedment-maven-plugin</artifactId>
-            <version>3.0.14</version>
+            <version>3.0.16</version>
         </plugin>
         ...
     </plugins>
