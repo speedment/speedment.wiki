@@ -28,7 +28,7 @@ To use Speedment in a Maven project, simply copy and paste the following lines (
     <dependency>
         <groupId>mysql</groupId>
         <artifactId>mysql-connector-java</artifactId>
-        <version>5.1.42</version>
+        <version>5.1.44</version>
     </dependency>
     ...
 </dependencies>

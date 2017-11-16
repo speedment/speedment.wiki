@@ -57,7 +57,7 @@ The next step is to generate code for the project using Speedment. Simply create
                 <dependency>
                     <groupId>mysql</groupId>
                     <artifactId>mysql-connector-java</artifactId>
-                    <version>5.1.42</version>
+                    <version>5.1.44</version>
                 </dependency>
             </dependencies>
         </plugin>
@@ -68,7 +68,7 @@ The next step is to generate code for the project using Speedment. Simply create
     <dependency>
         <groupId>mysql</groupId>
         <artifactId>mysql-connector-java</artifactId>
-        <version>5.1.42</version>
+        <version>5.1.44</version>
     </dependency>
 
     <dependency>
