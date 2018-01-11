@@ -34,7 +34,7 @@ Then add the following to your project's `pom.xml`-file:
         <plugin>
             <groupId>com.speedment</groupId>
             <artifactId>speedment-maven-plugin</artifactId>
-            <version>3.0.19</version>
+            <version>3.0.20</version>
         </plugin>
         ...
     </plugins>
@@ -65,7 +65,7 @@ Then add the following to your project's `pom.xml`-file:
         <plugin>
             <groupId>com.speedment</groupId>
             <artifactId>speedment-maven-plugin</artifactId>
-            <version>3.0.19</version>
+            <version>3.0.20</version>
         </plugin>
         ...
     </plugins>
@@ -96,7 +96,7 @@ Then add the following to your project's `pom.xml`-file:
         <plugin>
             <groupId>com.speedment</groupId>
             <artifactId>speedment-maven-plugin</artifactId>
-            <version>3.0.19</version>
+            <version>3.0.20</version>
         </plugin>
         ...
     </plugins>
