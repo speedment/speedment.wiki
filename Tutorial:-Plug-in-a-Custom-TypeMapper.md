@@ -104,7 +104,7 @@ To use a plugin in a project, you only need to modify the pom.xml-file of that p
 <plugin>
     <groupId>com.speedment</groupId>
     <artifactId>speedment-maven-plugin</artifactId>
-    <version>3.0.20</version>
+    <version>3.0.21</version>
 
     <dependencies>
         <dependency>
