@@ -1,7 +1,7 @@
 ![Spire and Duke in the Sauna](https://lh5.googleusercontent.com/Vw_FXOwoRQf8FLi-TxjL5z4VYESLs1EsQ2V5k3fXAZGTXFGgwnYZjxsFvC8VUtQU-XDeuOO9x9hA1Wvaqoqop5iH-rBISIV8OxQG43j9pkA_MJ37c174mYpaSLSzIMhdq2Lj1FmL)
 Anyone that has tried to implement a fully ACID compliant system knows that there are a lot of considerations you have to do. You need to make sure database entities can be freely created, modified and deleted without the risk of errors, and in most cases, the solution will be at the cost of performance. One methodology that can be used to get around this is to design the system based on a series of events rather than mutable states. This is generally called Event Sourcing.
 
-In this tutorial we will build a demo application that uses Speedment to rapidly get a scalable event-sourced database application up and running. Full source code for the example [is available here](https://github.com/Pyknic/speedment-sauna-example).
+In this tutorial, we will build a demo application that uses Speedment to rapidly get a scalable event-sourced database application up and running. Full source code for the example [is available here](https://github.com/Pyknic/speedment-sauna-example).
 
 ## What is Event Sourcing? ##
 In a typical relational database system you store the _state_ of an entity as a row in a database. When the state changes, the application modifies the row using an UPDATE or a DELETE-statement. A problem with this method is that it adds a lot of requirements on the database when it comes to making sure that no row is changed in a way that puts the system in an illegal state. You don’t want anyone to withdraw more money than they have in their account or bid on an auction that has already been closed.
@@ -273,7 +273,7 @@ private boolean accept(Booking ev) {
 }
 ```
 
-In an event sourced system, the rules are not enforced when events are received but when they are materialized. Basically anyone can insert new events into the system as long as they do it in the end of the table. It is in this method that we choose to discard events that doesn’t follow the rules setup.
+In an event sourced system, the rules are not enforced when events are received but when they are materialized. Basically, anyone can insert new events into the system as long as they do it at the end of the table. It is in this method that we choose to discard events that don’t follow the rules set up.
 
 ### Step 4: Example Usage ###
 In this example, we will use the standard Speedment API to insert three new bookings into the database, two that are valid and a third that intersects one of the previous ones. We will then wait for the view to update and print out every booking made.
@@ -363,4 +363,4 @@ No more bookings!
 Full source code for this demo application is available [on this GitHub page](https://github.com/Pyknic/speedment-sauna-example). There you can also find many other examples on how to use Speedment in various scenarios to rapidly develop database applications.
 
 ## Summary ##
-In this tutorial we have developed a materialized view over a database table that evaluates events on materialization and not upon insertion. This makes it possible to spin up multiple instances of the application without having to worry about synchronizing them since they will be eventually consistent. We then finished by showing how the materialized view can be queried using the Speedment API to produce a list of current bookings.
+In this tutorial, we have developed a materialized view over a database table that evaluates events on materialization and not upon insertion. This makes it possible to spin up multiple instances of the application without having to worry about synchronizing them since they will be eventually consistent. We then finished by showing how the materialized view can be queried using the Speedment API to produce a list of current bookings.
