@@ -1,4 +1,4 @@
-Speedment use json configuration files to generate java code from your database. The json files can either be created manually or by using the Speedment UI.
+Speedment uses json configuration files to generate java code from your database. The json files can either be created manually or by using the Speedment UI.
 
 ## Step 1 - Add Speedment to your pom.xml
 To use Speedment in a Maven project, simply copy and paste the following lines (between the ... marker  lines) into your pom.xml-file.
@@ -34,7 +34,7 @@ To use Speedment in a Maven project, simply copy and paste the following lines (
 </dependencies>
 ```
 
-Make sure that you use the latest Speedment version available. The above example assumes using a mysql database. If you compile the project, you will have two new Maven goals. To launch the UI, simply call `mvn speedment:tool` or run it from your IDE as illustrated in the picture below.
+Make sure that you use the latest Speedment version available. The above example assumes using a MySQL database. If you compile the project, you will have two new Maven goals. To launch the UI, simply call `mvn speedment:tool` or run it from your IDE as illustrated in the picture below.
 
 
 ![Maven targets](https://raw.githubusercontent.com/speedment/speedment-resources/master/src/main/resources/wiki/gui/idea_maven_targets.png)
