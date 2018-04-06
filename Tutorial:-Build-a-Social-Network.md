@@ -1,5 +1,5 @@
 # Tutorial: Build a Social Network
-This is a short laboration to get to know Speedment. The goal of the laboration is to give you an insight of how easy and fast you can write applications with Java 8 and Speedment, without the hazzle of writing SQL queries. To illustrate this we have chosen to build a server for an image-sharing network. The server will respond to request over a standard http protocol and make sure that the users of the site can browse a flow of pictures and find interesting people to follow.
+This is a short laboratory to get to know Speedment. The goal of the laboratory is to give you an insight of how easy and fast you can write applications with Java 8 and Speedment, without the hassle of writing SQL queries. To illustrate this we have chosen to build a server for an image-sharing network. The server will respond to request over a standard HTTP protocol and make sure that the users of the site can browse a flow of pictures and find interesting people to follow.
 
 ## Prerequisites
 To use the lab you will need the following:
@@ -9,13 +9,13 @@ To use the lab you will need the following:
 * JDK 8+
 
 ## Description
-The Social Photo Network is a stand-alone app that users can download to share low-resolution images with each other. In the app, the user can set a profile photo, browse a flow of pictures, find other people, follow interesting authors and upload their own creations. Each operation is sent to a server running Speedment using a standard http-request. The server decodes the request, authenticates the user, makes any changes to the database and then returns a result. If the result is anything other than a boolean, JSON is used to encode the result.
+The Social Photo Network is a stand-alone app that users can download to share low-resolution images with each other. In the app, the user can set a profile photo, browse a flow of pictures, find other people, follow interesting authors and upload their own creations. Each operation is sent to a server running Speedment using a standard HTTP-request. The server decodes the request, authenticates the user, makes any changes to the database and then returns a result. If the result is anything other than a boolean, JSON is used to encode the result.
 
 ![An overview of the complete solution.](https://raw.githubusercontent.com/speedment/speedment-resources/master/src/main/resources/wiki/socialnetwork/socialnetwork_overview.png)
 
-The blue rectangle illustrate what is covered in this tutorial.
+The blue rectangle illustrates what is covered in this tutorial.
 
-A description of the API used by the server and client is available at the following adress. This goal in this lab is to implement each operation as specified by this documentation.
+A description of the API used by the server and client is available at the following address. This goal in this lab is to implement each operation as specified by this documentation.
 
 [Link to the Social Photo Network API](https://github.com/Pyknic/SocialPhotoNetworkServer/wiki/API)
 
@@ -27,7 +27,7 @@ Speedment is the perfect tool when you have an existing SQL database that you wa
 
 [Link to the database (.sql) setup file](https://github.com/Pyknic/SocialPhotoNetworkServer/blob/master/src/main/resources/schema.sql)
 
-The name of the schema is `"socialnetwork"`. For the sake of this example, we will assume that the database is located at "localhost" with the username "root" and no password. This might of course be different in your case.
+The name of the schema is `"socialnetwork"`. For the sake of this example, we will assume that the database is located at "localhost" with the username "root" and no password. This might, of course, be different in your case.
 
 ### The graphical client
 To try out our solution, we have prepared a graphical client that can be used to log onto the network, browse around for interesting pictures and also publish new photos.
@@ -47,13 +47,13 @@ The last step before we can start coding is to create the Speedment project. To 
 
 [Link to the server project on GitHub](https://github.com/Pyknic/SocialPhotoNetworkServer)
 
-The first thing you will notice if you open the pom.xml-file is that there are four dependencies. Speedment is of course required to generate files from the database and to model the database in the memory. The second dependency is the "NanoHttpd"-file that acts as a basic http-server for out project, the third is a dependency to basic log4j logging functionality and the fourth is a dependency on he needed mysql driver.
+The first thing you will notice if you open the pom.xml-file is that there are four dependencies. Speedment is of course required to generate files from the database and to model the database in the memory. The second dependency is the "NanoHttpd"-file that acts as a basic HTTP-server for out project, the third is a dependency to basic log4j logging functionality and the fourth is a dependency on he needed MySQL driver.
 
 We have prepared some files to the lab in advance so your project view will probably look something like this:
 
 ![A screenshot of the IDE before code generation](https://raw.githubusercontent.com/speedment/speedment-resources/master/src/main/resources/wiki/gui/before_generation.png)
 
-Three files have been provided to help you get started. The first file, `Server.java`, is the entry-point of our program and the file where we will write our business logic. As you can see, the file already contains empty shells for the methods defined in the social photo network API. The second file, `ServerAPI.java`, is an interface for the same API methods that `Server` implements. Finally, `ServerBase.java` is a helper class for receiving http requests can delegating them to the correct API method.
+Three files have been provided to help you get started. The first file, `Server.java`, is the entry point of our program and the file where we will write our business logic. As you can see, the file already contains empty shells for the methods defined in the social photo network API. The second file, `ServerAPI.java`, is an interface for the same API methods that `Server` implements. Finally, `ServerBase.java` is a helper class for receiving HTTP requests can delegating them to the correct API method.
 
 ## Generating code
 Now when the project is setup it is time to connect to our database and generate some code. Clean and build the entire server project so that all the dependencies are downloaded from the Maven central and then execute the `speedment:tool`-goal. It should start the GUI.
@@ -99,7 +99,7 @@ public class Server extends ServerBase {
     ⋮
 ```
 
-First of, we need to initalise Speedment and add a Manager for each table we want to handle. To do this, add these rows the `Server.java`-file and to a new default constructor.
+First, we need to initialize Speedment and add a Manager for each table we want to handle. To do this, add these rows the `Server.java`-file and to a new default constructor.
 ```java
 ⋮
 public class Server extends ServerBase {
@@ -141,7 +141,7 @@ public class Server extends ServerBase {
 
 The `SocialnetworkApplication-class` and the `Manager` classes are generated by Speedment and will do all the ugly initializing and database connecting for us. Great! The next step is to write some business logic.
 
-In our social network, users should be able to login and maintain a session during their stay. To avoid sending the user credentials multiple times, we will generate a session key when the user log in and keep a reference to it on the server. To do this, we define a simple `Map`.
+In our social network, users should be able to log in and maintain a session during their stay. To avoid sending the user credentials multiple times, we will generate a session key when the user logs in and keep a reference to it on the server. To do this, we define a simple `Map`.
 ```java
     ⋮
     private final Map<String, Long> sessions;
@@ -189,7 +189,7 @@ The next step is to create a method for verifying that a user is logged in. The 
 We find the current session using `sessions.get()`, we wrap it in a Java 8 Optional and if it exists, we stream the data managed by the `Manager` of `users` for a match and returns it.
 
 ### Register
-Now we have the infrastructure in place for creating our first API command. Since the "Register"-command is the first to be called when the user visit the social network, we begin with that.
+Now we have the infrastructure in place for creating our first API command. Since the "Register"-command is the first to be called when the user visits the social network, we begin with that.
 
 To create a new entity in the database, we begin with creating a new bean for that table, fill in all the mandatory information and then call the method `persist()` with the `users` `Manager` as a parameter. The social network API also requires us to return a session key if the operation succeeded, else the string "false". For an example, if a user already exists with the specified mail address, the operation should fail and "false" should be returned. We don't have to worry about that though. Since the `mail`-column in the database is unique, Speedment will do that for us.
 ```java
@@ -210,7 +210,7 @@ To create a new entity in the database, we begin with creating a new bean for th
 ```
 Since the `users.persist(user)`-method call throws an Exception if something goes wrong, we can just return `false` in case there is a database issue. 
 
-Now would be a good time to start the server and try it out with the client. The client is predefined to access a server at `localhost`. If you are trying this out at an external host, modify the `settings.properties`-file in the root of the client project to access the IP-address of your server.
+Now would be a good time to start the server and try it out with the client. The client is predefined to access a server at `localhost`. If you are trying this out on an external host, modify the `settings.properties`-file in the root of the client project to access the IP-address of your server.
 
 ### Login
 The login command is very basic. We filter a stream based on the `User`-table by the specified mail and password, and if we get a match, we create a session and return the key.
@@ -250,7 +250,7 @@ The `JsonEncoder` is available in the `json-stream` speedment plugin which becom
 
 First off, we need to define the encoders. 
 
-At the top of the file we will create a two encoders that will be used to json encode users, one without exposing sensitive information, and another to encode all fields of a user object.
+At the top of the file, we will create two encoders that will be used to json encode users, one without exposing sensitive information, and another to encode all fields of a user object.
 
 ```java
     ⋮
@@ -282,7 +282,7 @@ And then we can use that method to parse the user retrieved from the `getLoggedI
 If you are interested in how the json-parsing works in detail or want even more control over the process then you can read more about [that here](https://github.com/speedment/speedment/wiki/Formatting-your-output-as-JSON).
 
 ### Upload
-In this lab, we use `base64`-encoded strings to store images in the database. Since the encoding and decoding is done by the client, all we have to think about is making sure the user is authorised, and if so, add a row to the correct table.
+In this lab, we use `base64`-encoded strings to store images in the database. Since the encoding and decoding are done by the client, all we have to think about is making sure the user is authorized, and if so, add a row to the correct table.
 ```java
     ⋮
     @Override
@@ -310,9 +310,9 @@ In this lab, we use `base64`-encoded strings to store images in the database. Si
     }    
     ⋮
 ```
-The `getLoggedIn()`-method returns an `Optional<User>` that is present if the user is logged in and not otherwise. If a user is logged in, we create an `ImageBuilder`, fill in all the details and persist it in the database. Notice that we get the user id from the user object currently stored in the session map. If the user is not present or if the upload fail for some reason, the `Optional` will be unpresent at the end and `false` will be returned.
+The `getLoggedIn()`-method returns an `Optional<User>` that is present if the user is logged in and not otherwise. If a user is logged in, we create an `ImageBuilder`, fill in all the details and persist it in the database. Notice that we get the user id from the user object currently stored in the session map. If the user is not present or if the upload fails for some reason, the `Optional` will not be present at the end and `false` will be returned.
 
-Transactions can fail if the database refuse the operation. A common example of this is that a constraint like an unique index or a foreign key prevent us from adding a row with that information. In the `onUpload` example above, the operation should never fail as long as the logged in user has not been removed manually from the schema.
+Transactions can fail if the database refuses the operation. A common example of this is that a constraint like a unique index or a foreign key prevents us from adding a row with that information. In the `onUpload` example above, the operation should never fail as long as the logged in user has not been removed manually from the schema.
 
 ### Find
 The `find`-command is one of the most interesting tasks to implement. The purpose is to locate interesting users on the network based on a free text search. The users found should also be encoded to a JSON string. The method takes a `sessionKey` as the search result might be customized depending who is asking the question.
@@ -339,7 +339,7 @@ We will do this in three steps. First off, we write a solution that returns all 
     }
     ⋮
 ```
-We do a basic stream of all users, separate them with commas (",") to create a string an surround the result in the json structure. If the user is not logged in, the Optional will be empty from the beginning and `"false"` will be returned. Now we can start with the actual logic. First of, we only want to see users that match the inputted text in some way. To do this, we create a custom predicate that check if any field starts with the inputted text.
+We do a basic stream of all users, separate them with commas (",") to create a string and surround the result in the json structure. If the user is not logged in, the Optional will be empty from the beginning and `"false"` will be returned. Now we can start with the actual logic. First, we only want to see users that match the inputted text in some way. To do this, we create a custom predicate that checks if any field starts with the inputted text.
 ```java
     ⋮
             final Stream<User> found = users.stream()
@@ -360,7 +360,7 @@ We do a basic stream of all users, separate them with commas (",") to create a s
 ```
 Here we can see one of the great features of the Java 8 predicate interface. Using the "or" concatenator, we can create nested predicates with many complex criteria to express our query. The solution above should work now if you want to try it out. There are still plenty of room for improvement though.
 
-One irritating thing you will notice is that we show up in the list. Following yourself is unnecessary as you will always see you own pictures so this needs to be filtered out. We also need to remove all users that we are already following to make room for new, more interesting uploaders.
+One irritating thing you will notice is that we show up in the list. Following yourself is unnecessary as you will always see your own pictures so this needs to be filtered out. We also need to remove all users that we are already following to make room for new, more interesting uploaders.
 ```java
     ⋮
                 .filter(
@@ -478,7 +478,7 @@ Since this command requires us to parse images to json and our current formatter
 }
 ```
 
-To achieve this we use one of the `.put()`-methods from the JsonFormatter class. This will allow us to override a certain parameter and define our own format for the result. In this case we need to override the format for `uploaded` and `uploader`. For the former, we want the timestamp to be represented as a `Long` instead of a `String` and the `uploader` we need a hierarchical structure.
+To achieve this we use one of the `.put()`-methods from the JsonFormatter class. This will allow us to override a certain parameter and define our own format for the result. In this case, we need to override the format for `uploaded` and `uploader`. For the former, we want the timestamp to be represented as a `Long` instead of a `String` and the `uploader` we need a hierarchical structure.
 
 ```java
     ⋮
@@ -499,7 +499,7 @@ To achieve this we use one of the `.put()`-methods from the JsonFormatter class.
     ⋮
 ```
 
-The `onBrowse` method is a bit longer than the rest, but not more complex. After making sure the user is logged in we define a stream of all the people that should appear in our feed. This includes ourselves as well as people we follow. We then flatMap this stream to get the images uploaded by everyone in the stream. The images are filtered to only show the ones uploaded in the selected timespan. Finally we use our newly created `jsonImageEncoder` to display the images as json.
+The `onBrowse` method is a bit longer than the rest, but not more complex. After making sure the user is logged in we define a stream of all the people that should appear in our feed. This includes ourselves as well as people we follow. We then flatMap this stream to get the images uploaded by everyone in the stream. The images are filtered to only show the ones uploaded to the selected timespan. Finally, we use our newly created `jsonImageEncoder` to display the images as json.
 
 ```java
     ⋮
@@ -538,7 +538,7 @@ The `onBrowse` method is a bit longer than the rest, but not more complex. After
 The images shown should be custom to the user currently logged in.
 
 ### Update
-The last operation in the tutorial is the update command. It allows the user to edit his or her profile by changing name, email or profile avatar. This is a little bit different from earlier operations as updating an existing entity is done with the `update()` method. It returns an `Optional<User>`, and here is the tricky part, _this is a completely new java object_! From the moment the update method is called, the old entity should be discarded and allowed to garbage collect. Holding references to it will only waste space in the memory.
+The last operation in the tutorial is the update command. It allows the user to edit his or her profile by changing the name, email or profile avatar. This is a little bit different from earlier operations as updating an existing entity is done with the `update()` method. It returns an `Optional<User>`, and here is the tricky part, _this is a completely new java object_! From the moment the update method is called, the old entity should be discarded and allowed to garbage collect. Holding references to it will only waste space in the memory.
 ```java
     ⋮
     @Override
@@ -567,6 +567,6 @@ The last operation in the tutorial is the update command. It allows the user to 
 ```
 
 ## Conclusion
-This was all for this tutorial! The server should run without any more modifications. If you want to continue on this example, a good next step might be to implement a more advanced find operation or to change the ordering of the pictures based on some other parameter than time. You can also check out the client code and modify it to do other things.
+This was all for this tutorial! The server should run without any more modifications. If you want to continue with this example, a good next step might be to implement a more advanced find operation or to change the ordering of the pictures based on some other parameter than time. You can also check out the client code and modify it to do other things.
 
 Have fun with Speedment!
