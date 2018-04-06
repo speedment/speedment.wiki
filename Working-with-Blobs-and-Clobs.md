@@ -1,15 +1,15 @@
 ## Working with Blobs and Clobs
 
-There are a number of issues that has to be taken into consideration when working with Large Objects like Blobs and Clobs. 
-  * Blob and Clob object methods often throw checked SQLExceptions and because of that, it is awkward to used them in lambdas commonly used in streams.
+There are a number of issues that have to be taken into consideration when working with Large Objects like Blobs and Clobs. 
+  * Blob and Clob object methods often throw checked SQLExceptions and because of that, it is awkward to use them in lambdas commonly used in streams.
   * Blob and Clob objects are only valid *within the stream* and cannot be used directly outside the stream.
 
 ### Work Arounds
 
 There are several ways of handling LOBs within Speedment.
 
-  * Use a column TypeMapper and convert a Blob to a byte[] or a Clob to a String. This makes it much more easy to work with the data but the drawback is that the Blob and Clob is eagerly converted regardless of being used or not in the stream.
-  * Restrict the usage of LOBs within the stream and materialize the LOBs to another object if used. Use a wrapper methods that can access the LOBs and that can wrap the SQLException into a RuntimeException. A Blob can be materialized using a SerialBlob and a Clob can be materialized using a SerialClob.
+  * Use a column TypeMapper and convert a Blob to a byte[] or a Clob to a String. This makes it much more easy to work with the data but the drawback is that the Blob and Clob are eagerly converted regardless of being used or not in the stream.
+  * Restrict the usage of LOBs within the stream and materialize the LOBs to another object if used. Use wrapper methods that can access the LOBs and that can wrap the SQLException into a RuntimeException. A Blob can be materialized using a SerialBlob and a Clob can be materialized using a SerialClob.
  
 ## Examples
 
