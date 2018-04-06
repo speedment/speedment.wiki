@@ -6,7 +6,7 @@ Assuming you have a relational database, this tutorial describes how to set up y
 
 [Eclipse](#eclipse)
 
-Following the specific instructions for your IDE you will start the Speedment UI for your new project. You are then set to start exploring the power of Speedment. The recommended next step is the [step 2 of the Get started with the UI tutorial](https://github.com/speedment/speedment/wiki/Tutorial:-Get-started-with-the-UI#step-2---join-the-community). (Step one of that tutorial is a less verbose version of the page you have just read.)
+Following the specific instructions for your IDE, you will start the Speedment UI for your new project. You are then set to start exploring the power of Speedment. The recommended next step is the [step 2 of the Get started with the UI tutorial](https://github.com/speedment/speedment/wiki/Tutorial:-Get-started-with-the-UI#step-2---join-the-community). (Step one of that tutorial is a less verbose version of the page you have just read.)
 
 ## IntelliJ IDEA
 
@@ -77,7 +77,7 @@ This guide explains the steps of creating a new Speedment project in IntelliJ ID
 </project>
 ```
 
-  As perhaps evident from the **`<dependencies>`** this assumes a mysql database. Please replace the **`<dependencies>`** to refer to another database if needed as follows.
+  As perhaps evident from the **`<dependencies>`** this assumes a MySQL database. Please replace the **`<dependencies>`** to refer to another database if needed as follows.
 
   PostgreSQL
 
@@ -127,7 +127,7 @@ This guide explains the steps of creating a new Speedment project in NetBeans ID
 
   <img src="https://raw.githubusercontent.com/speedment/speedment-resources/master/src/main/resources/wiki/ide/netbeans/netbeans3.png" width=600>
 
-4. The new project is created. Right click on the new project and select **Open POM**.
+4. The new project is created. Right-click on the new project and select **Open POM**.
 
   <img src="https://raw.githubusercontent.com/speedment/speedment-resources/master/src/main/resources/wiki/ide/netbeans/netbeans4.png" width=200>
 
@@ -176,7 +176,7 @@ This guide explains the steps of creating a new Speedment project in NetBeans ID
 </project>
 ```
 
-  As perhaps evident from the **`<dependencies>`** this assumes a mysql database. Please replace the **`<dependencies>`** to refer to another database if needed as follows.
+  As perhaps evident from the **`<dependencies>`** this assumes a MySQL database. Please replace the **`<dependencies>`** to refer to another database if needed as follows.
 
   PostgreSQL
 
@@ -205,7 +205,7 @@ This guide explains the steps of creating a new Speedment project in NetBeans ID
 7. A new goal named “speedment tool” will appear in the **Navigator** panel. 
 
   netbeans6
-  Tip: If the Navigator component is not visible, it can opened from the menu bar by pressing **Window → Navigator** or by pressing **Ctrl+7** on the keyboard. If it is showing but does not contain anything, it means that the project root node is not selected in the Projects component.
+  Tip: If the Navigator component is not visible, it can be opened from the menu bar by pressing **Window → Navigator** or by pressing **Ctrl+7** on the keyboard. If it is showing but does not contain anything, it means that the project root node is not selected in the Projects component.
 
 8. Double click on **speedment tool** to launch the Speedment UI.
 
@@ -278,7 +278,7 @@ This guide explains the steps of creating a new Ext Speeder project in Eclipse.
 </project>
 ```
 
-  As perhaps evident from the **`<dependencies>`** this assumes a mysql database. Please replace the **`<dependencies>`** to refer to another database if needed as follows.
+  As perhaps evident from the **`<dependencies>`** this assumes a MySQL database. Please replace the **`<dependencies>`** to refer to another database if needed as follows.
 
   PostgreSQL
 
