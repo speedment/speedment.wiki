@@ -1,10 +1,10 @@
-Having covered basic Speedment code generation and application logic in previous tutorials, this tutorial builds on that knowlede to showcase how to create a REST API to a Speedment application using Spring Boot.
+Having covered basic Speedment code generation and application logic in previous tutorials, this tutorial builds on that knowledge to showcase how to create a REST API to a Speedment application using Spring Boot.
 
 ## Step 1: Setup the database
 The Sakila database can be downloaded [here](https://dev.mysql.com/doc/index-other.html). Installation instructions are [here](https://dev.mysql.com/doc/sakila/en/sakila-installation.html).
 
 ## Step 2: Create a new Maven project
-As in previous tutorials, create a new Java 8 Maven project and the Speedment dependencies to the `pom.xml`-file. For this tutorial we also add the Spring Boot framework dependencies. In the following we assume a MySQL database since the Sakila database linked above is MySQL. 
+As in previous tutorials, create a new Java 8 Maven project and the Speedment dependencies to the `pom.xml`-file. For this tutorial, we also add the Spring Boot framework dependencies. In the following, we assume a MySQL database since the Sakila database linked above is MySQL. 
 
 ```xml
 <parent>
@@ -66,7 +66,7 @@ public class Main {
 }
 ```
 
-To add any meaningful functionality to the application, we start out with creating the `RestController`. Using Spring annotations, we declare a class that will manage the server side of the REST end points for films. The controller defines four different end points; the list of all films (`/`), film lookup by ID (`/{id}`), film lookup via any actor having a given name (`/byactor/{actorName}`), film lookup grouped on actor names (`/byactors/{actorName}`) and filtered on an actor name part.
+To add any meaningful functionality to the application, we start out with creating the `RestController`. Using Spring annotations, we declare a class that will manage the server side of the REST endpoints for films. The controller defines four different endpoints; the list of all films (`/`), film lookup by ID (`/{id}`), film lookup via any actor having a given name (`/byactor/{actorName}`), film lookup grouped on actor names (`/byactors/{actorName}`) and filtered on an actor name part.
 
 ```java
 @RestController
@@ -135,7 +135,7 @@ public class FilmsController {
 }
 ```
 
-As seen in the constructor of the controller, it relies on an instantiated Speedment `SakilaApplication`. Without any further instructions of how to do so, the Spring framework would try to instantiate such an object before creating the controller. As seen in previous tutorials, the Speedment application is created using a builder pattern and in order to tell Spring how to do that we create a configuration class. In the configuration class we also supply a JSON formatting builder which will be used by Spring when JSON encoding the returned data structures from the controller class above. The application would work without it, but adding a formatter allows us to customize the formatting and for this tutorial we want indented JSON.
+As seen in the constructor of the controller, it relies on an instantiated Speedment `SakilaApplication`. Without any further instructions on how to do so, the Spring framework would try to instantiate such an object before creating the controller. As seen in previous tutorials, the Speedment application is created using a builder pattern and in order to tell Spring how to do that we create a configuration class. In the configuration class, we also supply a JSON formatting builder which will be used by Spring when JSON encoding the returned data structures from the controller class above. The application would work without it, but adding a formatter allows us to customize the formatting and for this tutorial, we want indented JSON.
 
 ```java
 @Configuration
@@ -154,7 +154,7 @@ public class Setup {
 }
 ```
 
-Having a Main method as an executional starting point, a Controller for the logic behind the REST API and a Configuration class for setting things up, everything is provided for Spring to determine runtime dependencies and start an HTTP server that exposes our API to clients.
+Having a Main-method as an executional starting point, a Controller for the logic behind the REST API and a Configuration class for setting things up, everything is provided for Spring to determine runtime dependencies and start an HTTP server that exposes our API to clients.
 
 ### Example output
 
@@ -218,7 +218,7 @@ curl -s http://localhost:8080/film/byactor/ball | grep title
   "title" : "WIND PHANTOM",
 ```
 
-The output from the lookup of films by several actors is more brief, so for example listing the films of actors called Aykroyd yields the following result where each list of films has been truncated for readibility.
+The output from the lookup of films by several actors is briefer, so for example, listing the films of actors called Aykroyd yields the following result where each list of films has been truncated for readability.
 
 ```
 curl -s http://localhost:8080/film/byactors/Akroyd
