@@ -1,5 +1,5 @@
 # Tutorial: Hello Speedment
-In this tutorial we will write a small application that asks for the users name and age and persist it in a mysql database. First of, we will initialize the database.
+In this tutorial, we will write a small application that asks for the user's name and age and persists it in a MySQL database. First off, we will initialize the database.
 
 ## Step 1: Setup the database
 ```sql
@@ -124,7 +124,7 @@ Two new Maven targets will be available, `speedment:generate` and `speedment:too
 
 ![Maven targets](https://raw.githubusercontent.com/speedment/speedment-resources/master/src/main/resources/wiki/gui/idea_maven_targets.png)
 
-The first time the GUI launches, you will be able to fill out your email adress to join our java-community.
+The first time the GUI launches, you will be able to fill out your email address to join our java-community.
 
 ![Enter your email adress](https://raw.githubusercontent.com/speedment/speedment-resources/master/src/main/resources/wiki/gui/join_the_community.png)
 
@@ -189,7 +189,7 @@ users.persist(
 );
 ```
 
-We can also react on the query, printing a message if anything failed. This could for an example happen if the name is already persisted.
+We can also react to the query, printing a message if anything failed. This could for an example happen if the name is already persisted.
 ```java
 try {
     User user = new UserImpl()
