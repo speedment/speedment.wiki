@@ -108,7 +108,7 @@ class TokenAuthenticator {
 }
 ```
 
-The method `addAuthentication(...)` creates and signs a JWT that has a subject containing the user name and claims of PG rating allowed for the user in question and the method `getAuthentication(HttpServletRequest request)` parses the JWT of the headers of an incoming request
+The method `addAuthentication(...)` creates and signs a JWT that has a subject containing the username and claims of PG rating allowed for the user in question and the method `getAuthentication(HttpServletRequest request)` parses the JWT of the headers of an incoming request
 
 ## Filters to Connect the Logic to the Request Handlers
 
@@ -171,7 +171,7 @@ public class JWTLoginFilter extends AbstractAuthenticationProcessingFilter {
 }
 ```
 
-The referred class `AccountCredentials` is just a POJO with user name and password to make POST body parsing simple.
+The referred class `AccountCredentials` is just a POJO with username and password to make POST body parsing simple.
 
 ```java
 public class AccountCredentials {
@@ -242,9 +242,9 @@ to
 
 ## Using the Application
 
-To test run the JWT functionality a tool such as [Postman](https://www.getpostman.com) is highly valuable. In the following we will show how to login and post requests using the tool to inspect and set JWTs in the same way a browser would do.
+To test run the JWT functionality a tool such as [Postman](https://www.getpostman.com) is highly valuable. In the following, we will show how to log in and post requests using the tool to inspect and set JWTs in the same way a browser would do.
 
-First we login using a POST metod as follows
+First, we log in using a POST method as follows:
 
 <img src="https://raw.githubusercontent.com/wiki/speedment/speedment/img/Postman%20login.png" width=1024>
 
@@ -252,7 +252,7 @@ and get a JWT in response in the Authorization header. The header value starts w
 
 <img src="https://raw.githubusercontent.com/wiki/speedment/speedment/img/Postman%20login%20response.png" width=1024>
 
-The token can be decoded for example at [jwt.io](https://jwt.io) and we find that the token is indeed signed using the secret of our application and contains the expected user name and PG ratings.
+The token can be decoded for example at [jwt.io](https://jwt.io) and we find that the token is indeed signed using the secret of our application and contains the expected username and PG ratings.
 
 <img src="https://raw.githubusercontent.com/wiki/speedment/speedment/img/JWT%20token%20decoded.png" width=1024>
 
