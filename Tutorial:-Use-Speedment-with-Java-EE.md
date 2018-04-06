@@ -1,9 +1,9 @@
-When developing distributed applications that communicate over the web it is useful to have a solid framework as the foundation. In this tutorial you will see how easy it is to integrate Speedment into a new Java EE application.
+When developing distributed applications that communicate over the web it is useful to have a solid framework as the foundation. In this tutorial, you will see how easy it is to integrate Speedment into a new Java EE application.
 
 ### Prerequisites
-In this tutorial we use Netbeans IDE bundled with JDK 8 and Java EE. You can use any major IDE, but you might need to change some of the steps in the tutorial to better fit that environment.
+In this tutorial, we use Netbeans IDE bundled with JDK 8 and Java EE. You can use any major IDE, but you might need to change some of the steps in the tutorial to better fit that environment.
 
-In this example we use a Glassfish server preinstalled on the development machine. Speedment requires a JDBC connection to work. A guide on how to setup a JDBC connection in GlassFish [is available here](https://netbeans.org/kb/docs/web/mysql-webapp.html).
+In this example, we use a Glassfish server preinstalled on the development machine. Speedment requires a JDBC connection to work. A guide on how to set up a JDBC connection in GlassFish [is available here](https://netbeans.org/kb/docs/web/mysql-webapp.html).
 
 If you want to use some other server software than Glassfish this should work just fine, but you might have to do some minor adjustments to the instructions in this tutorial.
 
@@ -17,13 +17,13 @@ Choose a name for your application and optionally select a group id and version.
 
 ![Create a new project part 2](https://raw.githubusercontent.com/speedment/speedment-resources/master/src/main/resources/wiki/javaee/step2_create-project2.png)
 
-Make sure `GlassFish Server` is selected and that the Java EE version is set to atleast `Java EE 7 Web`. Press `Finish` to close the guide.
+Make sure `GlassFish Server` is selected and that the Java EE version is set to at least `Java EE 7 Web`. Press `Finish` to close the guide.
 
 Step 2: Prepare your POM-File
 -----------------------------
 ![The initial project tree](https://raw.githubusercontent.com/speedment/speedment-resources/master/src/main/resources/wiki/javaee/step3_project.png)
 
-If you open up your new project's `pom.xml`-file you can see that Netbeans have added a lot of code to help you get started. Make sure the `<source>` and `<target>` tags are set to `1.8`. Then add the following lines:
+If you open up your new project's `pom.xml`-file you can see that Netbeans has added a lot of code to help you get started. Make sure the `<source>` and `<target>` tags are set to `1.8`. Then add the following lines:
 
 ```xml
 <build>
@@ -64,9 +64,9 @@ When you have generated your domain model using the Speedment UI your project tr
 
 ![The project tree with generated code](https://raw.githubusercontent.com/speedment/speedment-resources/master/src/main/resources/wiki/javaee/step5_project.png)
 
-Now you are ready to get your hands dirty! Right click on the `myawesomeapp` package (or what you choose to name it earlier) and select `New -> Java Enum...`. Name the file to `App.java` and press `Finish`.
+Now you are ready to get your hands dirty! Right-click on the `myawesomeapp` package (or what you choose to name it earlier) and select `New -> Java Enum...`. Name the file to `App.java` and press `Finish`.
 
-In this file we will create a Singleton to hold our Speedment instance. We can also put some utility methods for accessing the generated managers.
+In this file, we will create a Singleton to hold our Speedment instance. We can also put some utility methods for accessing the generated managers.
 
 #### App.java
 ```java 
@@ -93,11 +93,11 @@ public enum App {
 
 We can now access the managers for the tables `Stock` and `Trade` from anywhere in our application. This also means that we can share the `MyawesomeappApplication` instance between sessions and threads.
 
-Now it's time to actually do something. Let's create a service that lists all the trades that has been registered on the stock market the last hour. Right click the `myawesomeapp` package again and select `New -> Java Class...`. Name the class something appropriate for your new service, for an example `MyAwesomeService.java`.
+Now it's time to actually do something. Let's create a service that lists all the trades that has been registered in the stock market the last hour. Right-click the `myawesomeapp` package again and select `New -> Java Class...`. Name the class something appropriate for your new service, for an example `MyAwesomeService.java`.
 
 ![Create a new file](https://raw.githubusercontent.com/speedment/speedment-resources/master/src/main/resources/wiki/javaee/step6_new-file.png)
 
-Define a new public method with a String as return value to be the entry point of our new service. Mark the class with the `@Path` annotation and the method with `@GET`, `@Path` and `@Produces`.
+Define a new public method with a String as the return value, to be the entry point of our new service. Mark the class with the `@Path` annotation and the method with `@GET`, `@Path` and `@Produces`.
 
 ```java
 @Path("/trades")
@@ -116,7 +116,7 @@ Now you will see a yellow warning-flag appearing next to the class declaration. 
 
 ![Configure the server to use Java EE 6 specification](https://raw.githubusercontent.com/speedment/speedment-resources/master/src/main/resources/wiki/javaee/step7_configure-server.png)
 
-Implementing the business logic with Speedment is easy! We simple call the `trades()` method in the `App` singleton we created earlier and filter out the rows added during the last hour. Speedment entities also has a convenient `toJson()`-method that we can use.
+Implementing the business logic with Speedment is easy! We simply call the `trades()` method in the `App` singleton we created earlier and filter out the rows added during the last hour. Speedment entities also has a convenient `toJson()`-method that we can use.
 
 ```java
 @Path("/trades")
