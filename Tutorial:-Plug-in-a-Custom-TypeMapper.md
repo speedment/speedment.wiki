@@ -1,7 +1,7 @@
-Say that you have a database with a table "user" which has a column "gender", and you want that implemented as an `enum` in java. If you run Speedment and use it to generate code, the "gender" field will be represented as a `String`. The reason for this is that there isn’t any built-in mappers for converting between database `ENUM`s and custom java classes. This is one of those cases when you might feel that the generator is taking away control for you. Well, fear not, for you can get this same control by creating your own plugin for Speedment!
+Say that you have a database with a table "user" which has a column "gender", and you want that implemented as an `enum` in java. If you run Speedment and use it to generate code, the "gender" field will be represented as a `String`. The reason for this is that there aren’t any built-in mappers for converting between database `ENUM`s and custom Java classes. This is one of those cases when you might feel that the generator is taking away control for you. Well, fear not, for you can get this same control by creating your own plugin for Speedment!
 
 ## The Goal of this Tutorial
-In this example we have a database schema with a table called "Person". A person has an id, a name and a gender. The gender is declared as an ENUM with three possible values: "Male", "Female" and "Other". If we use the default settings in Speedment to generate this class, Speedment will consider the ENUM a String. There are some issues with this however. For an example, if you want to persist a new person into the database, there is nothing that prevents you from spelling a gender wrong and getting an exception when you do the insert. Instead, we want to define a java enum with the specified alternatives as constants. What would make the generated code more secure and easier to use.
+In this example, we have a database schema with a table called "Person". A person has an id, a name, and a gender. The gender is declared as an ENUM with three possible values: "Male", "Female" and "Other". If we use the default settings in Speedment to generate this class, Speedment will consider the ENUM a String. Although, there are some issues with this. For an example, if you want to persist a new person into the database, there is nothing that prevents you from spelling a gender wrong and getting an exception when you do the insert. Instead, we want to define a java enum with the specified alternatives as constants. What would make the generated code more secure and easier to use.
 
 We can achieve this using a plugin for Speedment!
 
@@ -33,7 +33,7 @@ public final class CustomMappingComponent {
 }
 ```
 
-We now have a bare-bone plugin that can be added to a Speedment project. The next step is to define the logic that maps between strings and genders. To this this, first we need the `Gender` enum.
+We now have a bare-bone plugin that can be added to a Speedment project. The next step is to define the logic that maps between strings and genders. To do this, we need the `Gender` enum.
 
 ##### Gender.java
 ```java
@@ -154,6 +154,6 @@ If you want to see a list of all the components and/or type mappers loaded into 
 ![The components dialog of the Speedment UI](https://raw.githubusercontent.com/speedment/speedment-resources/master/src/main/resources/wiki/custom-typemapper/components_plugin.png)
 
 ## Summary
-In this article you have learned how to create a custom plugin for Speedment that integrates a new Type Mapper from a String to a Gender enum. You have also learned how you can see which components are loaded into the platform and select which type mapper you want to use for each column.
+In this article, you have learned how to create a custom plugin for Speedment that integrates a new Type Mapper from a String to a Gender enum. You have also learned how you can see which components are loaded into the platform and select which type mapper you want to use for each column.
 
 **PS:** If you create some cool new mappers for your Speedment project, consider sharing them with the community in [our Gitter chat](https://gitter.im/speedment/speedment)!
