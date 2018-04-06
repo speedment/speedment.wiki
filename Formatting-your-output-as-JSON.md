@@ -28,7 +28,7 @@ String many = users.stream().collect(JsonCollector.toJson(allOf(users)));
 Often you don't want every column to be included in the json output. In the User example above, you might have hashed passwords and other sensitive user information that you don't want to expose. Limiting which columns to expose is easy using the `JsonEncoder`-object.
 
 ```java
-// Only include first- and lastname of users.
+// Only include the first and last name of users.
 JsonEncoder<User> encoder = JsonEncoder.noneOf(users)
     .put(User.FIRSTNAME)
     .put(User.LASTNAME);
@@ -37,7 +37,7 @@ String json = users.stream().collect(JsonCollector.toJson(encoder));
 ```
 
 ## Follow foreign-keys
-The encoder can be configured to follow foreign keys. In this example, we also want to include all the images posted by every user in the json output. In the database, each `Image` has a foreign key to a `User`. Speedment use this to create a backward stream from `User` to `Image`.
+The encoder can be configured to follow foreign keys. In this example, we also want to include all the images posted by every user in the json output. In the database, each `Image` has a foreign key to a `User`. Speedment uses this to create a backward stream from `User` to `Image`.
 
 ```json
 // Include a list of image titles for each user.
@@ -76,7 +76,7 @@ If you don't want to add every single column manually, you can simply include al
 JsonEncoder<User> encoder = JsonEncoder.allOf(users);
 ```
 
-Sometimes you want to use all the columns except for some that might contain sensitive data. In those cases, the `.remove()` method is handy.
+Sometimes you want to use all the columns except for some that might contain sensitive data. In those cases, the `.remove()`-method is handy.
 
 ```java
 // Include all columns in the table 'User' except 'password'
