@@ -1,4 +1,4 @@
-In this tutorial we will use Speedment to log exceptions in a single-table database. First off, we need to create the schema.
+In this tutorial, we will use Speedment to log exceptions in a single-table database. First off, we need to create the schema.
 
 ```sql
 CREATE DATABASE IF NOT EXISTS `errors` DEFAULT CHARACTER SET utf8 COLLATE utf8_general_ci;
@@ -23,7 +23,7 @@ CREATE TABLE IF NOT EXISTS `error` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 AUTO_INCREMENT=1 ;
 ```
 
-Since every client must have access to the database to make changes there we will create a new MySQL user and only grant it writing rights to this single table.
+Since every client must have access to the database to make changes, we will create a new MySQL user and only grant it writing rights to this single table.
 
 ```sql
 CREATE USER 'logger'@'%' IDENTIFIED BY 'pass1234';
