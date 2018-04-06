@@ -1,4 +1,4 @@
-Speedment is built up using a number of different components. These components handle everything from translating the relational database results into an object oriented metadata model to logging debug messages throughout the system. One important feature of the component system is the ability to extend the platform with your own code. In this tutorial we will go through how to create a new custom component and add it to an existing Speedment project.
+Speedment is built up using a number of different components. These components handle everything from translating the relational database results into an object-oriented metadata model for logging debug messages throughout the system. One important feature of the component system is the ability to extend the platform with your own code. In this tutorial, we will go through how to create a new custom component and add it to an existing Speedment project.
 
 ## Step 1 - Create a component project
 Each custom component should reside in its own maven project. This will allow you to add it as a dependency to any project where you want to make use of the component. Begin by creating a new project and specify the `pom.xml` file to extend the speedment main project with the same version as the project version:
@@ -62,7 +62,7 @@ public final class Awesome extends AbstractComponent {
 }
 ```
 
-Other components can be made available by declaring them as parameters. During start-up components progress through the states `CREATED`, `INITIALIZED`, `RESOLVED` and `STARTED` in that order. Initialization order dependencies of components may be expressed with the `@WithState` annotation. The number of available states to ask for in the `@WithState` annotation are limited by the fact that no component will enter a state before all other components have reached the preceding state (thus all components will reach for example `INITIALIZED` before any component can reach `RESOLVED`).
+Other components can be made available by declaring them as parameters. During start-up components, progress through the states `CREATED`, `INITIALIZED`, `RESOLVED` and `STARTED` in that order. Initialization order dependencies of components may be expressed with the `@WithState` annotation. The number of available states to ask for in the `@WithState` annotation are limited by the fact that no component will enter a state before all other components have reached the preceding state (thus all components will reach for example `INITIALIZED` before any component can reach `RESOLVED`).
 
 Here is an example of how a plugin could define a new `DbmsType`:
 ```java
@@ -93,7 +93,7 @@ public AbstractComponent resolve(@WithState(RESOLVED) EventComponent eventCompon
 ```
 
 ### Step 3 - Using the Component in an External Project
-If you want to use your new component in an external project and you want it to be executed in the same java runtime as for an example the GUI, you need to do two small adjustments to the `speedment-maven-plugin`-tag of your `pom.xml`. You need to add your new componenet project as an dependency to the Speedment plugin and configure it to load it.
+If you want to use your new component in an external project and you want it to be executed in the same java runtime as for an example the GUI, you need to do two small adjustments to the `speedment-maven-plugin`-tag of your `pom.xml`. You need to add your new component project as a dependency to the Speedment plugin and configure it to load it.
 
 ```xml
 ...
