@@ -14,7 +14,7 @@ Begin by creating a new Maven Project and declare the Speedment generator as a d
 <dependency>
     <groupId>com.speedment</groupId>
     <artifactId>generator</artifactId>
-    <version>3.0.9</version>
+    <version>${speedment.version}</version>
     <type>pom</type>
 </dependency>
 ```
