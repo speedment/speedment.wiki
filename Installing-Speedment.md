@@ -12,4 +12,4 @@ To compile the Maven project, run the following command in your terminal in the 
 
 This will generate two new Maven goals on your computer. 
 
-Now it's time to connect to your database. We'll show you how that's done in our next guide: [Connecting to Your Database](https://github.com/speedment/speedment/wiki/Tutorial:-Get-started-with-the-UI). 
+Now it's time to connect to your database. We'll show you how that's done in our next guide: [Connect to Your Database](https://github.com/speedment/speedment/wiki/Connect-to-Your-Database). 
