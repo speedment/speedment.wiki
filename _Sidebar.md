@@ -6,7 +6,7 @@
 
 ## Quick Start
 * [Installing Speedment](https://github.com/speedment/speedment/wiki/Installing-Speedment)
-* [Connect to Your Database](https://github.com/speedment/speedment/wiki/Tutorial:-Get-started-with-the-UI)
+* [Connect to Your Database](https://github.com/speedment/speedment/wiki/Connect-to-Your-Database)
 
 ## Tutorials
 * [1 - Hello Speedment](https://github.com/speedment/speedment/wiki/Tutorial:-Hello-Speedment)
