@@ -4,9 +4,9 @@ This tutorial describes how to install Speedment by using our [Initializer](www.
 
 _The Initializer is found on [www.speedment.com/initializer](www.speedment.com/initializer)._ 
 
-Once you have generated your pom.xml-file. Create a file somewhere on your computer called pom.xml and insert the generated code. 
+Once you have generated your xml-file. Create a file somewhere on your computer called pom.xml and insert the generated code. 
 
-To compile the Maven project, run the following command in your terminal in the same directory as your pom.xml-file:
+To compile the Maven project, run the following command in your terminal in the same directory as your pom-file:
 
 `mvn clean install`
 
