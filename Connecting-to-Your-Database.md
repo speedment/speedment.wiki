@@ -3,12 +3,14 @@ In the previous guide [Installing Speedment](https://github.com/speedment/speedm
 Speedment uses JSON configuration files to generate Java code from your database. The JSON files will be created using the Speedment Tool. This is launched simply by calling `mvn speedment:tool` in the same directory as your pom-file. 
 
 Use the tool to connect to your database.
+
 <img src="https://raw.githubusercontent.com/speedment/speedment-resources/master/src/main/resources/wiki/gui/select_database.png" width="500">
 
-Speedment now analyses the underlying data sources’ metadata and automatically creates code which directly reflects the structure (i.e. the “domain model”) of the underlying data sources. All it takes is a simple press on the **Generate code**-button. 
+Speedment now analyses the underlying data sources’ metadata and automatically creates code which directly reflects the structure (i.e. the “domain model”) of the underlying data sources. All it takes is a simple press on the **Generate**-button. 
+
 <img src="https://raw.githubusercontent.com/speedment/speedment-resources/master/src/main/resources/wiki/gui/tool_gui_ready_to_generate.png" width="500">
 
-Done! Speedment has generated now models for every table in the database! You can now open your IDE and start coding. You can always go back to the Tool to further configure the generation.
+Done! Speedment has generated models for every table in the database! You can now open your IDE and start coding. You can always go back to the Tool to further configure the generation.
 
 ## What's Next?
 
