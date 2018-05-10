@@ -1,4 +1,4 @@
-This tutorial describes how to install Speedment by using our [Initializer](www.speedment.com/initializer) which makes it super simple to set up a new Speedment project with Maven. Fill in your project details and see the configuration change in real time. 
+This tutorial describes how to install Speedment by using our [Initializer](www.speedment.com/initializer) which makes it super simple to set up a new Speedment project with [Maven](https://maven.apache.org). Fill in your project details and see the configuration change in real time. 
 
 <a href="https://www.speedment.com/initializer"><img src="https://raw.githubusercontent.com/speedment/speedment-resources/master/src/main/resources/wiki/ide/initializer.png" width=600>
 
