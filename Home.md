@@ -4,8 +4,8 @@ Welcome to the Speedment Wiki! In the menu at the right, you will find useful gu
 You can read the [API manual here](https://speedment.github.io/speedment-doc/introduction.html)!
 
 ## Quick Start
-* [Installing Speedment](https://github.com/speedment/speedment/wiki/Tutorial:-Set-up-the-IDE)
-* [Connect to Your Database](https://github.com/speedment/speedment/wiki/Tutorial:-Get-started-with-the-UI)
+* [Installing Speedment](https://github.com/speedment/speedment/wiki/Installing-Speedment)
+* [Connect to Your Database](https://github.com/speedment/speedment/wiki/Connect-to-Your-Database)
 
 ## Tutorials
 
