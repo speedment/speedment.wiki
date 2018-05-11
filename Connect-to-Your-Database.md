@@ -1,5 +1,5 @@
 # Supported Databases
-In the previous guide [Installing Speedment](https://github.com/speedment/speedment/wiki/Installing-Speedment), we showed you how to set up your pom-file using our [Initializer](www.speedment.com/initializer). If you have completed the previous steps you are ready to connect to your database. 
+In the previous guide [Installing Speedment](https://github.com/speedment/speedment/wiki/Installing-Speedment), we showed you how to set up your `pom.xml` using our [Initializer](www.speedment.com/initializer). If you have completed the previous steps you are ready to connect to your database. 
 
 The Open Source version supports the following Open Source database managers: 
 
