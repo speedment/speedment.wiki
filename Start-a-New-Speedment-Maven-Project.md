@@ -1,7 +1,7 @@
 This guide describes how to install Speedment by using our [Initializer](www.speedment.com/initializer) which makes it super simple to set up a new Speedment project with [Maven](https://maven.apache.org).
 
-# Supported IDEs
-Although these instructions might also work on other variants, we have only tested (and we only support) these instructions on the following IDE's:
+# Tested IDEs
+Although these instructions might also work on other variants, we have only tested these instructions on the following IDEs:
 
 * Netbeans 8.2 
 * IDEA 2018.1 Community Edition
