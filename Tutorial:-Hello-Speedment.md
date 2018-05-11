@@ -50,7 +50,7 @@ Then add the following to your project's `pom.xml`-file:
     <dependency>
         <groupId>mysql</groupId>
         <artifactId>mysql-connector-java</artifactId>
-        <version>5.1.44</version>
+        <version>5.1.46</version>
     </dependency>
     ...
 </dependencies>
