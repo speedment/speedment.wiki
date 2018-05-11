@@ -112,7 +112,7 @@ Then add the following to your project's `pom.xml`-file:
     <dependency>
         <groupId>org.mariadb.jdbc</groupId>
         <artifactId>mariadb-java-client</artifactId>
-        <version>2.2.1</version>
+        <version>2.2.3</version>
     </dependency>
     ...
 </dependencies>
