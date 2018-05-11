@@ -20,5 +20,7 @@ Once you have generated your `pom.xml`, create a new Maven project in your IDE a
 
 Two new Maven targets will be available, `speedment:generate` and `speedment:tool`. `generate` is used to generate code from an existing `.json` project file and `tool` is used to connect to a database and create a JSON-file from that. 
 
+![Maven targets](https://raw.githubusercontent.com/speedment/speedment-resources/master/src/main/resources/wiki/gui/idea_maven_targets.png)
+
 # What's next? 
 Now it's time to connect to your database. We'll show you how that's done in our next guide: [Connect to Your Database](https://github.com/speedment/speedment/wiki/Connect-to-Your-Database). 
