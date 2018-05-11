@@ -1,6 +1,6 @@
 This guide describes how to install Speedment by using our [Initializer](www.speedment.com/initializer) which makes it super simple to set up a new Speedment project with [Maven](https://maven.apache.org).
 
-# Tested IDEs
+## Tested IDEs
 Although these instructions might also work on other variants, we have only tested these instructions on the following IDEs:
 
 * Netbeans 8.2 
@@ -9,7 +9,7 @@ Although these instructions might also work on other variants, we have only test
 
 Also, note that your project needs to be using Java 8 or above.
 
-# Using Speedment with a Maven Project
+## Using Speedment with a Maven Project
 
 Head over to our [Initializer](www.speedment.com/initializer) to generate a customized `pom.xml` for your project by filling in your project details. 
 
