@@ -15,7 +15,7 @@ Head over to our [Initializer](www.speedment.com/initializer) to generate a cust
 
 <a href="https://www.speedment.com/initializer"><img src="https://raw.githubusercontent.com/speedment/speedment-resources/master/src/main/resources/wiki/ide/initializer.png" width=600>
 
-_The Initializer is found on [www.speedment.com/initializer](www.speedment.com/initializer)._ 
+_The Initializer is found on [www.speedment.com/initializer](https://www.speedment.com/initializer)._ 
 
 Once you have generated your `pom.xml`, create a new Maven project in your IDE and paste the code to your project's `pom.xml`-file.
 
