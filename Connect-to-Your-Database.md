@@ -12,7 +12,7 @@ Speedment uses JSON configuration files to generate Java code from your database
 
 ![Maven targets](https://raw.githubusercontent.com/speedment/speedment-resources/master/src/main/resources/wiki/gui/idea_maven_targets.png) 
 
-One started, use the Tool to connect to your database.
+Once started, use the Tool to connect to your database.
 
 <img src="https://raw.githubusercontent.com/speedment/speedment-resources/master/src/main/resources/wiki/gui/select_database.png" width="500">
 
