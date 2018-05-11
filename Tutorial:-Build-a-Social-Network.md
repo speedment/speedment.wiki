@@ -488,7 +488,7 @@ To achieve this we use one of the `.put()`-methods from the JsonFormatter class.
         ⋮
         final JsonComponent jsonComponent = application.getOrThrow(JsonComponent.class);
         jsonImageEncoder = jsonComponent.allOf(images)
-                .putLong(Image.UPLOADED.identifier().getColumnName(), image -> 
+                .putLong(Image.UPLOADED.identifier().getColumnId(), image -> 
                         image.getUploaded().getTime())
                 .put(Image.UPLOADER, jsonComponent.allOf(users)
                         .remove(User.AVATAR)
