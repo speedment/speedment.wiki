@@ -10,7 +10,7 @@ Also, note that your project needs to be using Java 8 or above.
 
 # Using Speedment with a Maven Project
 
-Head over to our Initializer to generate a customized `pom.xml` for your project by filling in your project details. 
+Head over to our [Initializer](www.speedment.com/initializer) to generate a customized `pom.xml` for your project by filling in your project details. 
 
 <a href="https://www.speedment.com/initializer"><img src="https://raw.githubusercontent.com/speedment/speedment-resources/master/src/main/resources/wiki/ide/initializer.png" width=600>
 
