@@ -1,6 +1,4 @@
 # Supported Databases
-In the previous guide [Installing Speedment](https://github.com/speedment/speedment/wiki/Installing-Speedment), we showed you how to set up your `pom.xml` using our [Initializer](www.speedment.com/initializer). If you have completed the previous steps you are ready to connect to your database. 
-
 The Open Source version supports the following Open Source database managers: 
 
 * MariaDB
@@ -8,6 +6,7 @@ The Open Source version supports the following Open Source database managers:
 * PostgreSQL
 
 # Connect to Your Database
+In the previous guide [Installing Speedment](https://github.com/speedment/speedment/wiki/Installing-Speedment), we showed you how to set up your `pom.xml` using our [Initializer](www.speedment.com/initializer). If you have completed the previous steps you are ready to connect to your database. 
 
 Speedment uses JSON configuration files to generate Java code from your database. The JSON files will be created using the Speedment Tool. This is launched simply by calling `mvn speedment:tool` in the same directory as your `pom.xml` or by clicking it in your IDE. 
 
