@@ -4,7 +4,7 @@ Welcome to the Speedment Wiki! In the menu at the right, you will find useful gu
 You can read the [API manual here](https://speedment.github.io/speedment-doc/introduction.html)!
 
 ## Quick Start
-* [Installing Speedment](https://github.com/speedment/speedment/wiki/Installing-Speedment)
+* [Start a New Speedment Maven Project](https://github.com/speedment/speedment/wiki/Start-a-New-Speedment-Maven-Project)
 * [Connect to Your Database](https://github.com/speedment/speedment/wiki/Connect-to-Your-Database)
 
 ## Tutorials
