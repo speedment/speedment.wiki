@@ -5,7 +5,7 @@
 2. [JavaDoc](http://www.javadoc.io/doc/com.speedment/runtime-deploy)
 
 ## Quick Start
-* [Installing Speedment](https://github.com/speedment/speedment/wiki/Installing-Speedment)
+* [Start a New Speedment Maven Project](https://github.com/speedment/speedment/wiki/Start-a-New-Speedment-Maven-Project)
 * [Connect to Your Database](https://github.com/speedment/speedment/wiki/Connect-to-Your-Database)
 
 ## Tutorials
