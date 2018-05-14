@@ -1,42 +1,11 @@
 # Tutorial: A First Stream from Speedment
-This tutorial covers some basic stream operations in a Speedment application using data from the [Sakila film database](https://dev.mysql.com/doc/sakila/en/).
+This tutorial covers some basic stream operations in a Speedment application. The examples are using data from the [Sakila film database](https://dev.mysql.com/doc/sakila/en/), which is freely available to download from Oracle. 
 
 ## Step 1: Setup the database
 The Sakila database can be downloaded [here](https://dev.mysql.com/doc/index-other.html). Installation instructions are [here](https://dev.mysql.com/doc/sakila/en/sakila-installation.html).
 
-## Step 2: Create a new Maven project
-As in previous tutorials, create a new Java 8 Maven project and the Speedment dependencies to the `pom.xml`-file. In the following, we assume a MySQL database since the Sakila database linked above is MySQL. 
-
-```xml
-<build>
-    <plugins>
-        ...
-        <plugin>
-            <groupId>com.speedment</groupId>
-            <artifactId>speedment-maven-plugin</artifactId>
-            <version>3.1.0</version>
-        </plugin>
-        ...
-    </plugins>
-</build>
-<dependencies>
-    ...
-    <dependency>
-        <groupId>com.speedment</groupId>
-        <artifactId>runtime</artifactId>
-        <version>3.1.0</version>
-        <type>pom</type>
-    </dependency>
-    <dependency>
-        <groupId>mysql</groupId>
-        <artifactId>mysql-connector-java</artifactId>
-        <version>5.1.46</version>
-    </dependency>
-    ...
-</dependencies>
-```
-
-If needed, please see [the Hello Speedment tutorial](https://github.com/speedment/speedment/wiki/Tutorial:-Hello-Speedment) for `pom.xml`-files for other databases and for how to use the Speedment maven goals to generate Speedment code for the database.
+## Step 2: Create a new Speedment Maven project
+If this is your first time using Speedment, we explain how to set up a new Speedment Maven project in our Quick Start guides [Start a New Speedment Maven Project](https://github.com/speedment/speedment/wiki/Start-a-New-Speedment-Maven-Project) and [Connect to Your Database](https://github.com/speedment/speedment/wiki/Connect-to-Your-Database). 
 
 ## Step 3:  Write the Application
 
@@ -235,5 +204,4 @@ Films with an actor with last name Akroyd:
  BETRAYED REAR
  ...
 ```
-
 
