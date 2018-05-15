@@ -6,7 +6,7 @@
 1. [Manual](https://speedment.github.io/speedment-doc/introduction.html)
 2. [JavaDoc](http://www.javadoc.io/doc/com.speedment/runtime-deploy)
 3. [Examples](https://github.com/speedment/speedment/tree/master/example-parent)
-4. [Gitter](https://gitter.im/speedment/speedment)
+4. [Gitter Chatroom](https://gitter.im/speedment/speedment)
 5. [Contributing](https://github.com/speedment/speedment/blob/master/CONTRIBUTING.md)
 
 ## Tutorials
