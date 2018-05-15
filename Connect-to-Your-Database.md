@@ -7,6 +7,8 @@ The Open Source version supports the following Open Source database managers:
 * MySQL
 * PostgreSQL
 
+For Enterprise database connectors such as Oracle, SQL Server, DB2, AS400 etc. see [www.speedment.com](www.speedment.com).
+
 ## Connect to Your Database
 Speedment uses JSON configuration files to generate Java code from your database. The JSON files will be created using the Speedment Tool. This is launched simply by calling `mvn speedment:tool` in the same directory as your `pom.xml` or by clicking it in your IDE. 
 
