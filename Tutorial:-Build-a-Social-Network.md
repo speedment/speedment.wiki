@@ -1,4 +1,3 @@
-# Tutorial: Build a Social Network
 This is a short laboratory to get to know Speedment. The goal of the laboratory is to give you an insight of how easy and fast you can write applications with Java 8 and Speedment, without the hassle of writing SQL queries. To illustrate this we have chosen to build a server for an image-sharing network. The server will respond to request over a standard HTTP protocol and make sure that the users of the site can browse a flow of pictures and find interesting people to follow.
 
 ## Prerequisites
