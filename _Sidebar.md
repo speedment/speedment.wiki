@@ -1,5 +1,3 @@
-<p><img src="https://raw.githubusercontent.com/speedment/speedment-resources/master/src/main/resources/logo/Speedhare_240x211.png" alt="Spire the Hare" title="Spire" align="right" /></p>
-
 ## Documentation
 1. [Manual](https://speedment.github.io/speedment-doc/introduction.html)
 2. [JavaDoc](http://www.javadoc.io/doc/com.speedment/runtime-deploy)
