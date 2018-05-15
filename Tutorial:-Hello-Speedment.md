@@ -1,4 +1,3 @@
-# Tutorial: Hello Speedment
 In this tutorial, we will write a small application that asks for the user's name and age and persists it in a MySQL database. First off, we will initialize the database.
 
 ## Step 1: Setup the database
