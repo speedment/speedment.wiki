@@ -1,4 +1,3 @@
-# Tutorial: A First Stream from Speedment
 This tutorial covers some basic stream operations in a Speedment application. The examples are using data from the [Sakila film database](https://dev.mysql.com/doc/sakila/en/), which is freely available to download from Oracle. 
 
 ## Step 1: Setup the database
