@@ -85,7 +85,7 @@ This guide explains the steps of creating a new Speedment project in IntelliJ ID
     <dependency>
         <groupId>org.postgresql</groupId>
         <artifactId>postgresql</artifactId>
-        <version>42.2.2</version>
+        <version>42.1.4</version>
         <scope>runtime</scope>
     </properties>
 ```
