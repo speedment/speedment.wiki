@@ -88,7 +88,7 @@ the stream of films is filtered on ID and then the films of the stream are mappe
 
         final Optional<String> title = films.stream()
             .filter(Film.FILM_ID.equal(id))      // find the films we are looking for
-            .map(Film::getTitle)                 // switch from a stream of films to one of titles
+            .map(Film.TITLE)                     // switch from a stream of films to one of titles
             .findAny();                          // we want the first and only match for this unique key
 
         if (title.isPresent()) {
@@ -114,7 +114,7 @@ As an example of such optimization, consider the following code snippet:
 long count = films.stream()
     .filter(Film.RATING.equal("PG-13"))
     .filter(Film.LENGTH.greaterOrEqual(75))
-    .map(Film::getTitle)
+    .map(Film.TITLE)
     .sorted()
     .count();
 
@@ -143,7 +143,7 @@ application.
 
 ```java
 films.stream()
-    .collect(Collectors.groupingBy(Film.RATING.getter(),
+    .collect(Collectors.groupingBy(Film.RATING,
         Collectors.counting())).forEach(
             (rating, count) -> System.out.printf("There are %d %s rated films.%n", count, rating));
 ```
@@ -167,8 +167,8 @@ A slightly more advanced use case of Speedment streams is to look for films feat
     final String actorName = scn.nextLine().trim();
     Set<Integer> selectedActorIds = actors.stream()
         .filter(Actor.LAST_NAME.equalIgnoreCase(actorName))  
-        .mapToInt(Actor.ACTOR_ID.getter())                      // turning the stream into a stream of actor IDs
-        .boxed()                                                // turning IntStream into Stream<Integer>
+        .mapToInt(Actor.ACTOR_ID)                             // turning the stream into a stream of actor IDs
+        .boxed()                                              // turning IntStream into Stream<Integer>
         .collect(toSet()); 
 
     if (selectedActorIds.isEmpty()) {
