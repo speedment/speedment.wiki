@@ -98,7 +98,7 @@ public class FilmsController {
     List<Film> getFilmByActor(@PathVariable String actorName) {
         Integer actorId = actors.stream()
                 .filter(Actor.LAST_NAME.equalIgnoreCase(actorName))
-                .mapToInt(Actor.ACTOR_ID.getter())
+                .mapToInt(Actor.ACTOR_ID)
                 .boxed()
                 .findAny()
                 .orElse(null);
@@ -114,7 +114,7 @@ public class FilmsController {
         Set<Integer> actorIds = actors.stream()
                 .filter(Actor.LAST_NAME.containsIgnoreCase(actorName)
                     .or(Actor.FIRST_NAME.containsIgnoreCase(actorName)))
-                .mapToInt(Actor.ACTOR_ID.getter())
+                .mapToInt(Actor.ACTOR_ID)
                 .distinct()
                 .boxed()
                 .collect(toSet());
