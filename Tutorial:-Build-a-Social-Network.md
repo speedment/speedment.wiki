@@ -241,7 +241,7 @@ The `JsonEncoder` is available in the `json-stream` speedment plugin which becom
         <dependency>
             <groupId>com.speedment.plugins</groupId>
             <artifactId>json-stream</artifactId>
-            <version>3.1.6</version>
+            <version>3.1.8</version>
         </dependency>
     </dependencies>
 </project>
