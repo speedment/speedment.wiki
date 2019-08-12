@@ -33,7 +33,7 @@ As in previous tutorials, create a new Java 8 Maven project and the Speedment de
     <dependency>
         <groupId>com.speedment</groupId>
         <artifactId>runtime</artifactId>
-        <version>3.1.16</version>
+        <version>3.1.17</version>
         <type>pom</type>
     </dependency>
     <dependency>
