@@ -51,7 +51,7 @@ The next step is to generate code for the project using Speedment. Simply create
         <plugin>
             <groupId>com.speedment</groupId>
             <artifactId>speedment-maven-plugin</artifactId>
-            <version>3.1.16</version>
+            <version>3.1.17</version>
 
             <dependencies>
                 <dependency>
