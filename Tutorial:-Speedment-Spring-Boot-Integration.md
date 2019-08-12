@@ -39,7 +39,7 @@ As in previous tutorials, create a new Java 8 Maven project and the Speedment de
     <dependency>
         <groupId>mysql</groupId>
         <artifactId>mysql-connector-java</artifactId>
-        <version>5.1.46</version>
+        <version>Z5.1.46</version>
     </dependency>
     <dependency>
         <groupId>org.springframework.boot</groupId>
