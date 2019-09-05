@@ -100,7 +100,7 @@ If you want to use your new component in an external project and you want it to 
 <plugin>
     <groupId>com.speedment</groupId>
     <artifactId>speedment-maven-plugin</artifactId>
-    <version>3.1.17</version>
+    <version>3.1.18</version>
          
     <!-- Add your awesome plugin to the list of dependencies -->       
     <dependencies>
