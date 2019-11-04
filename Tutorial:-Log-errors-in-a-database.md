@@ -85,6 +85,7 @@ public final class ErrorLogger {
 
     private ErrorLogger() {
         speed = new ErrorsApplicationBuilder()
+                .withBundle(MySqlBundle.class)
                 .withUsername("logger")
                 .withPassword("pass1234")
                 .build();
