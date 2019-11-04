@@ -77,6 +77,7 @@ public enum App {
     
     App() {
         this.app = new MyawesomeappApplicationBuilder()
+            .withBundle(MySqlBundle.class)
             .withPassword("pass1234")
             .build();
     }
