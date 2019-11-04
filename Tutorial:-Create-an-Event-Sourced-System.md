@@ -281,6 +281,7 @@ In this example, we will use the standard Speedment API to insert three new book
 ```java
 public static void main(String... params) {
     final SaunaApplication app = new SaunaApplicationBuilder()
+        .withBundle(MySqlBundle.class)
         .withPassword("password")
         .build();
 
