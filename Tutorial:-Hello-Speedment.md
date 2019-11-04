@@ -36,7 +36,9 @@ package com.company.speedment.test.hellospeedment;
  */
 public class Main {
     public static void main(String... params) {
-        HellospeedmentApplication app = new HellospeedmentApplicationBuilder().build();
+        HellospeedmentApplication app = new HellospeedmentApplicationBuilder()
+            .withBundle(MySqlBundle.class)
+            .build();
         UserManager users = app.getOrThrow(UserManager.class);
     }
 }
@@ -46,6 +48,7 @@ The `HellospeedmentApplication`-instance is generated automatically by Speedment
 
 ```java 
 HellospeedmentApplication app = new HellospeedmentApplicationBuilder()
+    .withBundle(MySqlBundle.class)
     .withPassword("YourSuperSecretPassword")
     .build();
 ```
@@ -92,6 +95,7 @@ If you want to know exactly what is happening with your `persist()` command, you
 
 ```java
 HellospeedmentApplication app = new HellospeedmentApplicationBuilder()
+    .withBundle(MySqlBundle.class)
     .withLogging(PERSIST)
     .build();
 UserManager users = app.getOrThrow(UserManager.class);
