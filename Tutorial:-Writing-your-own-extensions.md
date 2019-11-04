@@ -9,7 +9,7 @@ Each custom component should reside in its own maven project. This will allow yo
     <modelVersion>4.0.0</modelVersion>
     <groupId>com.speedment</groupId>
     <artifactId>speedment-awesome-plugin</artifactId>
-    <version>2.2.1</version>
+    <version>3.2.0</version>
     <packaging>jar</packaging>
     
     <name>Awesome Speedment Plugin</name>
@@ -100,14 +100,14 @@ If you want to use your new component in an external project and you want it to 
 <plugin>
     <groupId>com.speedment</groupId>
     <artifactId>speedment-maven-plugin</artifactId>
-    <version>3.1.18</version>
+    <version>3.2.0</version>
          
     <!-- Add your awesome plugin to the list of dependencies -->       
     <dependencies>
         <dependency>
             <groupId>com.speedment</groupId>
             <artifactId>speedment-awesome-plugin</artifactId>
-            <version>2.2.1</version>
+            <version>3.2.0</version>
         </dependency>
     </dependencies>
                 
