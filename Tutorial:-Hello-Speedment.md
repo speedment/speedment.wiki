@@ -44,6 +44,9 @@ public class Main {
 }
 ```
 
+In order to tell Speedment what database it will be interacting with, with must add a connector bundle when creating our application instance. This is done by calling `withBundle(CONNECTOR_BUNDLE)` as shown in the previous example.
+Since we are using MySQL, we will be adding the `MySqlBundle`.
+
 The `HellospeedmentApplication`-instance is generated automatically by Speedment and will connect to the database and handle all the initialization for you! If you have a password on your MySQL database, you will need to set that manually like this:
 
 ```java 
