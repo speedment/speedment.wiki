@@ -13,6 +13,7 @@ Previous tutorials describe in detail how to set up a Speedment application. Bas
 ```java
     public static void main(String... params) {
         SakilaApplication app = new SakilaApplicationBuilder()
+            .withBundle(MySqlBundle.class)
             .withPassword("MyPassword")
             .build();
 
@@ -47,6 +48,7 @@ as well as log the SQL operations performed.
 ```java
     public static void main(String... params) {
         SakilaApplication app = new SakilaApplicationBuilder()
+            .withBundle(MySqlBundle.class)
             .withPassword("sakila")
             .withLogging(ApplicationBuilder.LogType.STREAM)
             .build();
