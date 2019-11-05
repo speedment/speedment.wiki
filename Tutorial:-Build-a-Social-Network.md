@@ -115,6 +115,7 @@ public class Server extends ServerBase {
     public Server() {
        application = new SocialnetworkApplicationBuilder()
                 .withUsername("root")
+                .withBundle(MySqlBundle.class)
                 .withBundle(JsonBundle.class)
                 .build();
         users = application.getOrThrow(UserManager.class);
