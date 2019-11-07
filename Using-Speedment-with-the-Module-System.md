@@ -4,7 +4,9 @@ _Note: This is not a JPMS tutorial - prior knowledge on the topic is expected._
 
 ## New Projects
 
-If you're starting fresh, most of the heavy lifting is done for you. To enable JPMS support in new Speedment projects, head over to our [Initializer](https://www.speedment.com/initializer) and fill in your project details. Make sure the `Java Modules` option is enabled and click the `Download` button.
+If you're starting fresh, most of the heavy lifting is done for you. To enable JPMS support in new Speedment projects, head over to our [Initializer](https://www.speedment.com/initializer) and fill in your project details. Make sure that the selected Java version is `Java 11`, that the `Java Modules` option is enabled and click the `Download` button.
+
+![](https://raw.githubusercontent.com/speedment/speedment-resources/master/src/main/resources/wiki/ide/3.2.0-initializer.png)
 
 By clicking the `Download` button, you will receive a ZIP archive, which contains all the necessary files that are needed to start using Speedment with JPMS.
 
