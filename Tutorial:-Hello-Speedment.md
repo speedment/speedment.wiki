@@ -74,7 +74,7 @@ final int age = scn.nextInt();
 Now we want to persist this information to the database. This is done by creating a new entity, setting its values, and calling `persist()` on it.
 ```java
 users.persist(
-    new UserImpl()
+    users.create()
         .setName(name)
         .setAge(age)
 );
@@ -83,7 +83,7 @@ users.persist(
 We can also react to the query, printing a message if anything failed. This could for an example happen if the name is already persisted.
 ```java
 try {
-    User user = new UserImpl()
+    User user = users.create()
         .setName(name)
         .setAge(age);
     user = users.persist(user);
@@ -104,7 +104,7 @@ HellospeedmentApplication app = new HellospeedmentApplicationBuilder()
 UserManager users = app.getOrThrow(UserManager.class);
 
 users.persist(
-    new UserImpl()
+    new users.create()
         .setName(name)
         .setAge(age)
 );
