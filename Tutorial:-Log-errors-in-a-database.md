@@ -94,7 +94,7 @@ public final class ErrorLogger {
     }
 
     public void log(Throwable thrw) {
-        errors.newEmptyEntity()
+        errors.create()
                 .setMessage(thrw.getMessage())
                 .persist(errors);
     }
