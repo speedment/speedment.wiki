@@ -104,7 +104,7 @@ public final class BookingView {
         final String field = Booking.ID.identifier().getColumnId();
 
         final Timer timer = new Timer();
-        final BookingView view = new BookingView(timer);
+        final BookingView view = new BookingView(mgr, timer);
         final TimerTask task = ...;
 
         timer.scheduleAtFixedRate(task, 0, UPDATE_EVERY);
@@ -183,16 +183,18 @@ final TimerTask task = new TimerTask() {
 
 Sometimes the merging task can take more time to complete than the interval of the timer. To avoid this causing a problem, we use an `AtomicBoolean` to check and make sure that only one task can execute at the same time. This is similar to a `Semaphore`, except that we want tasks that we don’t have time for to be dropped instead of queued since we don’t really need every task to execute, a new one will come in just a second.
 
-The constructor and basic member methods are fairly easy to implement. We store the timer passed to the class as a parameter in the constructor so that we can cancel that timer if we ever need to stop. We also store a map that keeps the current view of all the bookings in memory.
+The constructor and basic member methods are fairly easy to implement. We store a `BookingManager` instance so that we can create new `Booking` instances. We store the timer passed to the class as a parameter in the constructor so that we can cancel that timer if we ever need to stop. We also store a map that keeps the current view of all the bookings in memory.
 
 ```java
 private final static int MAX_BATCH_SIZE = 25;
 private final static int UPDATE_EVERY   = 1_000; // Milliseconds
 
+private final BookingManager mgr;
 private final Timer timer;
 private final Map<Long, Booking> bookings;
 
-private BookingView(Timer timer) {
+private BookingView(BookingManager mgr, Timer timer) {
+    this.mgr = requireNonNull(mgr);
     this.timer = requireNonNull(timer);
     this.bookings = new ConcurrentHashMap<>();
 }
@@ -234,7 +236,7 @@ private boolean accept(Booking ev) {
 
             // If the specified key did not exist, refuse the event.
             if (existing != null) {
-                final Booking proposed = new BookingImpl();
+                final Booking proposed = mgr.create();
                 proposed.setId(existing.getId());
 
                 // Update non-null values
@@ -293,7 +295,7 @@ public static void main(String... params) {
 
     // Insert three new bookings into the system.
     bookings.persist(
-        new BookingImpl()
+        bookings.create()
             .setBookingId(rand.nextLong())
             .setEventType("CREATE")
             .setSauna(1)
@@ -303,7 +305,7 @@ public static void main(String... params) {
     );
 
     bookings.persist(
-        new BookingImpl()
+        bookings.create()
             .setBookingId(rand.nextLong())
             .setEventType("CREATE")
             .setSauna(1)
@@ -313,7 +315,7 @@ public static void main(String... params) {
     );
 
     bookings.persist(
-        new BookingImpl()
+        bookings.create()
             .setBookingId(rand.nextLong())
             .setEventType("CREATE")
             .setSauna(1)
