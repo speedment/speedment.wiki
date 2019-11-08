@@ -104,7 +104,7 @@ HellospeedmentApplication app = new HellospeedmentApplicationBuilder()
 UserManager users = app.getOrThrow(UserManager.class);
 
 users.persist(
-    new users.create()
+    users.create()
         .setName(name)
         .setAge(age)
 );
