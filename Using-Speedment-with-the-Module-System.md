@@ -27,10 +27,8 @@ Let's start with the changes that need to be made in your `pom.xml` file.
 
 In order to actually use JPMS in your project, you must create a `module-info.java` file in your source root (typically `src/main/java`). Once you create the `module-info.java` file, add the following snippet to it:
 ```java
-/*
-* ARTIFACT_ID is the artifact id which you've set in your pom.xml
-*/
-module ARTIFACT_ID {
+
+module mymodule {
     /*
     * Base Speedment Runtime module
     */
@@ -49,10 +47,8 @@ module ARTIFACT_ID {
 
 This is a bare-bones Speedment setup for JPMS. Depending on how you've configured your Speedment project in the beginning, i.e. enabled DataStore or enabled a plugin, you might need to include additional modules:
 ```java
-/*
-* ARTIFACT_ID is the artifact id which you've set in your pom.xml
-*/
-module ARTIFACT_ID {
+
+module mymodule {
     /*
     * Base Speedment Runtime module
     */
@@ -92,6 +88,5 @@ module ARTIFACT_ID {
     requires spring.context;
     requires spring.core;
     requires spring.boot.autoconfigure;
-
 }
 ```
