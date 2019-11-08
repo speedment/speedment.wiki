@@ -197,7 +197,7 @@ To create a new entity in the database, we begin with creating a new bean for th
     @Override
     public String onRegister(String mail, String password) {
         try {
-            final User user = new UserImpl()
+            final User user = users.create()
                     .setMail(mail)
                     .setPassword(password);
             return newSession(users.persist(user));
@@ -291,7 +291,7 @@ In this lab, we use `base64`-encoded strings to store images in the database. Si
         try {
             return getLoggedIn(sessionKey)
                     .map(user-> {
-                                images.persist(new ImageImpl()
+                                images.persist(images.create()
                                         .setTitle(title)
                                         .setDescription(description)
                                         .setImgData(imgData)
@@ -441,7 +441,7 @@ To follow another user, we simply create and persist a `Link` entity in the data
         try {
             return getLoggedIn(sessionKey)
                     .map(user -> {
-                        links.persist(new LinkImpl()
+                        links.persist(links.create()
                                 .setFollower(user.getId())
                                 .setFollows(userId)
                         );
@@ -549,7 +549,7 @@ The last operation in the tutorial is the update command. It allows the user to 
 
         if (user.isPresent()) {
             try {
-                final User ub = new UserImpl()
+                final User ub = users.create()
                         .setMail(mail)
                         .setFirstName(firstname)
                         .setLastName(lastName);
