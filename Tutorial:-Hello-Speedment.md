@@ -36,16 +36,22 @@ package com.company.speedment.test.hellospeedment;
  */
 public class Main {
     public static void main(String... params) {
-        HellospeedmentApplication app = new HellospeedmentApplicationBuilder().build();
+        HellospeedmentApplication app = new HellospeedmentApplicationBuilder()
+            .withBundle(MySqlBundle.class)
+            .build();
         UserManager users = app.getOrThrow(UserManager.class);
     }
 }
 ```
 
+In order to tell Speedment what database it will be interacting with, with must add a connector bundle when creating our application instance. This is done by calling `withBundle(CONNECTOR_BUNDLE)` as shown in the previous example.
+Since we are using MySQL, we will be adding the `MySqlBundle`.
+
 The `HellospeedmentApplication`-instance is generated automatically by Speedment and will connect to the database and handle all the initialization for you! If you have a password on your MySQL database, you will need to set that manually like this:
 
 ```java 
 HellospeedmentApplication app = new HellospeedmentApplicationBuilder()
+    .withBundle(MySqlBundle.class)
     .withPassword("YourSuperSecretPassword")
     .build();
 ```
@@ -68,7 +74,7 @@ final int age = scn.nextInt();
 Now we want to persist this information to the database. This is done by creating a new entity, setting its values, and calling `persist()` on it.
 ```java
 users.persist(
-    new UserImpl()
+    users.create()
         .setName(name)
         .setAge(age)
 );
@@ -77,7 +83,7 @@ users.persist(
 We can also react to the query, printing a message if anything failed. This could for an example happen if the name is already persisted.
 ```java
 try {
-    User user = new UserImpl()
+    User user = users.create()
         .setName(name)
         .setAge(age);
     user = users.persist(user);
@@ -92,12 +98,13 @@ If you want to know exactly what is happening with your `persist()` command, you
 
 ```java
 HellospeedmentApplication app = new HellospeedmentApplicationBuilder()
+    .withBundle(MySqlBundle.class)
     .withLogging(PERSIST)
     .build();
 UserManager users = app.getOrThrow(UserManager.class);
 
 users.persist(
-    new UserImpl()
+    users.create()
         .setName(name)
         .setAge(age)
 );

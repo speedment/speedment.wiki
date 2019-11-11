@@ -13,7 +13,7 @@ Starting from the [the last tutorial](https://github.com/speedment/speedment/wik
         <dependency>
             <groupId>io.jsonwebtoken</groupId>
             <artifactId>jjwt</artifactId>
-            <version>0.7.0</version>
+            <version>0.9.1</version>
         </dependency>
 
         <dependency>

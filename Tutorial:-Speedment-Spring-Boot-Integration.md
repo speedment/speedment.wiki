@@ -10,7 +10,7 @@ As in previous tutorials, create a new Java 8 Maven project and the Speedment de
 <parent>
     <groupId>org.springframework.boot</groupId>
     <artifactId>spring-boot-starter-parent</artifactId>
-    <version>1.5.2.RELEASE</version>
+    <version>2.2.0.RELEASE</version>
 </parent>
 
 <build>
@@ -19,7 +19,7 @@ As in previous tutorials, create a new Java 8 Maven project and the Speedment de
         <plugin>
             <groupId>com.speedment</groupId>
             <artifactId>speedment-maven-plugin</artifactId>
-            <version>3.1.18</version>
+            <version>3.2.0</version>
         </plugin>
         <plugin>
             <groupId>org.springframework.boot</groupId>
@@ -33,7 +33,7 @@ As in previous tutorials, create a new Java 8 Maven project and the Speedment de
     <dependency>
         <groupId>com.speedment</groupId>
         <artifactId>runtime</artifactId>
-        <version>3.1.18</version>
+        <version>3.2.0</version>
         <type>pom</type>
     </dependency>
     <dependency>
@@ -143,6 +143,7 @@ public class Setup {
     @Bean
     public SakilaApplication createApplication() {
         return new SakilaApplicationBuilder()
+                .withBundle(MySqlBundle.class)
                 .withPassword("MyPassword")
                 .build();
     }

@@ -85,6 +85,7 @@ public final class ErrorLogger {
 
     private ErrorLogger() {
         speed = new ErrorsApplicationBuilder()
+                .withBundle(MySqlBundle.class)
                 .withUsername("logger")
                 .withPassword("pass1234")
                 .build();
@@ -93,7 +94,7 @@ public final class ErrorLogger {
     }
 
     public void log(Throwable thrw) {
-        errors.newEmptyEntity()
+        errors.create()
                 .setMessage(thrw.getMessage())
                 .persist(errors);
     }
