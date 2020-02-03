@@ -74,7 +74,7 @@ The next step is to generate code for the project using Speedment. Simply create
     <dependency>
         <groupId>com.speedment</groupId>
         <artifactId>runtime</artifactId>
-        <version>3.2.5</version>
+        <version>3.2.6</version>
         <type>pom</type>
     </dependency>
 </dependencies>
